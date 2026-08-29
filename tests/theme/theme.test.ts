@@ -68,6 +68,8 @@ describe("5.1.0共通UIテーマ", () => {
 			`#64defd ${unityToCssLength(7)}`,
 		);
 		expect(linkLikeTokens.gradient.sliderFill).toContain("#928aff");
+		expectUnityLength(linkLikeTokens.slider.rootHeight, 88);
+		expectUnityLength(linkLikeTokens.slider.verticalPadding, (88 - 12) / 2);
 		expectUnityLength(linkLikeTokens.slider.thumbCoreWidth, 50);
 		expect(linkLikeTokens.slider.thumbShadowOpacity).toBe(16 / 255);
 	});

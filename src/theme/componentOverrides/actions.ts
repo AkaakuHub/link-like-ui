@@ -76,9 +76,10 @@ export const actionOverrides = {
 	MuiSlider: {
 		styleOverrides: {
 			root: {
+				boxSizing: "content-box",
 				width: linkLikeTokens.slider.width,
 				height: linkLikeTokens.slider.trackHeight,
-				padding: `${linkLikeTokens.slider.thumbHeight} 0`,
+				padding: `${linkLikeTokens.slider.verticalPadding} 0`,
 				color: "transparent",
 			},
 			rail: {

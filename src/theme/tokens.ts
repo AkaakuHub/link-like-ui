@@ -102,7 +102,9 @@ export const linkLikeTokens = {
 	},
 	slider: {
 		width: px(400),
+		rootHeight: px(88),
 		trackHeight: px(12),
+		verticalPadding: px((88 - 12) / 2),
 		thumbWidth: px(76),
 		thumbHeight: px(64),
 		thumbCoreWidth: px(50),
