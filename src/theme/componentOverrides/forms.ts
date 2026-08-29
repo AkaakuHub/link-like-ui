@@ -1,16 +1,6 @@
 import type { Components, Theme } from "@mui/material/styles";
 import { linkLikeTokens } from "../tokens";
 
-const selectionMark = {
-	"&::after": {
-		content: '""',
-		position: "absolute",
-		inset: 0,
-		backgroundColor: linkLikeTokens.color.white,
-		clipPath: linkLikeTokens.selection.markClipPath,
-	},
-} as const;
-
 export const formOverrides = {
 	MuiTextField: {
 		defaultProps: {
@@ -75,42 +65,36 @@ export const formOverrides = {
 	MuiRadio: {
 		styleOverrides: {
 			root: {
-				position: "relative",
 				width: linkLikeTokens.radio.size,
 				height: linkLikeTokens.radio.size,
 				padding: 0,
-				borderRadius: "50%",
-				background: linkLikeTokens.color.selectionOff,
+				background: `${linkLikeTokens.radio.offImage} center / 100% 100% no-repeat`,
 				color: "transparent",
 				"&.Mui-checked": {
-					background: linkLikeTokens.gradient.selection,
+					backgroundImage: linkLikeTokens.radio.onImage,
 					color: "transparent",
 				},
 				"& .MuiSvgIcon-root": {
 					display: "none",
 				},
-				...selectionMark,
 			},
 		},
 	},
 	MuiCheckbox: {
 		styleOverrides: {
 			root: {
-				position: "relative",
 				width: linkLikeTokens.checkbox.size,
 				height: linkLikeTokens.checkbox.size,
 				padding: 0,
-				borderRadius: "50%",
-				background: linkLikeTokens.color.selectionOff,
+				background: `${linkLikeTokens.checkbox.offImage} center / 100% 100% no-repeat`,
 				color: "transparent",
 				"&.Mui-checked": {
-					background: linkLikeTokens.gradient.selection,
+					backgroundImage: linkLikeTokens.checkbox.onImage,
 					color: "transparent",
 				},
 				"& .MuiSvgIcon-root": {
 					display: "none",
 				},
-				...selectionMark,
 			},
 		},
 	},

@@ -5,6 +5,10 @@ import {
 import { friendNameInputImage } from "./inputImages";
 import { unityToCssLength } from "./scale";
 import {
+	commonSelectionOffImage,
+	commonSelectionOnImage,
+} from "./selectionImages";
+import {
 	commonSliderRailImage,
 	commonSliderThumbImage,
 	commonSliderTrackImage,
@@ -21,7 +25,6 @@ export const linkLikeTokens = {
 		divider: "#e7e9ea",
 		disabledText: "#d7dbde",
 		disabledBackground: "#9cacb4",
-		selectionOff: "#d0dfe8",
 		scrollbar: "#bfc5c8",
 		alertBackground: "rgb(105 99 101 / 80%)",
 		white: "#ffffff",
@@ -31,8 +34,6 @@ export const linkLikeTokens = {
 			"linear-gradient(90deg, #6bd4fc 0%, #6ecefd 10%, #73c5fd 25%, #7bb3fd 50%, #83a2fd 75%, #9ba7fd 90%, #a4aaff 100%)",
 		positiveButton:
 			"linear-gradient(90deg, #6bd4fc 0%, #6dcdfc 10%, #72c5fd 25%, #7ab1fc 50%, #84a1fd 75%, #8a98fd 90%, #8c94fe 100%)",
-		selection:
-			"linear-gradient(90deg, rgb(102 218 251) 10%, rgb(109 208 253) 25%, rgb(118 191 254) 50%, rgb(136 159 255) 75%, rgb(142 142 255) 90%)",
 		tabIndicator: "linear-gradient(90deg, #63deff, #79b2ff)",
 		footerMenu:
 			"linear-gradient(90deg, #6cd3fc 0%, #6ccffc 10%, #73c4fd 25%, #7cb4fe 50%, #85a2ff 75%, #8a97ff 90%, #8c94fe 100%)",
@@ -42,10 +43,6 @@ export const linkLikeTokens = {
 		pressedBrightness: 200 / 255,
 		disabledOpacity: 128 / 255,
 		fadeDurationMs: 100,
-	},
-	selection: {
-		markClipPath:
-			"polygon(65.217% 36.957%, 69.565% 43.478%, 45.652% 67.391%, 30.435% 52.174%, 34.783% 45.652%, 45.652% 56.522%, 60.87% 39.13%)",
 	},
 	typography: {
 		pageTitle: px(46),
@@ -137,11 +134,15 @@ export const linkLikeTokens = {
 	},
 	radio: {
 		size: px(60),
+		offImage: commonSelectionOffImage,
+		onImage: commonSelectionOnImage,
 		fontSize: px(36),
 		labelGap: px(36),
 	},
 	checkbox: {
 		size: px(46),
+		offImage: commonSelectionOffImage,
+		onImage: commonSelectionOnImage,
 		fontSize: px(35),
 		labelGap: px(18),
 	},
