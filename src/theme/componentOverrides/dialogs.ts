@@ -1,5 +1,8 @@
 import type { Components, Theme } from "@mui/material/styles";
-import { createDialogScaleKeyframes } from "../dialogAnimation";
+import {
+	createDialogOpacityKeyframes,
+	createDialogScaleKeyframes,
+} from "../dialogAnimation";
 import { linkLikeTokens } from "../tokens";
 
 const dialogOpenKeyframes = createDialogScaleKeyframes(
@@ -11,6 +14,14 @@ const dialogCloseKeyframes = createDialogScaleKeyframes(
 	"close",
 	linkLikeTokens.popup.scaleCloseSeconds,
 	linkLikeTokens.popup.initialScale,
+);
+const dialogFadeOpenKeyframes = createDialogOpacityKeyframes(
+	"open",
+	linkLikeTokens.popup.fadeOpenSeconds,
+);
+const dialogFadeCloseKeyframes = createDialogOpacityKeyframes(
+	"close",
+	linkLikeTokens.popup.fadeCloseSeconds,
 );
 
 export const dialogOverrides = {
@@ -29,6 +40,15 @@ export const dialogOverrides = {
 			},
 		},
 		styleOverrides: {
+			container: ({ ownerState }) => ({
+				animation: `${ownerState.open ? "linkLikeDialogFadeOpen" : "linkLikeDialogFadeClose"} ${
+					(ownerState.open
+						? linkLikeTokens.popup.fadeOpenSeconds
+						: linkLikeTokens.popup.fadeCloseSeconds) * 1000
+				}ms linear both`,
+				"@keyframes linkLikeDialogFadeOpen": dialogFadeOpenKeyframes,
+				"@keyframes linkLikeDialogFadeClose": dialogFadeCloseKeyframes,
+			}),
 			paper: ({ ownerState }) => ({
 				isolation: "isolate",
 				position: "relative",

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	createDialogOpacityKeyframes,
 	createDialogScaleKeyframes,
 	LINK_LIKE_UI_FRAME_RATE,
 } from "../../src/theme/dialogAnimation";
@@ -26,5 +27,18 @@ describe("PopupScaleAnimation", () => {
 		expect(keyframes["100%"]).toEqual({
 			transform: "scale(0.19999999999999996)",
 		});
+	});
+
+	it("60fpsの各frameへOutQuartとInQuartのopacityを投影する", () => {
+		const openKeyframes = createDialogOpacityKeyframes("open", 0.1);
+		const closeKeyframes = createDialogOpacityKeyframes("close", 0.15);
+
+		expect(Object.keys(openKeyframes)).toHaveLength(7);
+		expect(openKeyframes["0%"]).toEqual({ opacity: 0 });
+		expect(openKeyframes["50%"]).toEqual({ opacity: 0.9375 });
+		expect(openKeyframes["100%"]).toEqual({ opacity: 1 });
+		expect(Object.keys(closeKeyframes)).toHaveLength(10);
+		expect(closeKeyframes["0%"]).toEqual({ opacity: 1 });
+		expect(closeKeyframes["100%"]).toEqual({ opacity: 0 });
 	});
 });

@@ -24,3 +24,23 @@ export function createDialogScaleKeyframes(
 
 	return keyframes;
 }
+
+export function createDialogOpacityKeyframes(
+	direction: DialogScaleDirection,
+	durationSeconds: number,
+) {
+	const frameCount = Math.round(durationSeconds * LINK_LIKE_UI_FRAME_RATE);
+	const startOpacity = direction === "open" ? 0 : 1;
+	const endOpacity = direction === "open" ? 1 : 0;
+	const keyframes: Record<string, { opacity: number }> = {};
+
+	for (let frame = 0; frame <= frameCount; frame += 1) {
+		const progress = frame / frameCount;
+		const opacity =
+			startOpacity +
+			(endOpacity - startOpacity) * quartProgress(direction, progress);
+		keyframes[`${progress * 100}%`] = { opacity };
+	}
+
+	return keyframes;
+}
