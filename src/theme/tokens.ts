@@ -5,7 +5,7 @@ const px = (unityPixels: number) => `${unityToCssPixels(unityPixels)}px`;
 export const linkLikeTokens = {
 	color: {
 		text: "#5e6c75",
-		textDark: "#323232",
+		inputText: "#5e6d75",
 		content: "#f7f8f8",
 		divider: "#e7e9ea",
 		disabledText: "#d7dbde",
@@ -20,7 +20,7 @@ export const linkLikeTokens = {
 		positiveButton:
 			"linear-gradient(90deg, rgb(107 208 251) 10%, rgb(114 199 253) 25%, rgb(122 177 252) 50%, rgb(132 160 253) 75%, rgb(139 150 255) 90%)",
 		selection:
-			"linear-gradient(90deg, rgb(110 205 254) 10%, rgb(113 197 252) 25%, rgb(122 184 252) 50%, rgb(132 163 255) 75%, rgb(138 151 254) 90%)",
+			"linear-gradient(90deg, rgb(102 218 251) 10%, rgb(109 208 253) 25%, rgb(118 191 254) 50%, rgb(136 159 255) 75%, rgb(142 142 255) 90%)",
 		tabIndicator: "linear-gradient(90deg, #64dffd, #7cb5fd)",
 	},
 	interaction: {
@@ -73,9 +73,25 @@ export const linkLikeTokens = {
 		valueFontSize: px(36),
 	},
 	radio: {
-		size: px(50),
-		fontSize: px(30),
-		labelGap: px(20),
+		size: px(60),
+		fontSize: px(36),
+		labelGap: px(36),
+	},
+	dropdown: {
+		width: px(220),
+		height: px(60),
+		radius: px(40),
+		fontSize: px(32),
+		arrowButtonSize: px(46),
+		arrowSize: px(20),
+		menuWidth: px(320),
+		menuMaxHeight: px(1240),
+		menuRadius: px(14),
+		menuItemHeight: px(62),
+		menuItemFontSize: px(36),
+	},
+	loading: {
+		size: px(218),
 	},
 } as const;
 

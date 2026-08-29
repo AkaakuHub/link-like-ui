@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { linkLikeTheme, linkLikeTokens } from "../../src/theme";
+import {
+	createLoadingCircles,
+	createLoadingIndicatorSvg,
+	linkLikeTheme,
+	linkLikeTokens,
+} from "../../src/theme";
 
 describe("5.1.0共通UIテーマ", () => {
 	it("PopupとButtonの公式値をMUI overrideへ公開する", () => {
@@ -22,5 +27,28 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.input.radius).toBe("22.666666666666664px");
 		expect(linkLikeTokens.tab.width).toBe("159.33333333333331px");
 		expect(linkLikeTokens.tab.indicatorHeight).toBe("1.7142857142857144px");
+	});
+
+	it("共通RadioとDropdownを公式寸法へ変換する", () => {
+		expect(linkLikeTokens.radio.size).toBe("20px");
+		expect(linkLikeTokens.radio.fontSize).toBe("12px");
+		expect(linkLikeTokens.radio.labelGap).toBe("12px");
+		expect(linkLikeTokens.dropdown.width).toBe("73.33333333333333px");
+		expect(linkLikeTokens.dropdown.height).toBe("20px");
+	});
+
+	it("LoadingAnimationと同じ式で8個のcircleを配置する", () => {
+		const circles = createLoadingCircles();
+
+		expect(circles).toHaveLength(8);
+		expect(circles[0]?.x).toBeCloseTo(0);
+		expect(circles[0]?.y).toBe(80);
+		expect(circles[0]?.delaySeconds).toBe(0);
+		expect(circles[2]?.x).toBeCloseTo(-80);
+		expect(circles[2]?.y).toBeCloseTo(0);
+		expect(circles[7]?.delaySeconds).toBe(7 / 8);
+		expect(createLoadingIndicatorSvg()).toContain(
+			'values="1;0;1" dur="2s" begin="0.875s"',
+		);
 	});
 });

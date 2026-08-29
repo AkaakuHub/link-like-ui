@@ -2,13 +2,16 @@ import {
 	Box,
 	Button,
 	Checkbox,
+	CircularProgress,
 	Dialog,
 	DialogActions,
 	DialogContent,
 	DialogTitle,
 	FormControlLabel,
+	MenuItem,
 	Radio,
 	RadioGroup,
+	Select,
 	Slider,
 	Stack,
 	Tab,
@@ -59,6 +62,11 @@ export function ComponentsPreview() {
 				</RadioGroup>
 
 				<FormControlLabel control={<Checkbox defaultChecked />} label="選択" />
+				<Select defaultValue="1">
+					<MenuItem value="1">1</MenuItem>
+					<MenuItem value="2">2</MenuItem>
+				</Select>
+				<CircularProgress />
 				<Slider defaultValue={50} />
 
 				<Button

@@ -1,7 +1,9 @@
 import { createTheme } from "@mui/material/styles";
+import { createLoadingIndicatorSvg } from "./loading";
 import { linkLikeTokens } from "./tokens";
 
 const interactionTransition = `${linkLikeTokens.interaction.fadeDurationMs}ms linear`;
+const loadingIndicator = `url("data:image/svg+xml,${encodeURIComponent(createLoadingIndicatorSvg())}")`;
 
 export const linkLikeTheme = createTheme({
 	cssVariables: true,
@@ -228,8 +230,15 @@ export const linkLikeTheme = createTheme({
 					height: linkLikeTokens.input.height,
 					borderRadius: linkLikeTokens.input.radius,
 					backgroundColor: linkLikeTokens.color.content,
-					color: linkLikeTokens.color.text,
+					color: linkLikeTokens.color.inputText,
 					fontSize: linkLikeTokens.input.fontSize,
+					"&:has(> .MuiSelect-select)": {
+						width: linkLikeTokens.dropdown.width,
+						height: linkLikeTokens.dropdown.height,
+						borderRadius: linkLikeTokens.dropdown.radius,
+						fontFamily: '"Poppins", sans-serif',
+						fontSize: linkLikeTokens.dropdown.fontSize,
+					},
 					"& .MuiOutlinedInput-notchedOutline": {
 						border: 0,
 					},
@@ -324,6 +333,68 @@ export const linkLikeTheme = createTheme({
 				label: {
 					fontSize: linkLikeTokens.radio.fontSize,
 					color: linkLikeTokens.color.text,
+				},
+			},
+		},
+		MuiSelect: {
+			styleOverrides: {
+				root: {
+					width: linkLikeTokens.dropdown.width,
+					fontFamily: '"Poppins", sans-serif',
+					fontSize: linkLikeTokens.dropdown.fontSize,
+				},
+				select: {
+					height: linkLikeTokens.dropdown.height,
+					minHeight: `${linkLikeTokens.dropdown.height} !important`,
+					paddingBlock: "0 !important",
+					display: "flex",
+					alignItems: "center",
+				},
+				icon: {
+					right: `calc((${linkLikeTokens.dropdown.arrowButtonSize} - ${linkLikeTokens.dropdown.arrowSize}) / 2)`,
+					width: linkLikeTokens.dropdown.arrowSize,
+					height: linkLikeTokens.dropdown.arrowSize,
+				},
+			},
+		},
+		MuiMenu: {
+			styleOverrides: {
+				paper: {
+					width: linkLikeTokens.dropdown.menuWidth,
+					maxHeight: linkLikeTokens.dropdown.menuMaxHeight,
+					borderRadius: linkLikeTokens.dropdown.menuRadius,
+					boxShadow: "none",
+				},
+				list: {
+					padding: 0,
+				},
+			},
+		},
+		MuiMenuItem: {
+			styleOverrides: {
+				root: {
+					minHeight: linkLikeTokens.dropdown.menuItemHeight,
+					paddingBlock: 0,
+					fontFamily: '"Poppins", sans-serif',
+					fontSize: linkLikeTokens.dropdown.menuItemFontSize,
+				},
+			},
+		},
+		MuiCircularProgress: {
+			defaultProps: {
+				size: linkLikeTokens.loading.size,
+				thickness: 0,
+			},
+			styleOverrides: {
+				root: {
+					backgroundImage: loadingIndicator,
+					backgroundPosition: "center",
+					backgroundRepeat: "no-repeat",
+					backgroundSize: "contain",
+					animation: "none",
+				},
+				svg: {
+					display: "none",
 				},
 			},
 		},
