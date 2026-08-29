@@ -10,7 +10,7 @@ export const linkLikeTheme = createTheme({
 	palette: {
 		mode: "light",
 		primary: {
-			main: "#7bb3fd",
+			main: linkLikeTokens.color.primary,
 			contrastText: linkLikeTokens.color.white,
 		},
 		text: {

@@ -21,6 +21,10 @@ describe("5.1.0共通UIテーマ", () => {
 	});
 
 	it("ColorTintの比率をbyte値から保持する", () => {
+		expect(linkLikeTheme.palette.primary.main).toBe("#7bb3fd");
+		expect(linkLikeTokens.gradient.tabIndicator).toBe(
+			"linear-gradient(90deg, #63deff, #79b2ff)",
+		);
 		expect(linkLikeTokens.interaction.highlightBrightness).toBe(245 / 255);
 		expect(linkLikeTokens.interaction.pressedBrightness).toBe(200 / 255);
 		expect(linkLikeTokens.interaction.disabledOpacity).toBe(128 / 255);

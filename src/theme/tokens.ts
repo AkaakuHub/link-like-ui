@@ -4,6 +4,7 @@ const px = (unityPixels: number) => `${unityToCssPixels(unityPixels)}px`;
 
 export const linkLikeTokens = {
 	color: {
+		primary: "#7bb3fd",
 		text: "#5e6c75",
 		inputText: "#5e6d75",
 		content: "#f7f8f8",
@@ -16,12 +17,12 @@ export const linkLikeTokens = {
 	},
 	gradient: {
 		header:
-			"linear-gradient(90deg, rgb(108 206 252) 10%, rgb(114 198 253) 25%, rgb(123 179 253) 50%, rgb(134 162 254) 75%, rgb(151 163 254) 90%)",
+			"linear-gradient(90deg, #6bd4fc 0%, #6ecefd 10%, #73c5fd 25%, #7bb3fd 50%, #83a2fd 75%, #9ba7fd 90%, #a4aaff 100%)",
 		positiveButton:
 			"linear-gradient(90deg, #6bd4fc 0%, #6dcdfc 10%, #72c5fd 25%, #7ab1fc 50%, #84a1fd 75%, #8a98fd 90%, #8c94fe 100%)",
 		selection:
 			"linear-gradient(90deg, rgb(102 218 251) 10%, rgb(109 208 253) 25%, rgb(118 191 254) 50%, rgb(136 159 255) 75%, rgb(142 142 255) 90%)",
-		tabIndicator: "linear-gradient(90deg, #64dffd, #7cb5fd)",
+		tabIndicator: "linear-gradient(90deg, #63deff, #79b2ff)",
 		sliderFill: `linear-gradient(90deg, #61dfff 0, #61dfff ${px(4)}, #64defd ${px(4)}, #64defd ${px(7)}, #928aff calc(100% - ${px(7)}), #9486ff calc(100% - ${px(6)}), #9486ff 100%)`,
 		sliderRail: `linear-gradient(90deg, #efefef 0, #efefef ${px(4)}, #eff1f8 ${px(4)}, #eff1f8 ${px(7)}, #eff1f8 calc(100% - ${px(7)}), #f1f1fe calc(100% - ${px(6)}), #f1f1fe 100%)`,
 	},
