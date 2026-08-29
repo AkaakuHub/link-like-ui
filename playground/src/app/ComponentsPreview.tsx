@@ -9,10 +9,12 @@ import {
 	DialogTitle,
 	FormControlLabel,
 	MenuItem,
+	Pagination,
 	Radio,
 	RadioGroup,
 	Select,
 	Slider,
+	Snackbar,
 	Stack,
 	Switch,
 	Tab,
@@ -84,6 +86,8 @@ export function ComponentsPreview() {
 					<MenuItem value="2">2</MenuItem>
 				</Select>
 				<CircularProgress />
+				<Pagination count={5} page={2} />
+				<Pagination count={5} page={2} size="small" />
 				<Slider defaultValue={50} />
 
 				<Button
@@ -121,6 +125,7 @@ export function ComponentsPreview() {
 					</Button>
 				</DialogActions>
 			</Dialog>
+			<Snackbar message="フォロー数が上限に達しています" open />
 		</Box>
 	);
 }
