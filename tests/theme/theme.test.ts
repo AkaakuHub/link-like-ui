@@ -122,6 +122,7 @@ describe("5.1.0共通UIテーマ", () => {
 	});
 
 	it("共通RadioとDropdownを公式寸法へ変換する", () => {
+		expect(linkLikeTokens.color.selectionDisabledText).toBe("#d0dfe8");
 		expectUnityLength(linkLikeTokens.radio.size, 50);
 		expect(linkLikeTokens.radio.offImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.radio.onImage).toContain("data:image/png;base64");

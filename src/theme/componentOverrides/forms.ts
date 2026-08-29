@@ -199,6 +199,9 @@ export const formOverrides = {
 			root: {
 				gap: linkLikeTokens.radio.labelGap,
 				margin: 0,
+				"& .MuiFormControlLabel-label.Mui-disabled": {
+					color: linkLikeTokens.color.selectionDisabledText,
+				},
 				"&:has(.MuiCheckbox-root)": {
 					gap: linkLikeTokens.checkbox.labelGap,
 				},

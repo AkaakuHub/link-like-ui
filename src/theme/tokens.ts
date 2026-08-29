@@ -42,6 +42,7 @@ export const linkLikeTokens = {
 		inputText: "#5e6d75",
 		content: "#f7f8f8",
 		disabledText: "#d7dbde",
+		selectionDisabledText: "#d0dfe8",
 		disabledBackground: "#9cacb4",
 		alertBackground: "rgb(105 99 101 / 80%)",
 		white: "#ffffff",
