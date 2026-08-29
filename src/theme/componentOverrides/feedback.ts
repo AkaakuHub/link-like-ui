@@ -5,6 +5,27 @@ import { linkLikeTokens } from "../tokens";
 const loadingIndicator = `url("data:image/svg+xml,${encodeURIComponent(createLoadingIndicatorSvg())}")`;
 
 export const feedbackOverrides = {
+	MuiBadge: {
+		styleOverrides: {
+			badge: {
+				width: linkLikeTokens.badge.size,
+				minWidth: 0,
+				height: linkLikeTokens.badge.size,
+				padding: 0,
+				borderRadius: 0,
+				backgroundColor: "transparent",
+				backgroundImage: linkLikeTokens.badge.image,
+				backgroundPosition: "center",
+				backgroundRepeat: "no-repeat",
+				backgroundSize: "contain",
+				color: linkLikeTokens.color.white,
+				fontFamily: '"Poppins", sans-serif',
+				fontSize: linkLikeTokens.badge.fontSize,
+				fontWeight: 400,
+				lineHeight: "normal",
+			},
+		},
+	},
 	MuiSnackbar: {
 		defaultProps: {
 			anchorOrigin: {

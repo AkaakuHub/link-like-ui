@@ -123,6 +123,12 @@ describe("5.1.0共通UIテーマ", () => {
 		).toBe(true);
 	});
 
+	it("共通通知BadgeをMUI Badgeへ割り当てる", () => {
+		expect(linkLikeTokens.badge.size).toBe("16px");
+		expect(linkLikeTokens.badge.fontSize).toBe("11.666666666666666px");
+		expect(linkLikeTokens.badge.image).toContain("data:image/png;base64");
+	});
+
 	it("FootPanelをMUI BottomNavigationへ割り当てる", () => {
 		expect(linkLikeTokens.footer.height).toBe("53.33333333333333px");
 		expect(linkLikeTokens.footer.separatorLeft).toBe("120px");
