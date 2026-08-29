@@ -61,6 +61,7 @@ export function ComponentsPreview() {
 				</Stack>
 
 				<TextField placeholder="名前を入力してください" />
+				<TextField disabled value="入力済み" />
 
 				<Tabs
 					value={tab}

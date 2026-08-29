@@ -34,7 +34,22 @@ export const formOverrides = {
 					borderImageSlice: linkLikeTokens.input.spriteSlice,
 					borderImageRepeat: "stretch",
 					borderImageWidth: 1,
+					transition: `filter ${linkLikeTokens.interaction.fadeDurationMs}ms linear`,
 					pointerEvents: "none",
+				},
+				"&:hover::before, &.Mui-focused::before": {
+					filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
+				},
+				"&:active::before": {
+					filter: `brightness(${linkLikeTokens.interaction.pressedBrightness})`,
+				},
+				"&.Mui-disabled": {
+					color: linkLikeTokens.color.inputText,
+					"&::before": {
+						filter: "none",
+						borderImageSource: linkLikeTokens.input.disabledSpriteImage,
+						opacity: linkLikeTokens.input.disabledOpacity,
+					},
 				},
 				"&:has(> .MuiSelect-select)": {
 					width: linkLikeTokens.dropdown.width,
@@ -59,6 +74,10 @@ export const formOverrides = {
 			input: {
 				padding: `0 ${linkLikeTokens.input.horizontalPadding}`,
 				textAlign: "center",
+				"&.Mui-disabled": {
+					color: linkLikeTokens.color.inputText,
+					WebkitTextFillColor: linkLikeTokens.color.inputText,
+				},
 				"&:placeholder-shown": {
 					fontFamily: linkLikeTokens.input.placeholderFontFamily,
 					lineHeight: linkLikeTokens.input.placeholderLineHeight,

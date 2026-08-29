@@ -11,6 +11,7 @@ import {
 	footerHomeImage,
 	footerMenuLineImage,
 } from "./footerImages";
+import { friendNameInputDisabledImage } from "./inputDisabledImage";
 import { friendNameInputImage } from "./inputImages";
 import { commonPopupImage } from "./popupImage";
 import { commonRadioOffImage, commonRadioOnImage } from "./radioImages";
@@ -114,6 +115,8 @@ export const linkLikeTokens = {
 		radius: "50%",
 		spriteBorder: px(68),
 		spriteImage: friendNameInputImage,
+		disabledSpriteImage: friendNameInputDisabledImage,
+		disabledOpacity: 128 / 255,
 		spriteSlice: "68 fill",
 		fontSize: px(40),
 		fontFamily: '"Arial", sans-serif',

@@ -84,6 +84,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.input.radius).toBe("50%");
 		expectUnityLength(linkLikeTokens.input.spriteBorder, 68);
 		expect(linkLikeTokens.input.spriteImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.input.disabledSpriteImage).toContain(
+			"data:image/png;base64",
+		);
+		expect(linkLikeTokens.input.disabledOpacity).toBe(128 / 255);
 		expect(linkLikeTokens.input.spriteSlice).toBe("68 fill");
 		expectUnityLength(linkLikeTokens.input.horizontalPadding, 10);
 		expect(linkLikeTokens.input.fontFamily).toBe('"Arial", sans-serif');
