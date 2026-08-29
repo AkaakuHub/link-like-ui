@@ -46,9 +46,6 @@ describe("5.1.0共通UIテーマ", () => {
 
 	it("ColorTintの比率をbyte値から保持する", () => {
 		expect(linkLikeTheme.palette.primary.main).toBe("#7bb3fd");
-		expect(linkLikeTokens.gradient.tabIndicator).toBe(
-			"linear-gradient(90deg, #63deff, #79b2ff)",
-		);
 		expect(linkLikeTokens.interaction.highlightBrightness).toBe(245 / 255);
 		expect(linkLikeTokens.interaction.pressedBrightness).toBe(200 / 255);
 		expect(linkLikeTokens.interaction.disabledOpacity).toBe(128 / 255);
@@ -70,13 +67,21 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.input.spriteSlice).toBe("68 fill");
 		expectUnityLength(linkLikeTokens.input.horizontalPadding, 10);
 		expectUnityLength(linkLikeTokens.tab.width, 478);
-		expectUnityLength(linkLikeTokens.tab.indicatorHeight, (6 / 140) * 120);
+		expect(linkLikeTokens.tab.offImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.tab.onImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.tab.offSlice).toBe("0 2 0 2 fill");
+		expect(linkLikeTokens.tab.dividerSlice).toBe("4 0 4 0 fill");
 		expectUnityLength(linkLikeTokens.tab.compactHeight, 82);
 		expectUnityLength(linkLikeTokens.tab.compactItemWidth, 150);
 		expectUnityLength(linkLikeTokens.tab.compactOffHeight, 67);
 		expectUnityLength(linkLikeTokens.tab.compactOffTop, (82 - 67) / 2);
 		expectUnityLength(linkLikeTokens.tab.dividerWidth, 1);
-		expect(linkLikeTokens.tab.compactSelectedBackground).toBe("#5e6d75");
+		expect(linkLikeTokens.tab.compactOffImage).toContain(
+			"data:image/png;base64",
+		);
+		expect(linkLikeTokens.tab.compactOnImage).toContain(
+			"data:image/png;base64",
+		);
 	});
 
 	it("Sliderの9-slice中央画素とhandle寸法を保持する", () => {

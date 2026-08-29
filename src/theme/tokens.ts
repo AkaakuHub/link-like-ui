@@ -13,6 +13,13 @@ import {
 	commonSliderThumbImage,
 	commonSliderTrackImage,
 } from "./sliderImages";
+import {
+	commonTabDividerImage,
+	commonTabOffImage,
+	commonTabOnImage,
+	soundTabOffImage,
+	soundTabOnImage,
+} from "./tabImages";
 
 const px = (unityPixels: number) => unityToCssLength(unityPixels);
 
@@ -34,7 +41,6 @@ export const linkLikeTokens = {
 			"linear-gradient(90deg, #6bd4fc 0%, #6ecefd 10%, #73c5fd 25%, #7bb3fd 50%, #83a2fd 75%, #9ba7fd 90%, #a4aaff 100%)",
 		positiveButton:
 			"linear-gradient(90deg, #6bd4fc 0%, #6dcdfc 10%, #72c5fd 25%, #7ab1fc 50%, #84a1fd 75%, #8a98fd 90%, #8c94fe 100%)",
-		tabIndicator: "linear-gradient(90deg, #63deff, #79b2ff)",
 		footerMenu:
 			"linear-gradient(90deg, #6cd3fc 0%, #6ccffc 10%, #73c4fd 25%, #7cb4fe 50%, #85a2ff 75%, #8a97ff 90%, #8c94fe 100%)",
 	},
@@ -102,16 +108,25 @@ export const linkLikeTokens = {
 		width: px(478),
 		height: px(120),
 		fontSize: px(40),
-		indicatorHeight: px((6 / 140) * 120),
+		offImage: commonTabOffImage,
+		offBorder: px(2),
+		offSlice: "0 2 0 2 fill",
+		onImage: commonTabOnImage,
 		dividerWidth: px(1),
+		dividerHeight: px(100),
+		dividerBorder: px(4),
+		dividerImage: commonTabDividerImage,
+		dividerSlice: "4 0 4 0 fill",
 		compactHeight: px(82),
 		compactItemWidth: px(150),
 		compactFontSize: px(26),
 		compactLabelHorizontalPadding: px(8),
 		compactOffHeight: px(67),
 		compactOffTop: px((82 - 67) / 2),
-		compactBorder: "#b8b8b8",
-		compactSelectedBackground: "#5e6d75",
+		compactOffBorder: px(16),
+		compactOffImage: soundTabOffImage,
+		compactOffSlice: "0 16 0 16 fill",
+		compactOnImage: soundTabOnImage,
 	},
 	slider: {
 		width: px(400),
