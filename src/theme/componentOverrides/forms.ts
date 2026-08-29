@@ -202,13 +202,21 @@ export const formOverrides = {
 				position: "relative",
 				minHeight: linkLikeTokens.dropdown.menuItemHeight,
 				padding: `0 ${linkLikeTokens.dropdown.menuItemPaddingRight} 0 ${linkLikeTokens.dropdown.menuItemPaddingLeft}`,
+				backgroundColor: "transparent",
 				fontFamily: '"Poppins", sans-serif',
 				fontSize: linkLikeTokens.dropdown.menuItemFontSize,
 				color: linkLikeTokens.dropdown.textColor,
 				WebkitTextStroke: `${linkLikeTokens.dropdown.menuItemOutlineWidth} ${linkLikeTokens.dropdown.textOutlineColor}`,
 				paintOrder: "stroke fill",
+				"&:hover, &.Mui-focusVisible": {
+					backgroundColor: "transparent",
+				},
 				"&.Mui-selected": {
+					backgroundColor: "transparent",
 					WebkitTextStroke: `${linkLikeTokens.dropdown.menuItemOutlineWidth} ${linkLikeTokens.dropdown.selectedTextOutlineColor}`,
+					"&:hover, &.Mui-focusVisible": {
+						backgroundColor: "transparent",
+					},
 					"&::after": {
 						content: '""',
 						position: "absolute",
