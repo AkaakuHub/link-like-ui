@@ -13,6 +13,7 @@ export const actionOverrides = {
 			root: {
 				isolation: "isolate",
 				position: "relative",
+				width: linkLikeTokens.popup.buttonWidth,
 				minWidth: linkLikeTokens.popup.buttonWidth,
 				height: linkLikeTokens.popup.buttonHeight,
 				border: 0,

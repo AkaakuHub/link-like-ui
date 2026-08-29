@@ -18,6 +18,7 @@ describe("5.1.0共通UIテーマ", () => {
 		);
 		expect(linkLikeTheme.transitions.duration.shortest).toBe(100);
 		expectUnityLength(linkLikeTokens.popup.width, 1008);
+		expectUnityLength(linkLikeTokens.popup.buttonWidth, 428);
 		expectUnityLength(linkLikeTokens.popup.buttonHeight, 158);
 		expectUnityLength(linkLikeTokens.popup.buttonVisibleInset, 19);
 		expect(linkLikeTokens.popup.buttonShadowOpacity).toBe(11 / 255);
