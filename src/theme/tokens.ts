@@ -207,7 +207,16 @@ export const linkLikeTokens = {
 		shadowOpacity: 62 / 255,
 	},
 	loading: {
-		size: px(218),
+		rootSize: 0,
+		indicatorSize: px(218),
+		indicatorLeft: px(-109),
+		indicatorTop: px(-197),
+		text: "Now Loading...",
+		textLeft: px(-300),
+		textTop: px(48),
+		textWidth: px(600),
+		textHeight: px(80),
+		textFontSize: px(48),
 	},
 	alert: {
 		top: px(810),

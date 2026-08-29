@@ -235,5 +235,15 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(loadingSvg.match(/<image /g)).toHaveLength(9);
 		expect(loadingSvg).toContain('width="64" height="64"');
 		expect(loadingSvg).not.toContain("radialGradient");
+		expect(linkLikeTokens.loading.rootSize).toBe(0);
+		expectUnityLength(linkLikeTokens.loading.indicatorSize, 218);
+		expectUnityLength(linkLikeTokens.loading.indicatorLeft, -109);
+		expectUnityLength(linkLikeTokens.loading.indicatorTop, -197);
+		expect(linkLikeTokens.loading.text).toBe("Now Loading...");
+		expectUnityLength(linkLikeTokens.loading.textLeft, -300);
+		expectUnityLength(linkLikeTokens.loading.textTop, 48);
+		expectUnityLength(linkLikeTokens.loading.textWidth, 600);
+		expectUnityLength(linkLikeTokens.loading.textHeight, 80);
+		expectUnityLength(linkLikeTokens.loading.textFontSize, 48);
 	});
 });
