@@ -118,6 +118,17 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.gradient.footerMenu).toContain("#7cb4fe 50%");
 	});
 
+	it("CommonCarouselIndicatorをMUI Paginationへ割り当てる", () => {
+		expect(linkLikeTokens.carousel.size).toBe("6.666666666666666px");
+		expect(linkLikeTokens.carousel.spacing).toBe("6.666666666666666px");
+		expect(linkLikeTokens.carousel.smallSize).toBe("5.333333333333333px");
+		expect(linkLikeTokens.carousel.smallSpacing).toBe("4px");
+		expect(linkLikeTokens.carousel.offImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.carousel.smallOnImage).toContain(
+			"data:image/png;base64",
+		);
+	});
+
 	it("LoadingAnimationと同じ式で8個のcircleを配置する", () => {
 		const circles = createLoadingCircles();
 

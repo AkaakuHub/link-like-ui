@@ -2,6 +2,58 @@ import type { Components, Theme } from "@mui/material/styles";
 import { linkLikeTokens } from "../tokens";
 
 export const navigationOverrides = {
+	MuiPagination: {
+		defaultProps: {
+			boundaryCount: 99,
+			hideNextButton: true,
+			hidePrevButton: true,
+			shape: "circular",
+		},
+		styleOverrides: {
+			root: ({ ownerState }) => ({
+				"& .MuiPagination-ul": {
+					gap:
+						ownerState.size === "small"
+							? linkLikeTokens.carousel.smallSpacing
+							: linkLikeTokens.carousel.spacing,
+				},
+			}),
+		},
+	},
+	MuiPaginationItem: {
+		styleOverrides: {
+			root: {
+				width: linkLikeTokens.carousel.size,
+				height: linkLikeTokens.carousel.size,
+				minWidth: 0,
+				margin: 0,
+				padding: 0,
+				border: 0,
+				backgroundColor: "transparent",
+				backgroundImage: linkLikeTokens.carousel.offImage,
+				backgroundPosition: "center",
+				backgroundRepeat: "no-repeat",
+				backgroundSize: "contain",
+				color: "transparent",
+				fontSize: 0,
+				"&:hover": {
+					backgroundColor: "transparent",
+				},
+				"&.Mui-selected, &.Mui-selected:hover": {
+					backgroundColor: "transparent",
+					backgroundImage: linkLikeTokens.carousel.onImage,
+				},
+				"&.MuiPaginationItem-sizeSmall": {
+					width: linkLikeTokens.carousel.smallSize,
+					height: linkLikeTokens.carousel.smallSize,
+					backgroundImage: linkLikeTokens.carousel.smallOffImage,
+					"&.Mui-selected, &.Mui-selected:hover": {
+						backgroundImage: linkLikeTokens.carousel.smallOnImage,
+					},
+				},
+			},
+		},
+	},
 	MuiBottomNavigation: {
 		styleOverrides: {
 			root: {
