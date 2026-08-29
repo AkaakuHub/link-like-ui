@@ -14,6 +14,7 @@ import {
 	Select,
 	Slider,
 	Stack,
+	Switch,
 	Tab,
 	Tabs,
 	TextField,
@@ -24,6 +25,7 @@ import { useState } from "react";
 export function ComponentsPreview() {
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [tab, setTab] = useState(0);
+	const [compactTab, setCompactTab] = useState(0);
 
 	return (
 		<Box
@@ -55,6 +57,20 @@ export function ComponentsPreview() {
 					<Tab label="絞り込み" />
 					<Tab label="並び替え" />
 				</Tabs>
+				<Tabs
+					value={compactTab}
+					variant="fullWidth"
+					onChange={(_event, value: number) => {
+						setCompactTab(value);
+					}}
+				>
+					<Tab label="1" />
+					<Tab label="2" />
+					<Tab label="3" />
+					<Tab label="4" />
+					<Tab label="5" />
+					<Tab label="6" />
+				</Tabs>
 
 				<RadioGroup defaultValue="on" row>
 					<FormControlLabel control={<Radio />} label="ON" value="on" />
@@ -62,6 +78,7 @@ export function ComponentsPreview() {
 				</RadioGroup>
 
 				<FormControlLabel control={<Checkbox defaultChecked />} label="選択" />
+				<FormControlLabel control={<Switch defaultChecked />} label="ON" />
 				<Select defaultValue="1">
 					<MenuItem value="1">1</MenuItem>
 					<MenuItem value="2">2</MenuItem>
