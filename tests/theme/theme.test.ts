@@ -106,6 +106,18 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.color.alertBackground).toBe("rgb(105 99 101 / 80%)");
 	});
 
+	it("FootPanelをMUI BottomNavigationへ割り当てる", () => {
+		expect(linkLikeTokens.footer.height).toBe("53.33333333333333px");
+		expect(linkLikeTokens.footer.separatorLeft).toBe("120px");
+		expect(linkLikeTokens.footer.separatorRight).toBe("240px");
+		expect(linkLikeTokens.footer.backLeft).toBe("46.5px");
+		expect(linkLikeTokens.footer.menuLeft).toBe("130px");
+		expect(linkLikeTokens.footer.homeLeft).toBe("287.5px");
+		expect(linkLikeTokens.footer.menuLineTop).toBe("13.666666666666666px");
+		expect(linkLikeTokens.footer.menuLineBottom).toBe("22.666666666666664px");
+		expect(linkLikeTokens.gradient.footerMenu).toContain("#7cb4fe 50%");
+	});
+
 	it("LoadingAnimationと同じ式で8個のcircleを配置する", () => {
 		const circles = createLoadingCircles();
 

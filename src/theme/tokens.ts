@@ -24,6 +24,8 @@ export const linkLikeTokens = {
 		selection:
 			"linear-gradient(90deg, rgb(102 218 251) 10%, rgb(109 208 253) 25%, rgb(118 191 254) 50%, rgb(136 159 255) 75%, rgb(142 142 255) 90%)",
 		tabIndicator: "linear-gradient(90deg, #63deff, #79b2ff)",
+		footerMenu:
+			"linear-gradient(90deg, #6cd3fc 0%, #6ccffc 10%, #73c4fd 25%, #7cb4fe 50%, #85a2ff 75%, #8a97ff 90%, #8c94fe 100%)",
 		sliderFill: `linear-gradient(90deg, #61dfff 0, #61dfff ${px(4)}, #64defd ${px(4)}, #64defd ${px(7)}, #928aff calc(100% - ${px(7)}), #9486ff calc(100% - ${px(6)}), #9486ff 100%)`,
 		sliderRail: `linear-gradient(90deg, #efefef 0, #efefef ${px(4)}, #eff1f8 ${px(4)}, #eff1f8 ${px(7)}, #eff1f8 calc(100% - ${px(7)}), #f1f1fe calc(100% - ${px(6)}), #f1f1fe 100%)`,
 	},
@@ -171,6 +173,29 @@ export const linkLikeTokens = {
 		width: px(1040),
 		height: px(220),
 		fontSize: px(36),
+	},
+	footer: {
+		height: px(160),
+		separatorWidth: px(2),
+		separatorHeight: px(125),
+		separatorLeft: px(540 - 179 - 2 / 2),
+		separatorRight: px(540 + 181 - 2 / 2),
+		backLeft: px(540 - 358.5 - 84 / 2),
+		backTop: px(160 - (80.5 + 61 / 2)),
+		backWidth: px(84),
+		backHeight: px(61),
+		menuLeft: px(540 - 300 / 2),
+		menuTop: px(80 - 112 / 2),
+		menuWidth: px(300),
+		menuHeight: px(112),
+		menuLineWidth: px(100),
+		menuLineHeight: px(6),
+		menuLineTop: px(112 / 2 - 12 - 6 / 2),
+		menuLineBottom: px(112 / 2 + 15 - 6 / 2),
+		homeLeft: px(540 + 361.5 - 78 / 2),
+		homeTop: px(160 - (80.5 + 73 / 2)),
+		homeWidth: px(78),
+		homeHeight: px(73),
 	},
 } as const;
 

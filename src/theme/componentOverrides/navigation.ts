@@ -2,6 +2,93 @@ import type { Components, Theme } from "@mui/material/styles";
 import { linkLikeTokens } from "../tokens";
 
 export const navigationOverrides = {
+	MuiBottomNavigation: {
+		styleOverrides: {
+			root: {
+				position: "relative",
+				width: "100%",
+				height: linkLikeTokens.footer.height,
+				backgroundColor: linkLikeTokens.color.white,
+				"&::before, &::after": {
+					content: '""',
+					position: "absolute",
+					top: "50%",
+					zIndex: 1,
+					width: linkLikeTokens.footer.separatorWidth,
+					height: linkLikeTokens.footer.separatorHeight,
+					transform: "translateY(-50%)",
+					backgroundColor: linkLikeTokens.color.divider,
+				},
+				"&::before": {
+					left: linkLikeTokens.footer.separatorLeft,
+				},
+				"&::after": {
+					left: linkLikeTokens.footer.separatorRight,
+				},
+			},
+		},
+	},
+	MuiBottomNavigationAction: {
+		styleOverrides: {
+			root: {
+				position: "absolute",
+				minWidth: 0,
+				maxWidth: "none",
+				padding: 0,
+				color: linkLikeTokens.color.primary,
+				"& .MuiBottomNavigationAction-label": {
+					display: "none",
+				},
+				"&:nth-of-type(1)": {
+					left: linkLikeTokens.footer.backLeft,
+					top: linkLikeTokens.footer.backTop,
+					width: linkLikeTokens.footer.backWidth,
+					height: linkLikeTokens.footer.backHeight,
+				},
+				"&:nth-of-type(2)": {
+					left: linkLikeTokens.footer.menuLeft,
+					top: linkLikeTokens.footer.menuTop,
+					width: linkLikeTokens.footer.menuWidth,
+					height: linkLikeTokens.footer.menuHeight,
+					"&::before, &::after": {
+						content: '""',
+						position: "absolute",
+						left: "50%",
+						width: linkLikeTokens.footer.menuLineWidth,
+						height: linkLikeTokens.footer.menuLineHeight,
+						transform: "translateX(-50%)",
+						background: linkLikeTokens.gradient.footerMenu,
+					},
+					"&::before": {
+						top: linkLikeTokens.footer.menuLineTop,
+					},
+					"&::after": {
+						top: linkLikeTokens.footer.menuLineBottom,
+					},
+					"& > .MuiSvgIcon-root": {
+						display: "none",
+					},
+				},
+				"&:nth-of-type(3)": {
+					left: linkLikeTokens.footer.homeLeft,
+					top: linkLikeTokens.footer.homeTop,
+					width: linkLikeTokens.footer.homeWidth,
+					height: linkLikeTokens.footer.homeHeight,
+				},
+				"&.Mui-selected": {
+					color: linkLikeTokens.color.primary,
+				},
+				"&:nth-of-type(1) > .MuiSvgIcon-root": {
+					width: linkLikeTokens.footer.backWidth,
+					height: linkLikeTokens.footer.backHeight,
+				},
+				"&:nth-of-type(3) > .MuiSvgIcon-root": {
+					width: linkLikeTokens.footer.homeWidth,
+					height: linkLikeTokens.footer.homeHeight,
+				},
+			},
+		},
+	},
 	MuiTabs: {
 		styleOverrides: {
 			root: {
