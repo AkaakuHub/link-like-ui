@@ -4,7 +4,7 @@ import {
 	scaleUnityPixels,
 	unityToCssLength,
 	unityToCssPixels,
-} from "../../src/theme";
+} from "../../src/theme/scale";
 
 describe("公式CanvasScalerの寸法変換", () => {
 	it("1080×1920の公式単位を360×640のCSS寸法へ変換する", () => {

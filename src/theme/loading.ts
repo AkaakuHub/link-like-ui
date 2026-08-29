@@ -1,12 +1,12 @@
 import { loadingCircleImage, loadingStarImage } from "./loadingImages";
 
-export const LINK_LIKE_LOADING_CIRCLE_COUNT = 8;
-export const LINK_LIKE_LOADING_RADIUS = 80;
-export const LINK_LIKE_LOADING_CIRCLE_DIAMETER = 58;
-export const LINK_LIKE_LOADING_DURATION_SECONDS = 1;
+const LINK_LIKE_LOADING_CIRCLE_COUNT = 8;
+const LINK_LIKE_LOADING_RADIUS = 80;
+const LINK_LIKE_LOADING_CIRCLE_DIAMETER = 58;
+const LINK_LIKE_LOADING_DURATION_SECONDS = 1;
 const LINK_LIKE_LOADING_STAR_DIAMETER = 64;
 
-export interface LoadingCircle {
+interface LoadingCircle {
 	x: number;
 	y: number;
 	delaySeconds: number;

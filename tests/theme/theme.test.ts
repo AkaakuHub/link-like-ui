@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { linkLikeTheme } from "../../src/theme/createLinkLikeTheme";
 import {
 	createLoadingCircles,
 	createLoadingIndicatorSvg,
-	linkLikeTheme,
-	linkLikeTokens,
-	unityToCssLength,
-} from "../../src/theme";
+} from "../../src/theme/loading";
+import { unityToCssLength } from "../../src/theme/scale";
+import { linkLikeTokens } from "../../src/theme/tokens";
 
 function expectUnityLength(actual: unknown, unityPixels: number) {
 	expect(actual).toBe(unityToCssLength(unityPixels));
