@@ -229,6 +229,19 @@ export const navigationOverrides = {
 										display: "none",
 									},
 								},
+								"&&.Mui-disabled": {
+									opacity: 1,
+									background: "transparent",
+									color: linkLikeTokens.color.selectionDisabledText,
+									"&::before": {
+										display: "block",
+										inset: 0,
+										height: "auto",
+										borderWidth: linkLikeTokens.tab.compactDisabledBorder,
+										borderImageSource: linkLikeTokens.tab.compactDisabledImage,
+										borderImageSlice: linkLikeTokens.tab.compactDisabledSlice,
+									},
+								},
 							},
 						},
 					},
@@ -285,6 +298,15 @@ export const navigationOverrides = {
 					color: linkLikeTokens.color.white,
 					"&::before": {
 						display: "none",
+					},
+				},
+				"&&.Mui-disabled": {
+					opacity: 1,
+					background: "transparent",
+					color: linkLikeTokens.color.selectionDisabledText,
+					"&::before": {
+						display: "block",
+						borderImageSource: linkLikeTokens.tab.disabledImage,
 					},
 				},
 			},

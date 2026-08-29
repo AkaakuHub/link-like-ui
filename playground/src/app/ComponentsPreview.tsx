@@ -69,7 +69,7 @@ export function ComponentsPreview() {
 					}}
 				>
 					<Tab label="絞り込み" />
-					<Tab label="並び替え" />
+					<Tab disabled label="並び替え" />
 				</Tabs>
 				<Tabs
 					value={compactTab}
@@ -83,7 +83,7 @@ export function ComponentsPreview() {
 					<Tab label="3" />
 					<Tab label="4" />
 					<Tab label="5" />
-					<Tab label="6" />
+					<Tab disabled label="6" />
 				</Tabs>
 
 				<RadioGroup defaultValue="on" row>

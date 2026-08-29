@@ -93,6 +93,7 @@ describe("5.1.0共通UIテーマ", () => {
 		);
 		expectUnityLength(linkLikeTokens.tab.width, 478);
 		expect(linkLikeTokens.tab.offImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.tab.disabledImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.tab.onImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.tab.offSlice).toBe("0 2 0 2 fill");
 		expect(linkLikeTokens.tab.dividerSlice).toBe("4 0 4 0 fill");
@@ -105,6 +106,11 @@ describe("5.1.0共通UIテーマ", () => {
 			"data:image/png;base64",
 		);
 		expect(linkLikeTokens.tab.compactOnImage).toContain(
+			"data:image/png;base64",
+		);
+		expectUnityLength(linkLikeTokens.tab.compactDisabledBorder, 10);
+		expect(linkLikeTokens.tab.compactDisabledSlice).toBe("10 fill");
+		expect(linkLikeTokens.tab.compactDisabledImage).toContain(
 			"data:image/png;base64",
 		);
 	});

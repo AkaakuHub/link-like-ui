@@ -26,6 +26,7 @@ import {
 	commonSliderTrackImage,
 } from "./sliderImages";
 import {
+	commonTabDisabledImage,
 	commonTabDividerImage,
 	commonTabOffImage,
 	commonTabOnImage,
@@ -127,6 +128,7 @@ export const linkLikeTokens = {
 		height: px(120),
 		fontSize: px(40),
 		offImage: commonTabOffImage,
+		disabledImage: commonTabDisabledImage,
 		offBorder: px(2),
 		offSlice: "0 2 0 2 fill",
 		onImage: commonTabOnImage,
@@ -145,6 +147,9 @@ export const linkLikeTokens = {
 		compactOffImage: soundTabOffImage,
 		compactOffSlice: "0 16 0 16 fill",
 		compactOnImage: soundTabOnImage,
+		compactDisabledBorder: px(10),
+		compactDisabledImage: disabledSelectionImage,
+		compactDisabledSlice: "10 fill",
 	},
 	slider: {
 		width: px(400),
