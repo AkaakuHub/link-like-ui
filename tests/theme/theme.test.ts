@@ -195,6 +195,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.footer.backgroundBorderBottom).toBe(0);
 		expectUnityLength(linkLikeTokens.footer.backgroundBorderLeft, 60);
 		expect(linkLikeTokens.footer.backgroundSlice).toBe("80 60 0 60 fill");
+		expectUnityLength(
+			linkLikeTokens.footer.backgroundTopOutset,
+			21.999984741210938,
+		);
 		expect(linkLikeTokens.footer.separatorColor).toBe("#e4e7e7");
 		expectUnityLength(linkLikeTokens.footer.separatorLeft, 540 - 179 - 2 / 2);
 		expectUnityLength(linkLikeTokens.footer.separatorRight, 540 + 181 - 2 / 2);

@@ -94,6 +94,7 @@ export const navigationOverrides = {
 				borderImageSlice: linkLikeTokens.footer.backgroundSlice,
 				borderImageRepeat: "stretch",
 				borderImageWidth: `${linkLikeTokens.footer.backgroundBorderTop} ${linkLikeTokens.footer.backgroundBorderRight} ${linkLikeTokens.footer.backgroundBorderBottom} ${linkLikeTokens.footer.backgroundBorderLeft}`,
+				borderImageOutset: `${linkLikeTokens.footer.backgroundTopOutset} 0 0`,
 				backgroundColor: "transparent",
 				"&::before, &::after": {
 					content: '""',

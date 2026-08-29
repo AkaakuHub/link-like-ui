@@ -250,6 +250,7 @@ export const linkLikeTokens = {
 		backgroundBorderBottom: 0,
 		backgroundBorderLeft: px(60),
 		backgroundSlice: "80 60 0 60 fill",
+		backgroundTopOutset: px(21.999984741210938),
 		separatorWidth: px(2),
 		separatorHeight: px(125),
 		separatorColor: "#e4e7e7",
