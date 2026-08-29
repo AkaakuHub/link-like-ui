@@ -2,6 +2,7 @@ import {
 	commonNegativeButtonImage,
 	commonPositiveButtonImage,
 } from "./buttonImages";
+import { commonDisabledButtonImage } from "./disabledButtonImage";
 import {
 	footerBackImage,
 	footerHomeImage,
@@ -71,16 +72,13 @@ export const linkLikeTokens = {
 		footerHeight: px(238),
 		buttonWidth: px(428),
 		buttonHeight: px(158),
-		buttonVisibleInset: px(19),
-		buttonVisibleRadius: px(30),
-		buttonShadowExtent: px(19),
-		buttonShadowOpacity: 11 / 255,
 		buttonPositiveImage: commonPositiveButtonImage,
 		buttonPositiveBorderWidth: `${px(46)} ${px(56)}`,
 		buttonPositiveSlice: "46 56 46 56 fill",
 		buttonNegativeImage: commonNegativeButtonImage,
 		buttonNegativeBorderWidth: px(56),
 		buttonNegativeSlice: "56 fill",
+		buttonDisabledImage: commonDisabledButtonImage,
 		backdropOpacity: 0.6666666865348816,
 		initialScale: 0.2,
 		fadeOpenSeconds: 0.10000000149011612,

@@ -22,6 +22,7 @@ export const linkLikeTheme = createTheme({
 		action: {
 			disabled: linkLikeTokens.color.disabledText,
 			disabledBackground: linkLikeTokens.color.disabledBackground,
+			disabledOpacity: linkLikeTokens.interaction.disabledOpacity,
 		},
 	},
 	typography: {

@@ -38,17 +38,14 @@ export const actionOverrides = {
 				"&:active": {
 					filter: `brightness(${linkLikeTokens.interaction.pressedBrightness})`,
 				},
-				"&.Mui-disabled": {
+				"&&.Mui-disabled": {
 					color: linkLikeTokens.color.disabledText,
 					background: "transparent",
-					opacity: linkLikeTokens.interaction.disabledOpacity,
+					opacity: 1,
 					"&::before": {
-						inset: linkLikeTokens.popup.buttonVisibleInset,
-						border: 0,
-						borderRadius: linkLikeTokens.popup.buttonVisibleRadius,
-						borderImageSource: "none",
-						background: linkLikeTokens.color.disabledBackground,
-						boxShadow: `0 0 ${linkLikeTokens.popup.buttonShadowExtent} rgb(0 0 0 / ${linkLikeTokens.popup.buttonShadowOpacity})`,
+						borderWidth: linkLikeTokens.popup.buttonNegativeBorderWidth,
+						borderImageSource: linkLikeTokens.popup.buttonDisabledImage,
+						borderImageSlice: linkLikeTokens.popup.buttonNegativeSlice,
 					},
 				},
 				variants: [
