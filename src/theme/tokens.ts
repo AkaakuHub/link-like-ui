@@ -65,6 +65,7 @@ export const linkLikeTokens = {
 		titleFontSize: px(44),
 		bodyFontSize: px(36),
 		scrollbarWidth: px(8),
+		scrollbarRadius: px(4),
 	},
 	input: {
 		width: px(703.0089111328125),

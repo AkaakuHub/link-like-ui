@@ -50,6 +50,7 @@ export const dialogOverrides = {
 				},
 				"&::-webkit-scrollbar-thumb": {
 					backgroundColor: linkLikeTokens.color.scrollbar,
+					borderRadius: linkLikeTokens.popup.scrollbarRadius,
 				},
 			},
 		},
