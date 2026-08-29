@@ -116,16 +116,18 @@ describe("5.1.0共通UIテーマ", () => {
 	});
 
 	it("共通RadioとDropdownを公式寸法へ変換する", () => {
-		expectUnityLength(linkLikeTokens.radio.size, 60);
+		expectUnityLength(linkLikeTokens.radio.size, 50);
 		expect(linkLikeTokens.radio.offImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.radio.onImage).toContain("data:image/png;base64");
-		expectUnityLength(linkLikeTokens.radio.fontSize, 36);
-		expectUnityLength(linkLikeTokens.radio.labelGap, 36);
+		expectUnityLength(linkLikeTokens.radio.fontSize, 30);
+		expectUnityLength(linkLikeTokens.radio.labelGap, 20);
 		expectUnityLength(linkLikeTokens.checkbox.size, 46);
-		expect(linkLikeTokens.checkbox.offImage).toBe(
+		expect(linkLikeTokens.checkbox.offImage).not.toBe(
 			linkLikeTokens.radio.offImage,
 		);
-		expect(linkLikeTokens.checkbox.onImage).toBe(linkLikeTokens.radio.onImage);
+		expect(linkLikeTokens.checkbox.onImage).not.toBe(
+			linkLikeTokens.radio.onImage,
+		);
 		expectUnityLength(linkLikeTokens.checkbox.labelGap, 18);
 		expectUnityLength(linkLikeTokens.dropdown.width, 220);
 		expectUnityLength(linkLikeTokens.dropdown.height, 60);

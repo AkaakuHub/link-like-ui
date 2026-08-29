@@ -12,6 +12,7 @@ import {
 } from "./footerImages";
 import { friendNameInputImage } from "./inputImages";
 import { commonPopupImage } from "./popupImage";
+import { commonRadioOffImage, commonRadioOnImage } from "./radioImages";
 import { unityToCssLength } from "./scale";
 import { commonScrollbarImage } from "./scrollbarImage";
 import {
@@ -155,11 +156,11 @@ export const linkLikeTokens = {
 		valueFontSize: px(36),
 	},
 	radio: {
-		size: px(60),
-		offImage: commonSelectionOffImage,
-		onImage: commonSelectionOnImage,
-		fontSize: px(36),
-		labelGap: px(36),
+		size: px(50),
+		offImage: commonRadioOffImage,
+		onImage: commonRadioOnImage,
+		fontSize: px(30),
+		labelGap: px(20),
 	},
 	checkbox: {
 		size: px(46),
