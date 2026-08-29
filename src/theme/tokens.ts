@@ -2,6 +2,7 @@ import {
 	commonNegativeButtonImage,
 	commonPositiveButtonImage,
 } from "./buttonImages";
+import { footerMenuLineImage } from "./footerImages";
 import { friendNameInputImage } from "./inputImages";
 import { unityToCssLength } from "./scale";
 import {
@@ -39,10 +40,6 @@ export const linkLikeTokens = {
 	gradient: {
 		header:
 			"linear-gradient(90deg, #6bd4fc 0%, #6ecefd 10%, #73c5fd 25%, #7bb3fd 50%, #83a2fd 75%, #9ba7fd 90%, #a4aaff 100%)",
-		positiveButton:
-			"linear-gradient(90deg, #6bd4fc 0%, #6dcdfc 10%, #72c5fd 25%, #7ab1fc 50%, #84a1fd 75%, #8a98fd 90%, #8c94fe 100%)",
-		footerMenu:
-			"linear-gradient(90deg, #6cd3fc 0%, #6ccffc 10%, #73c4fd 25%, #7cb4fe 50%, #85a2ff 75%, #8a97ff 90%, #8c94fe 100%)",
 	},
 	interaction: {
 		highlightBrightness: 245 / 255,
@@ -242,6 +239,7 @@ export const linkLikeTokens = {
 		menuHeight: px(112),
 		menuLineWidth: px(100),
 		menuLineHeight: px(6),
+		menuLineImage: footerMenuLineImage,
 		menuLineTop: px(112 / 2 - 12 - 6 / 2),
 		menuLineBottom: px(112 / 2 + 15 - 6 / 2),
 		homeLeft: px(540 + 361.5 - 78 / 2),

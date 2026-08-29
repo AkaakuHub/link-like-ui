@@ -136,7 +136,7 @@ export const navigationOverrides = {
 						width: linkLikeTokens.footer.menuLineWidth,
 						height: linkLikeTokens.footer.menuLineHeight,
 						transform: "translateX(-50%)",
-						background: linkLikeTokens.gradient.footerMenu,
+						background: `${linkLikeTokens.footer.menuLineImage} center / 100% 100% no-repeat`,
 					},
 					"&::before": {
 						top: linkLikeTokens.footer.menuLineTop,

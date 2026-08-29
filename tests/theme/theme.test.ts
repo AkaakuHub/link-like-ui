@@ -177,7 +177,9 @@ describe("5.1.0共通UIテーマ", () => {
 			linkLikeTokens.footer.menuLineBottom,
 			112 / 2 + 15 - 6 / 2,
 		);
-		expect(linkLikeTokens.gradient.footerMenu).toContain("#7cb4fe 50%");
+		expect(linkLikeTokens.footer.menuLineImage).toContain(
+			"data:image/png;base64",
+		);
 	});
 
 	it("CommonCarouselIndicatorをMUI Paginationへ割り当てる", () => {
