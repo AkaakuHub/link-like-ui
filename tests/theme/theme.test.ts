@@ -133,6 +133,13 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.dropdown.arrowImage).toContain(
 			"data:image/png;base64",
 		);
+		expect(linkLikeTokens.dropdown.itemPressedScale).toBe(0.949999988079071);
+		expect(linkLikeTokens.dropdown.itemPressDurationMs).toBe(
+			0.0833333358168602 * 1000,
+		);
+		expect(linkLikeTokens.dropdown.itemPressEasing).toBe(
+			"cubic-bezier(0.3333333333333333, 0, 0.6666666666666666, 1)",
+		);
 		expect(linkLikeTokens.dropdown.shadowOpacity).toBe(62 / 255);
 		expectUnityLength(linkLikeTokens.dropdown.checkSize, 20.440000534057617);
 		expectUnityLength(

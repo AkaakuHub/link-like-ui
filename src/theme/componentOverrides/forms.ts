@@ -187,6 +187,9 @@ export const formOverrides = {
 				"& path": {
 					display: "none",
 				},
+				"&.MuiSelect-iconOpen": {
+					transform: "none",
+				},
 			},
 		},
 	},
@@ -210,6 +213,8 @@ export const formOverrides = {
 				minHeight: linkLikeTokens.dropdown.menuItemHeight,
 				padding: `0 ${linkLikeTokens.dropdown.menuItemPaddingRight} 0 ${linkLikeTokens.dropdown.menuItemPaddingLeft}`,
 				backgroundColor: "transparent",
+				transformOrigin: "center",
+				transition: `transform ${linkLikeTokens.dropdown.itemPressDurationMs}ms ${linkLikeTokens.dropdown.itemPressEasing}`,
 				fontFamily: '"Poppins", sans-serif',
 				fontSize: linkLikeTokens.dropdown.menuItemFontSize,
 				color: linkLikeTokens.dropdown.textColor,
@@ -217,6 +222,9 @@ export const formOverrides = {
 				paintOrder: "stroke fill",
 				"&:hover, &.Mui-focusVisible": {
 					backgroundColor: "transparent",
+				},
+				"&:active": {
+					transform: `scale(${linkLikeTokens.dropdown.itemPressedScale})`,
 				},
 				"&.Mui-selected": {
 					backgroundColor: "transparent",
