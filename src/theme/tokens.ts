@@ -115,6 +115,17 @@ export const linkLikeTokens = {
 		fontSize: px(35),
 		labelGap: px(18),
 	},
+	switch: {
+		width: px(100),
+		height: px(60),
+		radius: px(32),
+		thumbSize: px(50),
+		thumbInset: px(5),
+		thumbTravel: px(40),
+		onBackground: "#9b91ae",
+		offBackground: "#d1d1d1",
+		transitionDurationMs: 100,
+	},
 	dropdown: {
 		width: px(220),
 		height: px(60),

@@ -469,6 +469,42 @@ export const linkLikeTheme = createTheme({
 				},
 			},
 		},
+		MuiSwitch: {
+			styleOverrides: {
+				root: {
+					width: linkLikeTokens.switch.width,
+					height: linkLikeTokens.switch.height,
+					padding: 0,
+				},
+				switchBase: {
+					top: linkLikeTokens.switch.thumbInset,
+					left: linkLikeTokens.switch.thumbInset,
+					padding: 0,
+					color: linkLikeTokens.color.white,
+					transition: `transform ${linkLikeTokens.switch.transitionDurationMs}ms linear`,
+					"&.Mui-checked": {
+						transform: `translateX(${linkLikeTokens.switch.thumbTravel})`,
+						color: linkLikeTokens.color.white,
+						"& + .MuiSwitch-track": {
+							backgroundColor: linkLikeTokens.switch.onBackground,
+							opacity: 1,
+						},
+					},
+				},
+				thumb: {
+					width: linkLikeTokens.switch.thumbSize,
+					height: linkLikeTokens.switch.thumbSize,
+					borderRadius: linkLikeTokens.switch.radius,
+					boxShadow: "none",
+				},
+				track: {
+					borderRadius: linkLikeTokens.switch.radius,
+					backgroundColor: linkLikeTokens.switch.offBackground,
+					opacity: 1,
+					transition: `background-color ${linkLikeTokens.switch.transitionDurationMs}ms linear`,
+				},
+			},
+		},
 		MuiFormControlLabel: {
 			styleOverrides: {
 				root: {

@@ -82,6 +82,16 @@ describe("5.1.0共通UIテーマ", () => {
 		);
 	});
 
+	it("RhythmGameOptionToggleをMUI Switchへ割り当てる", () => {
+		expect(linkLikeTokens.switch.width).toBe("33.33333333333333px");
+		expect(linkLikeTokens.switch.height).toBe("20px");
+		expect(linkLikeTokens.switch.thumbSize).toBe("16.666666666666664px");
+		expect(linkLikeTokens.switch.thumbTravel).toBe("13.333333333333332px");
+		expect(linkLikeTokens.switch.onBackground).toBe("#9b91ae");
+		expect(linkLikeTokens.switch.offBackground).toBe("#d1d1d1");
+		expect(linkLikeTokens.switch.transitionDurationMs).toBe(100);
+	});
+
 	it("LoadingAnimationと同じ式で8個のcircleを配置する", () => {
 		const circles = createLoadingCircles();
 
