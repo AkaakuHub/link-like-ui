@@ -167,6 +167,7 @@ describe("5.1.0共通UIテーマ", () => {
 
 	it("FootPanelをMUI BottomNavigationへ割り当てる", () => {
 		expectUnityLength(linkLikeTokens.footer.height, 160);
+		expect(linkLikeTokens.footer.separatorColor).toBe("#e4e7e7");
 		expectUnityLength(linkLikeTokens.footer.separatorLeft, 540 - 179 - 2 / 2);
 		expectUnityLength(linkLikeTokens.footer.separatorRight, 540 + 181 - 2 / 2);
 		expectUnityLength(linkLikeTokens.footer.backLeft, 540 - 358.5 - 84 / 2);

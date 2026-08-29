@@ -96,7 +96,7 @@ export const navigationOverrides = {
 					width: linkLikeTokens.footer.separatorWidth,
 					height: linkLikeTokens.footer.separatorHeight,
 					transform: "translateY(-50%)",
-					backgroundColor: linkLikeTokens.color.divider,
+					backgroundColor: linkLikeTokens.footer.separatorColor,
 				},
 				"&::before": {
 					left: linkLikeTokens.footer.separatorLeft,
