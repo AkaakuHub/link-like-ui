@@ -41,4 +41,12 @@ describe("PopupScaleAnimation", () => {
 		expect(closeKeyframes["0%"]).toEqual({ opacity: 1 });
 		expect(closeKeyframes["100%"]).toEqual({ opacity: 0 });
 	});
+
+	it("PopupBackgroundのcloseへOutQuartの色alphaを投影する", () => {
+		const keyframes = createDialogOpacityKeyframes("close", 0.15, "out");
+
+		expect(keyframes["0%"]).toEqual({ opacity: 1 });
+		expect(keyframes["100%"]).toEqual({ opacity: 0 });
+		expect(Object.values(keyframes)[3]?.opacity).toBeCloseTo(16 / 81, 15);
+	});
 });

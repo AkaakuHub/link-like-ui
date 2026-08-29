@@ -23,13 +23,30 @@ const dialogFadeCloseKeyframes = createDialogOpacityKeyframes(
 	"close",
 	linkLikeTokens.popup.fadeCloseSeconds,
 );
+const backdropFadeOpenKeyframes = createDialogOpacityKeyframes(
+	"open",
+	linkLikeTokens.popup.fadeOpenSeconds,
+	"out",
+);
+const backdropFadeCloseKeyframes = createDialogOpacityKeyframes(
+	"close",
+	linkLikeTokens.popup.fadeCloseSeconds,
+	"out",
+);
 
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
-			root: {
+			root: ({ ownerState }) => ({
 				backgroundColor: `rgb(0 0 0 / ${linkLikeTokens.popup.backdropOpacity})`,
-			},
+				animation: `${ownerState.open ? "linkLikeBackdropFadeOpen" : "linkLikeBackdropFadeClose"} ${
+					(ownerState.open
+						? linkLikeTokens.popup.fadeOpenSeconds
+						: linkLikeTokens.popup.fadeCloseSeconds) * 1000
+				}ms linear both`,
+				"@keyframes linkLikeBackdropFadeOpen": backdropFadeOpenKeyframes,
+				"@keyframes linkLikeBackdropFadeClose": backdropFadeCloseKeyframes,
+			}),
 		},
 	},
 	MuiDialog: {
