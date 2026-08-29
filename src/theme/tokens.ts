@@ -4,6 +4,7 @@ import {
 } from "./buttonImages";
 import { commonDialogContentImage } from "./dialogContentImage";
 import { commonDisabledButtonImage } from "./disabledButtonImage";
+import { disabledSelectionImage } from "./disabledSelectionImage";
 import { footerBackgroundImage } from "./footerBackgroundImage";
 import {
 	footerBackImage,
@@ -161,6 +162,9 @@ export const linkLikeTokens = {
 		onImage: commonRadioOnImage,
 		fontSize: px(30),
 		labelGap: px(20),
+		disabledImage: disabledSelectionImage,
+		disabledBorder: px(10),
+		disabledSlice: "10 fill",
 	},
 	checkbox: {
 		size: px(46),
@@ -168,6 +172,10 @@ export const linkLikeTokens = {
 		onImage: commonSelectionOnImage,
 		fontSize: px(35),
 		labelGap: px(18),
+		disabledSize: px(64),
+		disabledImage: disabledSelectionImage,
+		disabledBorder: px(10),
+		disabledSlice: "10 fill",
 	},
 	switch: {
 		width: px(100),

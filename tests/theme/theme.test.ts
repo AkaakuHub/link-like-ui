@@ -121,7 +121,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.radio.onImage).toContain("data:image/png;base64");
 		expectUnityLength(linkLikeTokens.radio.fontSize, 30);
 		expectUnityLength(linkLikeTokens.radio.labelGap, 20);
+		expectUnityLength(linkLikeTokens.radio.disabledBorder, 10);
+		expect(linkLikeTokens.radio.disabledSlice).toBe("10 fill");
 		expectUnityLength(linkLikeTokens.checkbox.size, 46);
+		expectUnityLength(linkLikeTokens.checkbox.disabledSize, 64);
 		expect(linkLikeTokens.checkbox.offImage).not.toBe(
 			linkLikeTokens.radio.offImage,
 		);

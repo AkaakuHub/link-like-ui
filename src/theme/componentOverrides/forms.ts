@@ -66,6 +66,7 @@ export const formOverrides = {
 	MuiRadio: {
 		styleOverrides: {
 			root: {
+				position: "relative",
 				width: linkLikeTokens.radio.size,
 				height: linkLikeTokens.radio.size,
 				padding: 0,
@@ -78,12 +79,29 @@ export const formOverrides = {
 				"& .MuiSvgIcon-root": {
 					display: "none",
 				},
+				"&.Mui-disabled": {
+					background: "transparent",
+					color: "transparent",
+					"&::before": {
+						content: '""',
+						position: "absolute",
+						inset: 0,
+						borderStyle: "solid",
+						borderColor: "transparent",
+						borderWidth: linkLikeTokens.radio.disabledBorder,
+						borderImageSource: linkLikeTokens.radio.disabledImage,
+						borderImageSlice: linkLikeTokens.radio.disabledSlice,
+						borderImageRepeat: "stretch",
+						borderImageWidth: 1,
+					},
+				},
 			},
 		},
 	},
 	MuiCheckbox: {
 		styleOverrides: {
 			root: {
+				position: "relative",
 				width: linkLikeTokens.checkbox.size,
 				height: linkLikeTokens.checkbox.size,
 				padding: 0,
@@ -95,6 +113,26 @@ export const formOverrides = {
 				},
 				"& .MuiSvgIcon-root": {
 					display: "none",
+				},
+				"&.Mui-disabled": {
+					background: "transparent",
+					color: "transparent",
+					"&::before": {
+						content: '""',
+						position: "absolute",
+						left: 0,
+						top: "50%",
+						width: linkLikeTokens.checkbox.disabledSize,
+						height: linkLikeTokens.checkbox.disabledSize,
+						borderStyle: "solid",
+						borderColor: "transparent",
+						borderWidth: linkLikeTokens.checkbox.disabledBorder,
+						borderImageSource: linkLikeTokens.checkbox.disabledImage,
+						borderImageSlice: linkLikeTokens.checkbox.disabledSlice,
+						borderImageRepeat: "stretch",
+						borderImageWidth: 1,
+						transform: "translateY(-50%)",
+					},
 				},
 			},
 		},
