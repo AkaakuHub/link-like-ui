@@ -194,7 +194,7 @@ export const navigationOverrides = {
 									insetInline: 0,
 									top: linkLikeTokens.tab.compactOffTop,
 									height: linkLikeTokens.tab.compactOffHeight,
-									borderBlock: `1px solid ${linkLikeTokens.tab.compactBorder}`,
+									borderBlock: `${linkLikeTokens.tab.dividerWidth} solid ${linkLikeTokens.tab.compactBorder}`,
 									pointerEvents: "none",
 								},
 								"&.Mui-selected": {

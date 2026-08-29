@@ -60,6 +60,7 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.tab.compactItemWidth, 150);
 		expectUnityLength(linkLikeTokens.tab.compactOffHeight, 67);
 		expectUnityLength(linkLikeTokens.tab.compactOffTop, (82 - 67) / 2);
+		expectUnityLength(linkLikeTokens.tab.dividerWidth, 1);
 		expect(linkLikeTokens.tab.compactSelectedBackground).toBe("#5e6d75");
 	});
 
