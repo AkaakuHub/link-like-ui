@@ -123,7 +123,7 @@ export const dialogOverrides = {
 				justifyContent: "center",
 				gap: 0,
 				padding: 0,
-				background: linkLikeTokens.color.white,
+				background: "transparent",
 			},
 		},
 	},
