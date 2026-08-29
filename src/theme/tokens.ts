@@ -1,0 +1,61 @@
+import { unityToCssPixels } from "./scale";
+
+const px = (unityPixels: number) => `${unityToCssPixels(unityPixels)}px`;
+
+export const linkLikeTokens = {
+	color: {
+		text: "#5e6c75",
+		textDark: "#323232",
+		content: "#f7f8f8",
+		disabledText: "#d7dbde",
+		disabledBackground: "#9cacb4",
+		scrollbar: "#bfc5c8",
+		white: "#ffffff",
+	},
+	gradient: {
+		header:
+			"linear-gradient(90deg, rgb(108 206 252) 10%, rgb(114 198 253) 25%, rgb(123 179 253) 50%, rgb(134 162 254) 75%, rgb(151 163 254) 90%)",
+		positiveButton:
+			"linear-gradient(90deg, rgb(107 208 251) 10%, rgb(114 199 253) 25%, rgb(122 177 252) 50%, rgb(132 160 253) 75%, rgb(139 150 255) 90%)",
+	},
+	interaction: {
+		highlightBrightness: 245 / 255,
+		pressedBrightness: 200 / 255,
+		disabledOpacity: 128 / 255,
+		fadeDurationMs: 100,
+	},
+	popup: {
+		width: px(1008),
+		titleWidth: px(896),
+		titleHeight: px(100),
+		contentWidth: px(940),
+		contentMaxHeight: px(1248),
+		footerHeight: px(238),
+		buttonWidth: px(428),
+		buttonHeight: px(158),
+		buttonRadius: px(56),
+		headerRadius: px(88),
+		titleFontSize: px(44),
+		bodyFontSize: px(36),
+		scrollbarWidth: px(8),
+	},
+	slider: {
+		width: px(400),
+		trackHeight: px(12),
+		thumbWidth: px(76),
+		thumbHeight: px(64),
+		labelWidth: px(212),
+		labelHeight: px(64),
+		valueWidth: px(104),
+		valueHeight: px(80),
+		labelFontSize: px(30),
+		valueFontSize: px(36),
+	},
+	radio: {
+		size: px(20),
+		fontSize: px(14),
+		labelGap: px(8),
+	},
+} as const;
+
+export type LinkLikeTokens = typeof linkLikeTokens;

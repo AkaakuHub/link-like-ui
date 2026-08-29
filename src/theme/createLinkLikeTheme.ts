@@ -1,0 +1,244 @@
+import { createTheme } from "@mui/material/styles";
+import { linkLikeTokens } from "./tokens";
+
+const interactionTransition = `${linkLikeTokens.interaction.fadeDurationMs}ms linear`;
+
+export const linkLikeTheme = createTheme({
+	cssVariables: true,
+	palette: {
+		mode: "light",
+		primary: {
+			main: "#7bb3fd",
+			contrastText: linkLikeTokens.color.white,
+		},
+		text: {
+			primary: linkLikeTokens.color.text,
+			secondary: linkLikeTokens.color.text,
+			disabled: linkLikeTokens.color.disabledText,
+		},
+		background: {
+			default: linkLikeTokens.color.white,
+			paper: linkLikeTokens.color.white,
+		},
+		action: {
+			disabled: linkLikeTokens.color.disabledText,
+			disabledBackground: linkLikeTokens.color.disabledBackground,
+		},
+	},
+	typography: {
+		fontFamily: '"Noto Sans JP", sans-serif',
+		fontSize: 12,
+		button: {
+			fontSize: linkLikeTokens.popup.bodyFontSize,
+			fontWeight: 500,
+			lineHeight: 1,
+			textTransform: "none",
+		},
+	},
+	shape: {
+		borderRadius: 0,
+	},
+	transitions: {
+		duration: {
+			shortest: linkLikeTokens.interaction.fadeDurationMs,
+			shorter: linkLikeTokens.interaction.fadeDurationMs,
+			short: linkLikeTokens.interaction.fadeDurationMs,
+			standard: linkLikeTokens.interaction.fadeDurationMs,
+		},
+	},
+	components: {
+		MuiCssBaseline: {
+			styleOverrides: {
+				"html, body, #app": {
+					minHeight: "100%",
+				},
+				body: {
+					margin: 0,
+					color: linkLikeTokens.color.text,
+					backgroundColor: linkLikeTokens.color.white,
+					fontSynthesis: "none",
+				},
+				"*": {
+					boxSizing: "border-box",
+				},
+			},
+		},
+		MuiButtonBase: {
+			defaultProps: {
+				disableRipple: true,
+			},
+		},
+		MuiButton: {
+			defaultProps: {
+				disableElevation: true,
+				variant: "contained",
+			},
+			styleOverrides: {
+				root: {
+					minWidth: linkLikeTokens.popup.buttonWidth,
+					height: linkLikeTokens.popup.buttonHeight,
+					border: 0,
+					borderRadius: linkLikeTokens.popup.buttonRadius,
+					boxShadow: "none",
+					transition: `filter ${interactionTransition}, opacity ${interactionTransition}`,
+					"&:hover": {
+						boxShadow: "none",
+						filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
+					},
+					"&:active": {
+						filter: `brightness(${linkLikeTokens.interaction.pressedBrightness})`,
+					},
+					"&.Mui-disabled": {
+						color: linkLikeTokens.color.disabledText,
+						background: linkLikeTokens.color.disabledBackground,
+						opacity: linkLikeTokens.interaction.disabledOpacity,
+					},
+					variants: [
+						{
+							props: { color: "primary", variant: "contained" },
+							style: {
+								background: linkLikeTokens.gradient.positiveButton,
+								color: linkLikeTokens.color.white,
+							},
+						},
+						{
+							props: { variant: "outlined" },
+							style: {
+								border: 0,
+								background: linkLikeTokens.color.white,
+								color: linkLikeTokens.color.text,
+								"&:hover": {
+									border: 0,
+									background: linkLikeTokens.color.white,
+								},
+							},
+						},
+					],
+				},
+			},
+		},
+		MuiDialog: {
+			styleOverrides: {
+				paper: {
+					width: linkLikeTokens.popup.width,
+					maxWidth: `calc(100% - ${24}px)`,
+					margin: 0,
+					borderRadius: `${linkLikeTokens.popup.headerRadius} ${linkLikeTokens.popup.headerRadius} 0 0`,
+					background: linkLikeTokens.color.content,
+					boxShadow: "none",
+					overflow: "hidden",
+				},
+			},
+		},
+		MuiDialogTitle: {
+			styleOverrides: {
+				root: {
+					display: "flex",
+					alignItems: "center",
+					justifyContent: "center",
+					height: linkLikeTokens.popup.titleHeight,
+					padding: 0,
+					background: linkLikeTokens.gradient.header,
+					color: linkLikeTokens.color.white,
+					fontSize: linkLikeTokens.popup.titleFontSize,
+					fontWeight: 500,
+					lineHeight: 1,
+				},
+			},
+		},
+		MuiDialogContent: {
+			styleOverrides: {
+				root: {
+					width: linkLikeTokens.popup.contentWidth,
+					maxHeight: linkLikeTokens.popup.contentMaxHeight,
+					marginInline: "auto",
+					padding: 0,
+					background: linkLikeTokens.color.content,
+					fontSize: linkLikeTokens.popup.bodyFontSize,
+					color: linkLikeTokens.color.text,
+					scrollbarColor: `${linkLikeTokens.color.scrollbar} transparent`,
+					scrollbarWidth: "thin",
+					"&::-webkit-scrollbar": {
+						width: linkLikeTokens.popup.scrollbarWidth,
+					},
+					"&::-webkit-scrollbar-thumb": {
+						backgroundColor: linkLikeTokens.color.scrollbar,
+					},
+				},
+			},
+		},
+		MuiDialogActions: {
+			styleOverrides: {
+				root: {
+					height: linkLikeTokens.popup.footerHeight,
+					justifyContent: "center",
+					gap: 0,
+					padding: 0,
+					background: linkLikeTokens.color.white,
+				},
+			},
+		},
+		MuiSlider: {
+			styleOverrides: {
+				root: {
+					width: linkLikeTokens.slider.width,
+					height: linkLikeTokens.slider.trackHeight,
+					padding: `${linkLikeTokens.slider.thumbHeight} 0`,
+					color: "#7bb3fd",
+				},
+				rail: {
+					height: linkLikeTokens.slider.trackHeight,
+					borderRadius: linkLikeTokens.slider.trackHeight,
+					opacity: 1,
+					backgroundColor: "#edf1f7",
+				},
+				track: {
+					height: linkLikeTokens.slider.trackHeight,
+					border: 0,
+					borderRadius: linkLikeTokens.slider.trackHeight,
+					background: linkLikeTokens.gradient.positiveButton,
+				},
+				thumb: {
+					width: linkLikeTokens.slider.thumbWidth,
+					height: linkLikeTokens.slider.thumbHeight,
+					backgroundColor: linkLikeTokens.color.white,
+					boxShadow: "0 0 8px rgb(94 108 117 / 35%)",
+					"&::before": {
+						boxShadow: "none",
+					},
+					"&:hover, &.Mui-focusVisible, &.Mui-active": {
+						boxShadow: "0 0 8px rgb(94 108 117 / 35%)",
+					},
+				},
+			},
+		},
+		MuiRadio: {
+			styleOverrides: {
+				root: {
+					width: linkLikeTokens.radio.size,
+					height: linkLikeTokens.radio.size,
+					padding: 0,
+					color: linkLikeTokens.color.textDark,
+					"&.Mui-checked": {
+						color: linkLikeTokens.color.textDark,
+					},
+					"& .MuiSvgIcon-root": {
+						fontSize: linkLikeTokens.radio.size,
+					},
+				},
+			},
+		},
+		MuiFormControlLabel: {
+			styleOverrides: {
+				root: {
+					gap: linkLikeTokens.radio.labelGap,
+					margin: 0,
+				},
+				label: {
+					fontSize: linkLikeTokens.radio.fontSize,
+					color: linkLikeTokens.color.textDark,
+				},
+			},
+		},
+	},
+});

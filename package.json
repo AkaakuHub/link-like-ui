@@ -5,6 +5,15 @@
 	"description": "A certain UI library that looks like Link-Like-OS.",
 	"license": "MIT",
 	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./theme": {
+			"types": "./dist/theme/index.d.ts",
+			"import": "./dist/theme/index.js"
+		},
+		"./styles": "./dist/styles/index.css",
 		"./*": {
 			"types": "./dist/*/index.d.ts",
 			"import": "./dist/*/index.js"
@@ -30,6 +39,7 @@
 		"check": "pnpm run fix:tailwind-canonical && pnpm run biome:check",
 		"check:ci": "pnpm run lint:tailwind-canonical && pnpm run biome:check:ci",
 		"knip": "knip --exports",
+		"test": "vitest run --config vitest.config.ts",
 		"typecheck": "tsc --noEmit",
 		"release": "bumpp && pnpm publish",
 		"prebuild:js": "pnpm run generate:icons",
@@ -41,11 +51,17 @@
 		"prepare": "lefthook install"
 	},
 	"peerDependencies": {
+		"@emotion/react": "^11.14.0",
+		"@emotion/styled": "^11.14.1",
+		"@mui/material": "^9.4.0",
 		"react": "^19.2.0",
 		"react-dom": "^19.2.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.3.14",
+		"@emotion/react": "^11.14.0",
+		"@emotion/styled": "^11.14.1",
+		"@mui/material": "^9.4.0",
 		"@svgr/rollup": "^8.1.0",
 		"@tailwindcss/cli": "^4.2.2",
 		"@tailwindcss/node": "^4.2.2",
@@ -62,7 +78,8 @@
 		"tsdown": "^0.18.1",
 		"typescript": "^5.9.3",
 		"vite": "^7.3.0",
-		"vite-plugin-svgr": "^5.0.0"
+		"vite-plugin-svgr": "^5.0.0",
+		"vitest": "^4.1.11"
 	},
 	"dependencies": {
 		"@radix-ui/react-dialog": "^1.1.15",

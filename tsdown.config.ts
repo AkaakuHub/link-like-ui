@@ -31,7 +31,19 @@ function collectEntryFiles(): Record<string, string> {
 
 export default defineConfig({
 	dts: true,
-	entry: collectEntryFiles(),
+	entry: {
+		index: "src/index.ts",
+		"theme/index": "src/theme/index.ts",
+		...collectEntryFiles(),
+	},
+	external: [
+		"@emotion/react",
+		"@emotion/styled",
+		"@mui/material",
+		"@mui/material/styles",
+		"react",
+		"react-dom",
+	],
 	platform: "neutral",
 	plugins: [svgr()],
 });

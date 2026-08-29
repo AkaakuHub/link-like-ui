@@ -13,9 +13,13 @@ cpSync(
 	"src/assets/fonts/Poppins-Regular.ttf",
 	"dist/assets/fonts/Poppins-Regular.ttf",
 );
+cpSync(
+	"src/assets/fonts/NotoSansJP-Medium.ttf",
+	"dist/assets/fonts/NotoSansJP-Medium.ttf",
+);
 
 const cssImportTarget = "dist/styles/index.css";
-const entryFiles = [];
+const entryFiles = ["dist/index.js"];
 
 for (const entryName of readdirSync("dist")) {
 	const entryPath = join("dist", entryName);
