@@ -170,8 +170,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.footer.separatorLeft, 540 - 179 - 2 / 2);
 		expectUnityLength(linkLikeTokens.footer.separatorRight, 540 + 181 - 2 / 2);
 		expectUnityLength(linkLikeTokens.footer.backLeft, 540 - 358.5 - 84 / 2);
+		expect(linkLikeTokens.footer.backImage).toContain("data:image/png;base64");
 		expectUnityLength(linkLikeTokens.footer.menuLeft, 540 - 300 / 2);
 		expectUnityLength(linkLikeTokens.footer.homeLeft, 540 + 361.5 - 78 / 2);
+		expect(linkLikeTokens.footer.homeImage).toContain("data:image/png;base64");
 		expectUnityLength(linkLikeTokens.footer.menuLineTop, 112 / 2 - 12 - 6 / 2);
 		expectUnityLength(
 			linkLikeTokens.footer.menuLineBottom,

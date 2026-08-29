@@ -123,6 +123,7 @@ export const navigationOverrides = {
 					top: linkLikeTokens.footer.backTop,
 					width: linkLikeTokens.footer.backWidth,
 					height: linkLikeTokens.footer.backHeight,
+					background: `${linkLikeTokens.footer.backImage} center / 100% 100% no-repeat`,
 				},
 				"&:nth-of-type(2)": {
 					left: linkLikeTokens.footer.menuLeft,
@@ -153,18 +154,15 @@ export const navigationOverrides = {
 					top: linkLikeTokens.footer.homeTop,
 					width: linkLikeTokens.footer.homeWidth,
 					height: linkLikeTokens.footer.homeHeight,
+					background: `${linkLikeTokens.footer.homeImage} center / 100% 100% no-repeat`,
 				},
 				"&.Mui-selected": {
 					color: linkLikeTokens.color.primary,
 				},
-				"&:nth-of-type(1) > .MuiSvgIcon-root": {
-					width: linkLikeTokens.footer.backWidth,
-					height: linkLikeTokens.footer.backHeight,
-				},
-				"&:nth-of-type(3) > .MuiSvgIcon-root": {
-					width: linkLikeTokens.footer.homeWidth,
-					height: linkLikeTokens.footer.homeHeight,
-				},
+				"&:nth-of-type(1) > .MuiSvgIcon-root, &:nth-of-type(3) > .MuiSvgIcon-root":
+					{
+						display: "none",
+					},
 			},
 		},
 	},

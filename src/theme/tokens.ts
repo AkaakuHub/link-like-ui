@@ -2,7 +2,11 @@ import {
 	commonNegativeButtonImage,
 	commonPositiveButtonImage,
 } from "./buttonImages";
-import { footerMenuLineImage } from "./footerImages";
+import {
+	footerBackImage,
+	footerHomeImage,
+	footerMenuLineImage,
+} from "./footerImages";
 import { friendNameInputImage } from "./inputImages";
 import { unityToCssLength } from "./scale";
 import {
@@ -233,6 +237,7 @@ export const linkLikeTokens = {
 		backTop: px(160 - (80.5 + 61 / 2)),
 		backWidth: px(84),
 		backHeight: px(61),
+		backImage: footerBackImage,
 		menuLeft: px(540 - 300 / 2),
 		menuTop: px(80 - 112 / 2),
 		menuWidth: px(300),
@@ -246,6 +251,7 @@ export const linkLikeTokens = {
 		homeTop: px(160 - (80.5 + 73 / 2)),
 		homeWidth: px(78),
 		homeHeight: px(73),
+		homeImage: footerHomeImage,
 	},
 	carousel: {
 		size: px(20),
