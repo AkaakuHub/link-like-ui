@@ -275,6 +275,10 @@ export const formOverrides = {
 				alignItems: "center",
 				WebkitTextStroke: `${linkLikeTokens.dropdown.textOutlineWidth} ${linkLikeTokens.dropdown.textOutlineColor}`,
 				paintOrder: "stroke fill",
+				"&.Mui-disabled": {
+					color: linkLikeTokens.dropdown.textColor,
+					WebkitTextFillColor: linkLikeTokens.dropdown.textColor,
+				},
 			},
 			icon: {
 				right: linkLikeTokens.dropdown.arrowRight,
@@ -290,6 +294,9 @@ export const formOverrides = {
 				},
 				"&.MuiSelect-iconOpen": {
 					transform: "none",
+				},
+				"&.Mui-disabled": {
+					color: linkLikeTokens.color.white,
 				},
 			},
 		},
@@ -345,6 +352,25 @@ export const formOverrides = {
 						backgroundImage: linkLikeTokens.dropdown.checkImage,
 						backgroundSize: "contain",
 						backgroundRepeat: "no-repeat",
+					},
+				},
+				"&.Mui-disabled": {
+					opacity: 1,
+					color: linkLikeTokens.color.selectionDisabledText,
+					"&::before": {
+						content: '""',
+						position: "absolute",
+						inset: 0,
+						borderStyle: "solid",
+						borderColor: "transparent",
+						borderWidth: linkLikeTokens.dropdown.disabledBorder,
+						borderImageSource: linkLikeTokens.dropdown.disabledImage,
+						borderImageSlice: linkLikeTokens.dropdown.disabledSlice,
+						borderImageRepeat: "stretch",
+						borderImageWidth: 1,
+					},
+					"&::after": {
+						display: "none",
 					},
 				},
 			},

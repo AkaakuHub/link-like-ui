@@ -176,6 +176,11 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.dropdown.checkImage).toContain(
 			"data:image/png;base64,iVBOR",
 		);
+		expectUnityLength(linkLikeTokens.dropdown.disabledBorder, 10);
+		expect(linkLikeTokens.dropdown.disabledSlice).toBe("10 fill");
+		expect(linkLikeTokens.dropdown.disabledImage).toContain(
+			"data:image/png;base64",
+		);
 	});
 
 	it("RhythmGameOptionToggleをMUI Switchへ割り当てる", () => {
