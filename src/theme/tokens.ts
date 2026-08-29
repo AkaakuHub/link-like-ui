@@ -48,6 +48,7 @@ export const linkLikeTokens = {
 		titleHeight: px(100),
 		contentWidth: px(940),
 		contentMaxHeight: px(1248),
+		footerWidth: px(1080),
 		footerHeight: px(238),
 		buttonWidth: px(428),
 		buttonHeight: px(158),

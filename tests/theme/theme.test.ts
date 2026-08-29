@@ -16,6 +16,8 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.popup.buttonHeight).toBe("52.666666666666664px");
 		expect(linkLikeTokens.popup.buttonVisibleInset).toBe("6.333333333333333px");
 		expect(linkLikeTokens.popup.buttonShadowOpacity).toBe(11 / 255);
+		expect(linkLikeTokens.popup.titleWidth).toBe("298.66666666666663px");
+		expect(linkLikeTokens.popup.footerWidth).toBe("360px");
 	});
 
 	it("ColorTintの比率をbyte値から保持する", () => {

@@ -212,7 +212,7 @@ export const linkLikeTheme = createTheme({
 					borderRadius: `${linkLikeTokens.popup.headerRadius} ${linkLikeTokens.popup.headerRadius} 0 0`,
 					background: linkLikeTokens.color.content,
 					boxShadow: "none",
-					overflow: "hidden",
+					overflow: "visible",
 				},
 			},
 		},
@@ -222,7 +222,9 @@ export const linkLikeTheme = createTheme({
 					display: "flex",
 					alignItems: "center",
 					justifyContent: "center",
+					width: linkLikeTokens.popup.titleWidth,
 					height: linkLikeTokens.popup.titleHeight,
+					marginInline: "auto",
 					padding: 0,
 					background: linkLikeTokens.gradient.header,
 					color: linkLikeTokens.color.white,
@@ -256,7 +258,11 @@ export const linkLikeTheme = createTheme({
 		MuiDialogActions: {
 			styleOverrides: {
 				root: {
+					position: "relative",
+					left: "50%",
+					width: linkLikeTokens.popup.footerWidth,
 					height: linkLikeTokens.popup.footerHeight,
+					transform: "translateX(-50%)",
 					justifyContent: "center",
 					gap: 0,
 					padding: 0,
