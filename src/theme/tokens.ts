@@ -10,6 +10,7 @@ import {
 } from "./footerImages";
 import { friendNameInputImage } from "./inputImages";
 import { unityToCssLength } from "./scale";
+import { commonScrollbarImage } from "./scrollbarImage";
 import {
 	commonSelectionOffImage,
 	commonSelectionOnImage,
@@ -37,7 +38,6 @@ export const linkLikeTokens = {
 		content: "#f7f8f8",
 		disabledText: "#d7dbde",
 		disabledBackground: "#9cacb4",
-		scrollbar: "#bfc5c8",
 		alertBackground: "rgb(105 99 101 / 80%)",
 		white: "#ffffff",
 	},
@@ -89,7 +89,9 @@ export const linkLikeTokens = {
 		titleFontSize: px(44),
 		bodyFontSize: px(36),
 		scrollbarWidth: px(8),
-		scrollbarRadius: px(4),
+		scrollbarBorder: px(8),
+		scrollbarImage: commonScrollbarImage,
+		scrollbarSlice: "8 0 8 0 fill",
 	},
 	input: {
 		width: px(703.0089111328125),

@@ -42,7 +42,11 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.popup.titleWidth, 896);
 		expectUnityLength(linkLikeTokens.popup.footerWidth, 1080);
 		expectUnityLength(linkLikeTokens.popup.scrollbarWidth, 8);
-		expectUnityLength(linkLikeTokens.popup.scrollbarRadius, 4);
+		expectUnityLength(linkLikeTokens.popup.scrollbarBorder, 8);
+		expect(linkLikeTokens.popup.scrollbarImage).toContain(
+			"data:image/png;base64",
+		);
+		expect(linkLikeTokens.popup.scrollbarSlice).toBe("8 0 8 0 fill");
 	});
 
 	it("ColorTintの比率をbyte値から保持する", () => {
