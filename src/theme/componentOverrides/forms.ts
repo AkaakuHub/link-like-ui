@@ -81,8 +81,13 @@ export const formOverrides = {
 				padding: 0,
 				background: `${linkLikeTokens.radio.offImage} center / 100% 100% no-repeat`,
 				color: "transparent",
+				transformOrigin: "center",
+				transition: `transform ${linkLikeTokens.interaction.commonTogglePressDurationMs}ms ${linkLikeTokens.interaction.commonTogglePressEasing}`,
 				"&:hover, &.Mui-focusVisible": {
 					backgroundColor: "transparent",
+				},
+				"&:active": {
+					transform: `scale(${linkLikeTokens.interaction.commonTogglePressedScale})`,
 				},
 				"&.Mui-checked": {
 					backgroundImage: linkLikeTokens.radio.onImage,
@@ -119,8 +124,13 @@ export const formOverrides = {
 				padding: 0,
 				background: `${linkLikeTokens.checkbox.offImage} center / 100% 100% no-repeat`,
 				color: "transparent",
+				transformOrigin: "center",
+				transition: `transform ${linkLikeTokens.interaction.commonTogglePressDurationMs}ms ${linkLikeTokens.interaction.commonTogglePressEasing}`,
 				"&:hover, &.Mui-focusVisible": {
 					backgroundColor: "transparent",
+				},
+				"&:active": {
+					transform: `scale(${linkLikeTokens.interaction.commonTogglePressedScale})`,
 				},
 				"&.Mui-checked": {
 					backgroundImage: linkLikeTokens.checkbox.onImage,
@@ -272,7 +282,7 @@ export const formOverrides = {
 				padding: `0 ${linkLikeTokens.dropdown.menuItemPaddingRight} 0 ${linkLikeTokens.dropdown.menuItemPaddingLeft}`,
 				backgroundColor: "transparent",
 				transformOrigin: "center",
-				transition: `transform ${linkLikeTokens.dropdown.itemPressDurationMs}ms ${linkLikeTokens.dropdown.itemPressEasing}`,
+				transition: `transform ${linkLikeTokens.interaction.commonTogglePressDurationMs}ms ${linkLikeTokens.interaction.commonTogglePressEasing}`,
 				fontFamily: '"Poppins", sans-serif',
 				fontSize: linkLikeTokens.dropdown.menuItemFontSize,
 				lineHeight: linkLikeTokens.typography.poppinsLineHeight,
@@ -283,7 +293,7 @@ export const formOverrides = {
 					backgroundColor: "transparent",
 				},
 				"&:active": {
-					transform: `scale(${linkLikeTokens.dropdown.itemPressedScale})`,
+					transform: `scale(${linkLikeTokens.interaction.commonTogglePressedScale})`,
 				},
 				"&.Mui-selected": {
 					backgroundColor: "transparent",

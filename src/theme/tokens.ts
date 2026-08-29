@@ -52,6 +52,10 @@ export const linkLikeTokens = {
 		pressedBrightness: 200 / 255,
 		disabledOpacity: 128 / 255,
 		fadeDurationMs: 100,
+		commonTogglePressedScale: 0.949999988079071,
+		commonTogglePressDurationMs: 0.0833333358168602 * 1000,
+		commonTogglePressEasing:
+			"cubic-bezier(0.3333333333333333, 0, 0.6666666666666666, 1)",
 	},
 	typography: {
 		notoSansLineHeight: 1.448,
@@ -209,10 +213,6 @@ export const linkLikeTokens = {
 		arrowRight: px(21),
 		arrowImage:
 			"url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABWZkRUNSJJPjAOWrYpkAAAFUSURBVHgB5cRjtCVn2oDh+3mravPY57RtxLYzM0kGydi2bdu2EYxi22bbPH2szap6n2/Vj7PWXr06mWimZ773x3WhqjybDMCzyQA8mwzAs8kAPJsMwLPJADybDAAQAN1AB8CTBeSAHqAZIGEAgB8Bu4A9wBsAngzgZcBOYAh4LoABVgJvAEgAPwfeAPBEgDcAPwdIAN8DMMCDALWAnwNvANgX4A3AzwEmATsBDADwRoBawM+BNwDUAt4A/BygFvBOAAMA/AJ4I0At4OfAGwASwBuAnwPUAg4AHgQwAAngF8AbAWoBPwfekAB+DlALOAB4ECBhACYBvwDOBagF/DwBUAs4AHgQYJIBqAVcBJwL8ESAA4AHAWoZgL0BFwFvBNgX4ADgQYC9GYB9AX4BvBGgFnAA8CDAvhiAxwP8AngjQAI4AHgQ4PEYgCcC/AKQBPAgwBP5P0TvX+uaMA5ZAAAAAElFTkSuQmCC)",
-		itemPressedScale: 0.949999988079071,
-		itemPressDurationMs: 0.0833333358168602 * 1000,
-		itemPressEasing:
-			"cubic-bezier(0.3333333333333333, 0, 0.6666666666666666, 1)",
 		menuWidth: px(320),
 		menuMaxHeight: px(1240),
 		menuRadius: px(14),
