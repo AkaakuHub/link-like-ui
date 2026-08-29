@@ -10,7 +10,11 @@ export function unityToCssPixels(unityPixels: number): number {
 }
 
 export function unityToCssLength(unityPixels: number): string {
-	return `min(${(unityPixels / LINK_LIKE_REFERENCE_WIDTH) * 100}vw, ${(unityPixels / LINK_LIKE_REFERENCE_HEIGHT) * 100}dvh)`;
+	if (unityPixels === 0) return "0px";
+
+	const magnitude = Math.abs(unityPixels);
+	const scaledLength = `min(${(magnitude / LINK_LIKE_REFERENCE_WIDTH) * 100}vw, ${(magnitude / LINK_LIKE_REFERENCE_HEIGHT) * 100}dvh)`;
+	return unityPixels < 0 ? `calc(-1 * ${scaledLength})` : scaledLength;
 }
 
 export function calculateExpandScale(
