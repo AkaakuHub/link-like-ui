@@ -81,6 +81,9 @@ export const formOverrides = {
 				padding: 0,
 				background: `${linkLikeTokens.radio.offImage} center / 100% 100% no-repeat`,
 				color: "transparent",
+				"&:hover, &.Mui-focusVisible": {
+					backgroundColor: "transparent",
+				},
 				"&.Mui-checked": {
 					backgroundImage: linkLikeTokens.radio.onImage,
 					color: "transparent",
@@ -116,6 +119,9 @@ export const formOverrides = {
 				padding: 0,
 				background: `${linkLikeTokens.checkbox.offImage} center / 100% 100% no-repeat`,
 				color: "transparent",
+				"&:hover, &.Mui-focusVisible": {
+					backgroundColor: "transparent",
+				},
 				"&.Mui-checked": {
 					backgroundImage: linkLikeTokens.checkbox.onImage,
 					color: "transparent",
