@@ -110,7 +110,7 @@ export const formOverrides = {
 				left: linkLikeTokens.switch.thumbInset,
 				padding: 0,
 				color: linkLikeTokens.color.white,
-				transition: `transform ${linkLikeTokens.switch.transitionDurationMs}ms linear`,
+				transition: `transform ${linkLikeTokens.switch.transitionDurationMs}ms ${linkLikeTokens.switch.transitionEasing}`,
 				"&:hover": {
 					backgroundColor: "transparent",
 				},
@@ -136,7 +136,7 @@ export const formOverrides = {
 				borderRadius: linkLikeTokens.switch.radius,
 				backgroundColor: linkLikeTokens.switch.offBackground,
 				opacity: 1,
-				transition: `background-color ${linkLikeTokens.switch.transitionDurationMs}ms linear`,
+				transition: `background-color ${linkLikeTokens.switch.transitionDurationMs}ms ${linkLikeTokens.switch.transitionEasing}`,
 			},
 		},
 	},
