@@ -111,9 +111,15 @@ export const formOverrides = {
 				padding: 0,
 				color: linkLikeTokens.color.white,
 				transition: `transform ${linkLikeTokens.switch.transitionDurationMs}ms linear`,
+				"&:hover": {
+					backgroundColor: "transparent",
+				},
 				"&.Mui-checked": {
 					transform: `translateX(${linkLikeTokens.switch.thumbTravel})`,
 					color: linkLikeTokens.color.white,
+					"&:hover": {
+						backgroundColor: "transparent",
+					},
 					"& + .MuiSwitch-track": {
 						backgroundColor: linkLikeTokens.switch.onBackground,
 						opacity: 1,
