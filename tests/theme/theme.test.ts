@@ -67,6 +67,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.selection.markClipPath).toContain("30.435% 52.174%");
 		expect(linkLikeTokens.dropdown.width).toBe("73.33333333333333px");
 		expect(linkLikeTokens.dropdown.height).toBe("20px");
+		expect(linkLikeTokens.dropdown.textOutlineColor).toBe("#73a1fb");
+		expect(linkLikeTokens.dropdown.textPaddingLeft).toBe("10px");
+		expect(linkLikeTokens.dropdown.arrowRight).toBe("7px");
+		expect(linkLikeTokens.dropdown.shadowOpacity).toBe(62 / 255);
 	});
 
 	it("LoadingAnimationと同じ式で8個のcircleを配置する", () => {
