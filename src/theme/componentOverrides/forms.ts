@@ -180,6 +180,13 @@ export const formOverrides = {
 				width: linkLikeTokens.dropdown.arrowSize,
 				height: linkLikeTokens.dropdown.arrowSize,
 				color: linkLikeTokens.color.white,
+				backgroundImage: linkLikeTokens.dropdown.arrowImage,
+				backgroundPosition: "center",
+				backgroundRepeat: "no-repeat",
+				backgroundSize: "contain",
+				"& path": {
+					display: "none",
+				},
 			},
 		},
 	},

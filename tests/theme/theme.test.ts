@@ -129,6 +129,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.dropdown.textOutlineColor).toBe("#73a1fb");
 		expectUnityLength(linkLikeTokens.dropdown.textPaddingLeft, 30);
 		expectUnityLength(linkLikeTokens.dropdown.arrowRight, 21);
+		expectUnityLength(linkLikeTokens.dropdown.arrowSize, 20);
+		expect(linkLikeTokens.dropdown.arrowImage).toContain(
+			"data:image/png;base64",
+		);
 		expect(linkLikeTokens.dropdown.shadowOpacity).toBe(62 / 255);
 		expectUnityLength(linkLikeTokens.dropdown.checkSize, 20.440000534057617);
 		expectUnityLength(
