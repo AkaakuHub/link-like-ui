@@ -20,7 +20,9 @@ export function App() {
 
 package rootまたは`link-like-ui/theme`の読込時に、APKと同一のNotoSansJP-MediumとPoppins-Regularを定義するCSSも読み込みます。
 
-`Button`、`TextField`、`Select`、`Radio`、`Checkbox`、`Switch`、`Slider`、`Tabs`、`Pagination`、`Snackbar`、`Dialog`、`BottomNavigation`はMUI標準APIのまま使用します。
+`Button`、`TextField`、`Select`、`Radio`、`Checkbox`、`Switch`、`Slider`、`Tabs`、`Pagination`、`Snackbar`、`Dialog`、`AppBar`、`Badge`、`BottomNavigation`はMUI標準APIのまま使用します。
+
+寸法は公式`CanvasScaler`の`Expand`と同じ`min(viewport width / 1080, viewport height / 1920)`でviewportへ追従します。
 
 ## 検証
 

@@ -1,4 +1,6 @@
 import {
+	AppBar,
+	Badge,
 	Box,
 	Button,
 	Checkbox,
@@ -20,6 +22,7 @@ import {
 	Tab,
 	Tabs,
 	TextField,
+	Toolbar,
 	Typography,
 } from "@mui/material";
 import { useState } from "react";
@@ -40,6 +43,12 @@ export function ComponentsPreview() {
 				width: 360,
 			}}
 		>
+			<AppBar>
+				<Toolbar>
+					<Typography variant="h4">UI確認</Typography>
+				</Toolbar>
+			</AppBar>
+			<Toolbar />
 			<Stack spacing={4} sx={{ alignItems: "center" }}>
 				<Typography variant="h6">MUIテーマ</Typography>
 
@@ -86,6 +95,9 @@ export function ComponentsPreview() {
 					<MenuItem value="2">2</MenuItem>
 				</Select>
 				<CircularProgress />
+				<Badge badgeContent={9}>
+					<Button variant="outlined">通知</Button>
+				</Badge>
 				<Pagination count={5} page={2} />
 				<Pagination count={5} page={2} size="small" />
 				<Slider defaultValue={50} />
