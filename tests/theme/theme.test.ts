@@ -80,14 +80,15 @@ describe("5.1.0共通UIテーマ", () => {
 	});
 
 	it("Sliderの9-slice中央画素とhandle寸法を保持する", () => {
-		expect(linkLikeTokens.gradient.sliderFill).toContain(
-			`#64defd ${unityToCssLength(7)}`,
-		);
-		expect(linkLikeTokens.gradient.sliderFill).toContain("#928aff");
 		expectUnityLength(linkLikeTokens.slider.rootHeight, 88);
 		expectUnityLength(linkLikeTokens.slider.verticalPadding, (88 - 12) / 2);
-		expectUnityLength(linkLikeTokens.slider.thumbCoreWidth, 50);
-		expect(linkLikeTokens.slider.thumbShadowOpacity).toBe(16 / 255);
+		expectUnityLength(linkLikeTokens.slider.spriteBorder, 7);
+		expect(linkLikeTokens.slider.spriteSlice).toBe("0 7 0 7 fill");
+		expect(linkLikeTokens.slider.railImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.slider.trackImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.slider.thumbImage).toContain("data:image/png;base64");
+		expectUnityLength(linkLikeTokens.slider.thumbWidth, 76);
+		expectUnityLength(linkLikeTokens.slider.thumbHeight, 64);
 	});
 
 	it("共通RadioとDropdownを公式寸法へ変換する", () => {

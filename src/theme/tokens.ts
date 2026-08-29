@@ -4,6 +4,11 @@ import {
 } from "./buttonImages";
 import { friendNameInputImage } from "./inputImages";
 import { unityToCssLength } from "./scale";
+import {
+	commonSliderRailImage,
+	commonSliderThumbImage,
+	commonSliderTrackImage,
+} from "./sliderImages";
 
 const px = (unityPixels: number) => unityToCssLength(unityPixels);
 
@@ -31,8 +36,6 @@ export const linkLikeTokens = {
 		tabIndicator: "linear-gradient(90deg, #63deff, #79b2ff)",
 		footerMenu:
 			"linear-gradient(90deg, #6cd3fc 0%, #6ccffc 10%, #73c4fd 25%, #7cb4fe 50%, #85a2ff 75%, #8a97ff 90%, #8c94fe 100%)",
-		sliderFill: `linear-gradient(90deg, #61dfff 0, #61dfff ${px(4)}, #64defd ${px(4)}, #64defd ${px(7)}, #928aff calc(100% - ${px(7)}), #9486ff calc(100% - ${px(6)}), #9486ff 100%)`,
-		sliderRail: `linear-gradient(90deg, #efefef 0, #efefef ${px(4)}, #eff1f8 ${px(4)}, #eff1f8 ${px(7)}, #eff1f8 calc(100% - ${px(7)}), #f1f1fe calc(100% - ${px(6)}), #f1f1fe 100%)`,
 	},
 	interaction: {
 		highlightBrightness: 245 / 255,
@@ -118,12 +121,13 @@ export const linkLikeTokens = {
 		rootHeight: px(88),
 		trackHeight: px(12),
 		verticalPadding: px((88 - 12) / 2),
+		spriteBorder: px(7),
+		spriteSlice: "0 7 0 7 fill",
+		railImage: commonSliderRailImage,
+		trackImage: commonSliderTrackImage,
 		thumbWidth: px(76),
 		thumbHeight: px(64),
-		thumbCoreWidth: px(50),
-		thumbCoreHeight: px((49 * 64) / 76),
-		thumbShadowExtent: px(13),
-		thumbShadowOpacity: 16 / 255,
+		thumbImage: commonSliderThumbImage,
 		labelWidth: px(212),
 		labelHeight: px(64),
 		valueWidth: px(104),
