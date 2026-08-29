@@ -1,0 +1,221 @@
+import type { Components, Theme } from "@mui/material/styles";
+import { linkLikeTokens } from "../tokens";
+
+const selectionMark = {
+	"&::after": {
+		content: '""',
+		position: "absolute",
+		inset: 0,
+		backgroundColor: linkLikeTokens.color.white,
+		clipPath: linkLikeTokens.selection.markClipPath,
+	},
+} as const;
+
+export const formOverrides = {
+	MuiTextField: {
+		defaultProps: {
+			variant: "outlined",
+		},
+		styleOverrides: {
+			root: {
+				width: linkLikeTokens.input.width,
+			},
+		},
+	},
+	MuiOutlinedInput: {
+		styleOverrides: {
+			root: {
+				height: linkLikeTokens.input.height,
+				borderRadius: linkLikeTokens.input.radius,
+				backgroundColor: linkLikeTokens.color.content,
+				color: linkLikeTokens.color.inputText,
+				fontSize: linkLikeTokens.input.fontSize,
+				"&:has(> .MuiSelect-select)": {
+					width: linkLikeTokens.dropdown.width,
+					height: linkLikeTokens.dropdown.height,
+					borderRadius: linkLikeTokens.dropdown.radius,
+					fontFamily: '"Poppins", sans-serif',
+					backgroundColor: linkLikeTokens.color.white,
+					fontSize: linkLikeTokens.dropdown.fontSize,
+				},
+				"& .MuiOutlinedInput-notchedOutline": {
+					border: 0,
+				},
+				"&:hover .MuiOutlinedInput-notchedOutline, &.Mui-focused .MuiOutlinedInput-notchedOutline":
+					{
+						border: 0,
+					},
+			},
+			input: {
+				padding: `0 ${linkLikeTokens.input.horizontalPadding}`,
+				"&::placeholder": {
+					color: linkLikeTokens.input.placeholder,
+					opacity: 1,
+				},
+			},
+		},
+	},
+	MuiRadio: {
+		styleOverrides: {
+			root: {
+				position: "relative",
+				width: linkLikeTokens.radio.size,
+				height: linkLikeTokens.radio.size,
+				padding: 0,
+				borderRadius: "50%",
+				background: linkLikeTokens.color.selectionOff,
+				color: "transparent",
+				"&.Mui-checked": {
+					background: linkLikeTokens.gradient.selection,
+					color: "transparent",
+				},
+				"& .MuiSvgIcon-root": {
+					display: "none",
+				},
+				...selectionMark,
+			},
+		},
+	},
+	MuiCheckbox: {
+		styleOverrides: {
+			root: {
+				position: "relative",
+				width: linkLikeTokens.checkbox.size,
+				height: linkLikeTokens.checkbox.size,
+				padding: 0,
+				borderRadius: "50%",
+				background: linkLikeTokens.color.selectionOff,
+				color: "transparent",
+				"&.Mui-checked": {
+					background: linkLikeTokens.gradient.selection,
+					color: "transparent",
+				},
+				"& .MuiSvgIcon-root": {
+					display: "none",
+				},
+				...selectionMark,
+			},
+		},
+	},
+	MuiSwitch: {
+		styleOverrides: {
+			root: {
+				width: linkLikeTokens.switch.width,
+				height: linkLikeTokens.switch.height,
+				padding: 0,
+			},
+			switchBase: {
+				top: linkLikeTokens.switch.thumbInset,
+				left: linkLikeTokens.switch.thumbInset,
+				padding: 0,
+				color: linkLikeTokens.color.white,
+				transition: `transform ${linkLikeTokens.switch.transitionDurationMs}ms linear`,
+				"&.Mui-checked": {
+					transform: `translateX(${linkLikeTokens.switch.thumbTravel})`,
+					color: linkLikeTokens.color.white,
+					"& + .MuiSwitch-track": {
+						backgroundColor: linkLikeTokens.switch.onBackground,
+						opacity: 1,
+					},
+				},
+			},
+			thumb: {
+				width: linkLikeTokens.switch.thumbSize,
+				height: linkLikeTokens.switch.thumbSize,
+				borderRadius: linkLikeTokens.switch.radius,
+				boxShadow: "none",
+			},
+			track: {
+				borderRadius: linkLikeTokens.switch.radius,
+				backgroundColor: linkLikeTokens.switch.offBackground,
+				opacity: 1,
+				transition: `background-color ${linkLikeTokens.switch.transitionDurationMs}ms linear`,
+			},
+		},
+	},
+	MuiFormControlLabel: {
+		styleOverrides: {
+			root: {
+				gap: linkLikeTokens.radio.labelGap,
+				margin: 0,
+				"&:has(.MuiCheckbox-root)": {
+					gap: linkLikeTokens.checkbox.labelGap,
+				},
+				"&:has(.MuiCheckbox-root) .MuiFormControlLabel-label": {
+					fontSize: linkLikeTokens.checkbox.fontSize,
+				},
+			},
+			label: {
+				fontSize: linkLikeTokens.radio.fontSize,
+				color: linkLikeTokens.color.text,
+			},
+		},
+	},
+	MuiSelect: {
+		styleOverrides: {
+			root: {
+				width: linkLikeTokens.dropdown.width,
+				fontFamily: '"Poppins", sans-serif',
+				fontSize: linkLikeTokens.dropdown.fontSize,
+				color: linkLikeTokens.dropdown.textColor,
+			},
+			select: {
+				height: linkLikeTokens.dropdown.height,
+				minHeight: `${linkLikeTokens.dropdown.height} !important`,
+				padding: `0 ${linkLikeTokens.dropdown.textPaddingRight} 0 ${linkLikeTokens.dropdown.textPaddingLeft} !important`,
+				display: "flex",
+				alignItems: "center",
+				WebkitTextStroke: `${linkLikeTokens.dropdown.textOutlineWidth} ${linkLikeTokens.dropdown.textOutlineColor}`,
+				paintOrder: "stroke fill",
+			},
+			icon: {
+				right: linkLikeTokens.dropdown.arrowRight,
+				width: linkLikeTokens.dropdown.arrowSize,
+				height: linkLikeTokens.dropdown.arrowSize,
+				color: linkLikeTokens.color.white,
+			},
+		},
+	},
+	MuiMenu: {
+		styleOverrides: {
+			paper: {
+				width: linkLikeTokens.dropdown.menuWidth,
+				maxHeight: linkLikeTokens.dropdown.menuMaxHeight,
+				borderRadius: linkLikeTokens.dropdown.menuRadius,
+				boxShadow: `0 0 ${linkLikeTokens.dropdown.shadowFalloff} rgb(0 0 0 / ${linkLikeTokens.dropdown.shadowOpacity})`,
+			},
+			list: {
+				padding: 0,
+			},
+		},
+	},
+	MuiMenuItem: {
+		styleOverrides: {
+			root: {
+				position: "relative",
+				minHeight: linkLikeTokens.dropdown.menuItemHeight,
+				padding: `0 ${linkLikeTokens.dropdown.menuItemPaddingRight} 0 ${linkLikeTokens.dropdown.menuItemPaddingLeft}`,
+				fontFamily: '"Poppins", sans-serif',
+				fontSize: linkLikeTokens.dropdown.menuItemFontSize,
+				color: linkLikeTokens.dropdown.textColor,
+				WebkitTextStroke: `${linkLikeTokens.dropdown.menuItemOutlineWidth} ${linkLikeTokens.dropdown.textOutlineColor}`,
+				paintOrder: "stroke fill",
+				"&.Mui-selected": {
+					WebkitTextStroke: `${linkLikeTokens.dropdown.menuItemOutlineWidth} ${linkLikeTokens.dropdown.selectedTextOutlineColor}`,
+					"&::after": {
+						content: '""',
+						position: "absolute",
+						right: linkLikeTokens.dropdown.checkRight,
+						top: `calc(50% + ${linkLikeTokens.dropdown.checkCenterOffsetY})`,
+						width: linkLikeTokens.dropdown.checkSize,
+						height: linkLikeTokens.dropdown.checkSize,
+						transform: "translateY(-50%)",
+						backgroundImage: linkLikeTokens.dropdown.checkImage,
+						backgroundSize: "contain",
+						backgroundRepeat: "no-repeat",
+					},
+				},
+			},
+		},
+	},
+} satisfies Components<Theme>;
