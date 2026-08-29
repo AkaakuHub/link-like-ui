@@ -77,7 +77,7 @@ export const dialogOverrides = {
 				color: linkLikeTokens.color.white,
 				fontSize: linkLikeTokens.popup.titleFontSize,
 				fontWeight: 500,
-				lineHeight: "normal",
+				lineHeight: linkLikeTokens.typography.notoSansLineHeight,
 			},
 		},
 	},

@@ -51,6 +51,8 @@ export const linkLikeTokens = {
 		fadeDurationMs: 100,
 	},
 	typography: {
+		notoSansLineHeight: 1.448,
+		poppinsLineHeight: 1.5,
 		pageTitle: px(46),
 		popupTitle: px(44),
 		listTitle: px(42),

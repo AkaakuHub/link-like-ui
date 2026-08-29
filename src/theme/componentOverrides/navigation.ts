@@ -247,7 +247,7 @@ export const navigationOverrides = {
 				color: linkLikeTokens.color.white,
 				fontSize: linkLikeTokens.tab.fontSize,
 				fontWeight: 500,
-				lineHeight: "normal",
+				lineHeight: linkLikeTokens.typography.notoSansLineHeight,
 				textTransform: "none",
 				"&::before": {
 					content: '""',

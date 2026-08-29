@@ -41,6 +41,7 @@ export const formOverrides = {
 					fontFamily: '"Poppins", sans-serif',
 					backgroundColor: linkLikeTokens.color.white,
 					fontSize: linkLikeTokens.dropdown.fontSize,
+					lineHeight: linkLikeTokens.typography.poppinsLineHeight,
 					"&::before": {
 						display: "none",
 					},
@@ -164,6 +165,7 @@ export const formOverrides = {
 				width: linkLikeTokens.dropdown.width,
 				fontFamily: '"Poppins", sans-serif',
 				fontSize: linkLikeTokens.dropdown.fontSize,
+				lineHeight: linkLikeTokens.typography.poppinsLineHeight,
 				color: linkLikeTokens.dropdown.textColor,
 			},
 			select: {
@@ -217,6 +219,7 @@ export const formOverrides = {
 				transition: `transform ${linkLikeTokens.dropdown.itemPressDurationMs}ms ${linkLikeTokens.dropdown.itemPressEasing}`,
 				fontFamily: '"Poppins", sans-serif',
 				fontSize: linkLikeTokens.dropdown.menuItemFontSize,
+				lineHeight: linkLikeTokens.typography.poppinsLineHeight,
 				color: linkLikeTokens.dropdown.textColor,
 				WebkitTextStroke: `${linkLikeTokens.dropdown.menuItemOutlineWidth} ${linkLikeTokens.dropdown.textOutlineColor}`,
 				paintOrder: "stroke fill",

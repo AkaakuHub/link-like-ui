@@ -68,6 +68,9 @@ describe("5.1.0共通UIテーマ", () => {
 	});
 
 	it("Typographyを共通popupの文字階層へ割り当てる", () => {
+		expect(linkLikeTokens.typography.notoSansLineHeight).toBe(1.448);
+		expect(linkLikeTokens.typography.poppinsLineHeight).toBe(1.5);
+		expect(linkLikeTheme.typography.body1.lineHeight).toBe(1.448);
 		expectUnityLength(linkLikeTheme.typography.h1.fontSize, 46);
 		expectUnityLength(linkLikeTheme.typography.h2.fontSize, 44);
 		expectUnityLength(linkLikeTheme.typography.body1.fontSize, 36);
