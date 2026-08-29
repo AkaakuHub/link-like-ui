@@ -125,6 +125,19 @@ export const navigationOverrides = {
 				"& .MuiBottomNavigationAction-label": {
 					display: "none",
 				},
+				"&:nth-of-type(1), &:nth-of-type(3)": {
+					transition: `filter ${linkLikeTokens.interaction.fadeDurationMs}ms linear, opacity ${linkLikeTokens.interaction.fadeDurationMs}ms linear`,
+					"&:hover, &.Mui-focusVisible": {
+						filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
+					},
+					"&:active": {
+						filter: `brightness(${linkLikeTokens.interaction.pressedBrightness})`,
+					},
+					"&.Mui-disabled": {
+						filter: `brightness(${linkLikeTokens.interaction.pressedBrightness})`,
+						opacity: linkLikeTokens.interaction.disabledOpacity,
+					},
+				},
 				"&:nth-of-type(1)": {
 					left: linkLikeTokens.footer.backLeft,
 					top: linkLikeTokens.footer.backTop,
