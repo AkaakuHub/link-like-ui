@@ -211,8 +211,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(circles[2]?.x).toBeCloseTo(-80);
 		expect(circles[2]?.y).toBeCloseTo(0);
 		expect(circles[7]?.delaySeconds).toBe(7 / 8);
-		expect(createLoadingIndicatorSvg()).toContain(
-			'values="1;0;1" dur="2s" begin="0.875s"',
-		);
+		const loadingSvg = createLoadingIndicatorSvg();
+		expect(loadingSvg).toContain('values="1;0;1" dur="2s" begin="0.875s"');
+		expect(loadingSvg.match(/<image /g)).toHaveLength(9);
+		expect(loadingSvg).toContain('width="64" height="64"');
+		expect(loadingSvg).not.toContain("radialGradient");
 	});
 });
