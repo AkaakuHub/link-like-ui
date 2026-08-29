@@ -69,9 +69,10 @@ export const linkLikeTokens = {
 	input: {
 		width: px(703.0089111328125),
 		height: px(110.51589965820312),
-		radius: px(68),
+		radius: "50%",
+		spriteBorder: px(68),
 		fontSize: px(40),
-		horizontalPadding: px(20),
+		horizontalPadding: px(10),
 		placeholder: "rgb(156 172 180 / 50%)",
 	},
 	tab: {

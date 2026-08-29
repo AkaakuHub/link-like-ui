@@ -42,7 +42,9 @@ describe("5.1.0共通UIテーマ", () => {
 
 	it("入力欄とTabを公式単位から変換する", () => {
 		expect(linkLikeTokens.input.width).toBe("234.3363037109375px");
-		expect(linkLikeTokens.input.radius).toBe("22.666666666666664px");
+		expect(linkLikeTokens.input.radius).toBe("50%");
+		expect(linkLikeTokens.input.spriteBorder).toBe("22.666666666666664px");
+		expect(linkLikeTokens.input.horizontalPadding).toBe("3.333333333333333px");
 		expect(linkLikeTokens.tab.width).toBe("159.33333333333331px");
 		expect(linkLikeTokens.tab.indicatorHeight).toBe("1.7142857142857144px");
 	});
