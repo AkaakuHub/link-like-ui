@@ -127,7 +127,7 @@ export const navigationOverrides = {
 				},
 				"&:nth-of-type(1), &:nth-of-type(3)": {
 					transition: `filter ${linkLikeTokens.interaction.fadeDurationMs}ms linear, opacity ${linkLikeTokens.interaction.fadeDurationMs}ms linear`,
-					"&:hover, &.Mui-focusVisible": {
+					"&:hover, &.Mui-focusVisible, &.Mui-selected": {
 						filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
 					},
 					"&:active": {
