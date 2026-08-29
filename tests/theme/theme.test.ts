@@ -181,6 +181,9 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.switch.thumbTravel, 40);
 		expect(linkLikeTokens.switch.onBackground).toBe("#9b91ae");
 		expect(linkLikeTokens.switch.offBackground).toBe("#d1d1d1");
+		expect(linkLikeTokens.switch.disabledOnBackground).toBe("#7a7288");
+		expect(linkLikeTokens.switch.disabledOffBackground).toBe("#a4a4a4");
+		expect(linkLikeTokens.switch.disabledOpacity).toBe(128 / 255);
 		expect(linkLikeTokens.switch.transitionDurationMs).toBe(100);
 		expect(linkLikeTokens.switch.transitionEasing).toBe(
 			"cubic-bezier(0.3333333333333333, 0.6666666666666666, 0.6666666666666666, 1)",

@@ -178,6 +178,13 @@ export const formOverrides = {
 				"&:hover": {
 					backgroundColor: "transparent",
 				},
+				"&.Mui-disabled": {
+					color: linkLikeTokens.color.white,
+					"& + .MuiSwitch-track": {
+						backgroundColor: linkLikeTokens.switch.disabledOffBackground,
+						opacity: linkLikeTokens.switch.disabledOpacity,
+					},
+				},
 				"&.Mui-checked": {
 					transform: `translateX(${linkLikeTokens.switch.thumbTravel})`,
 					color: linkLikeTokens.color.white,
@@ -187,6 +194,13 @@ export const formOverrides = {
 					"& + .MuiSwitch-track": {
 						backgroundColor: linkLikeTokens.switch.onBackground,
 						opacity: 1,
+					},
+				},
+				"&.Mui-checked.Mui-disabled": {
+					color: linkLikeTokens.color.white,
+					"& + .MuiSwitch-track": {
+						backgroundColor: linkLikeTokens.switch.disabledOnBackground,
+						opacity: linkLikeTokens.switch.disabledOpacity,
 					},
 				},
 			},

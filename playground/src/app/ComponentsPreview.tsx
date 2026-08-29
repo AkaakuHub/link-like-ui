@@ -93,6 +93,10 @@ export function ComponentsPreview() {
 
 				<FormControlLabel control={<Checkbox defaultChecked />} label="選択" />
 				<FormControlLabel control={<Switch defaultChecked />} label="ON" />
+				<FormControlLabel
+					control={<Switch defaultChecked disabled />}
+					label="無効"
+				/>
 				<Select defaultValue="1">
 					<MenuItem value="1">1</MenuItem>
 					<MenuItem value="2">2</MenuItem>
