@@ -13,6 +13,7 @@ export const linkLikeTokens = {
 		disabledBackground: "#9cacb4",
 		selectionOff: "#d0dfe8",
 		scrollbar: "#bfc5c8",
+		alertBackground: "rgb(105 99 101 / 80%)",
 		white: "#ffffff",
 	},
 	gradient: {
@@ -164,6 +165,12 @@ export const linkLikeTokens = {
 	},
 	loading: {
 		size: px(218),
+	},
+	alert: {
+		top: px(810),
+		width: px(1040),
+		height: px(220),
+		fontSize: px(36),
 	},
 } as const;
 

@@ -5,6 +5,51 @@ import { linkLikeTokens } from "../tokens";
 const loadingIndicator = `url("data:image/svg+xml,${encodeURIComponent(createLoadingIndicatorSvg())}")`;
 
 export const feedbackOverrides = {
+	MuiSnackbar: {
+		defaultProps: {
+			anchorOrigin: {
+				vertical: "top",
+				horizontal: "center",
+			},
+			transitionDuration: 0,
+		},
+		styleOverrides: {
+			root: {
+				top: linkLikeTokens.alert.top,
+				left: 0,
+				right: 0,
+				bottom: "auto",
+				transform: "none",
+			},
+		},
+	},
+	MuiSnackbarContent: {
+		styleOverrides: {
+			root: {
+				width: linkLikeTokens.alert.width,
+				minWidth: 0,
+				height: linkLikeTokens.alert.height,
+				minHeight: 0,
+				padding: 0,
+				borderRadius: 0,
+				backgroundColor: linkLikeTokens.color.alertBackground,
+				boxShadow: "none",
+				color: linkLikeTokens.color.white,
+				fontSize: linkLikeTokens.alert.fontSize,
+				fontWeight: 500,
+				lineHeight: "normal",
+			},
+			message: {
+				display: "flex",
+				alignItems: "center",
+				justifyContent: "center",
+				width: "100%",
+				height: "100%",
+				padding: 0,
+				textAlign: "center",
+			},
+		},
+	},
 	MuiCircularProgress: {
 		defaultProps: {
 			size: linkLikeTokens.loading.size,

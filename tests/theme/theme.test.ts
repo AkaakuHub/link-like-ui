@@ -98,6 +98,14 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.switch.transitionDurationMs).toBe(100);
 	});
 
+	it("Header AlertをMUI Snackbarへ割り当てる", () => {
+		expect(linkLikeTokens.alert.top).toBe("270px");
+		expect(linkLikeTokens.alert.width).toBe("346.66666666666663px");
+		expect(linkLikeTokens.alert.height).toBe("73.33333333333333px");
+		expect(linkLikeTokens.alert.fontSize).toBe("12px");
+		expect(linkLikeTokens.color.alertBackground).toBe("rgb(105 99 101 / 80%)");
+	});
+
 	it("LoadingAnimationと同じ式で8個のcircleを配置する", () => {
 		const circles = createLoadingCircles();
 
