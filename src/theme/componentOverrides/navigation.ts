@@ -192,7 +192,7 @@ export const navigationOverrides = {
 									content: '""',
 									position: "absolute",
 									insetInline: 0,
-									top: `calc(50% - ${linkLikeTokens.tab.compactOffHeight} / 2)`,
+									top: linkLikeTokens.tab.compactOffTop,
 									height: linkLikeTokens.tab.compactOffHeight,
 									borderBlock: `1px solid ${linkLikeTokens.tab.compactBorder}`,
 									pointerEvents: "none",

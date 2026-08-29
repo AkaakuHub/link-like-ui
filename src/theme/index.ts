@@ -14,6 +14,7 @@ export {
 	LINK_LIKE_REFERENCE_HEIGHT,
 	LINK_LIKE_REFERENCE_WIDTH,
 	scaleUnityPixels,
+	unityToCssLength,
 	unityToCssPixels,
 } from "./scale";
 export { type LinkLikeTokens, linkLikeTokens } from "./tokens";

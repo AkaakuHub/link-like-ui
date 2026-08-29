@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	calculateExpandScale,
 	scaleUnityPixels,
+	unityToCssLength,
 	unityToCssPixels,
 } from "../../src/theme";
 
@@ -10,6 +11,12 @@ describe("公式CanvasScalerの寸法変換", () => {
 		expect(unityToCssPixels(1008)).toBe(336);
 		expect(unityToCssPixels(428)).toBeCloseTo(142.66666666666666);
 		expect(unityToCssPixels(158)).toBeCloseTo(52.666666666666664);
+	});
+
+	it("公式単位をviewport対応のCSS長へ変換する", () => {
+		expect(unityToCssLength(1080)).toBe("min(100vw, 56.25dvh)");
+		expect(unityToCssLength(1920)).toBe("min(177.77777777777777vw, 100dvh)");
+		expect(unityToCssLength(36)).toBe("min(3.3333333333333335vw, 1.875dvh)");
 	});
 
 	it("Expandは幅比と高さ比の小さい方を単一scaleにする", () => {

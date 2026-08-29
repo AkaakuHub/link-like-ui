@@ -9,6 +9,10 @@ export function unityToCssPixels(unityPixels: number): number {
 	return unityPixels * cssReferenceScale;
 }
 
+export function unityToCssLength(unityPixels: number): string {
+	return `min(${(unityPixels / LINK_LIKE_REFERENCE_WIDTH) * 100}vw, ${(unityPixels / LINK_LIKE_REFERENCE_HEIGHT) * 100}dvh)`;
+}
+
 export function calculateExpandScale(
 	viewportWidth: number,
 	viewportHeight: number,

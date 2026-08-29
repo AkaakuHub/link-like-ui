@@ -1,6 +1,6 @@
-import { unityToCssPixels } from "./scale";
+import { unityToCssLength } from "./scale";
 
-const px = (unityPixels: number) => `${unityToCssPixels(unityPixels)}px`;
+const px = (unityPixels: number) => unityToCssLength(unityPixels);
 
 export const linkLikeTokens = {
 	color: {
@@ -96,6 +96,7 @@ export const linkLikeTokens = {
 		compactFontSize: px(26),
 		compactLabelHorizontalPadding: px(8),
 		compactOffHeight: px(67),
+		compactOffTop: px((82 - 67) / 2),
 		compactBorder: "#b8b8b8",
 		compactSelectedBackground: "#5e6d75",
 	},
