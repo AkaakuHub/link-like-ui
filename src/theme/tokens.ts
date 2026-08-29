@@ -18,7 +18,7 @@ export const linkLikeTokens = {
 		header:
 			"linear-gradient(90deg, rgb(108 206 252) 10%, rgb(114 198 253) 25%, rgb(123 179 253) 50%, rgb(134 162 254) 75%, rgb(151 163 254) 90%)",
 		positiveButton:
-			"linear-gradient(90deg, rgb(107 208 251) 10%, rgb(114 199 253) 25%, rgb(122 177 252) 50%, rgb(132 160 253) 75%, rgb(139 150 255) 90%)",
+			"linear-gradient(90deg, #6bd4fc 0%, #6dcdfc 10%, #72c5fd 25%, #7ab1fc 50%, #84a1fd 75%, #8a98fd 90%, #8c94fe 100%)",
 		selection:
 			"linear-gradient(90deg, rgb(102 218 251) 10%, rgb(109 208 253) 25%, rgb(118 191 254) 50%, rgb(136 159 255) 75%, rgb(142 142 255) 90%)",
 		tabIndicator: "linear-gradient(90deg, #64dffd, #7cb5fd)",
@@ -51,7 +51,10 @@ export const linkLikeTokens = {
 		footerHeight: px(238),
 		buttonWidth: px(428),
 		buttonHeight: px(158),
-		buttonRadius: px(56),
+		buttonVisibleInset: px(19),
+		buttonVisibleRadius: px(30),
+		buttonShadowExtent: px(19),
+		buttonShadowOpacity: 11 / 255,
 		headerRadius: px(88),
 		titleFontSize: px(44),
 		bodyFontSize: px(36),

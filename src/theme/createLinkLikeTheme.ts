@@ -141,12 +141,23 @@ export const linkLikeTheme = createTheme({
 			},
 			styleOverrides: {
 				root: {
+					isolation: "isolate",
+					position: "relative",
 					minWidth: linkLikeTokens.popup.buttonWidth,
 					height: linkLikeTokens.popup.buttonHeight,
 					border: 0,
-					borderRadius: linkLikeTokens.popup.buttonRadius,
+					borderRadius: 0,
+					background: "transparent",
 					boxShadow: "none",
 					transition: `filter ${interactionTransition}, opacity ${interactionTransition}`,
+					"&::before": {
+						content: '""',
+						position: "absolute",
+						zIndex: -1,
+						inset: linkLikeTokens.popup.buttonVisibleInset,
+						borderRadius: linkLikeTokens.popup.buttonVisibleRadius,
+						boxShadow: `0 0 ${linkLikeTokens.popup.buttonShadowExtent} rgb(0 0 0 / ${linkLikeTokens.popup.buttonShadowOpacity})`,
+					},
 					"&:hover": {
 						boxShadow: "none",
 						filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
@@ -156,26 +167,35 @@ export const linkLikeTheme = createTheme({
 					},
 					"&.Mui-disabled": {
 						color: linkLikeTokens.color.disabledText,
-						background: linkLikeTokens.color.disabledBackground,
+						background: "transparent",
 						opacity: linkLikeTokens.interaction.disabledOpacity,
+						"&::before": {
+							background: linkLikeTokens.color.disabledBackground,
+						},
 					},
 					variants: [
 						{
 							props: { color: "primary", variant: "contained" },
 							style: {
-								background: linkLikeTokens.gradient.positiveButton,
+								background: "transparent",
 								color: linkLikeTokens.color.white,
+								"&::before": {
+									background: linkLikeTokens.gradient.positiveButton,
+								},
 							},
 						},
 						{
 							props: { variant: "outlined" },
 							style: {
 								border: 0,
-								background: linkLikeTokens.color.white,
+								background: "transparent",
 								color: linkLikeTokens.color.text,
+								"&::before": {
+									background: linkLikeTokens.color.white,
+								},
 								"&:hover": {
 									border: 0,
-									background: linkLikeTokens.color.white,
+									background: "transparent",
 								},
 							},
 						},
