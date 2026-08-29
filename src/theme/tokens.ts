@@ -1,3 +1,7 @@
+import {
+	commonNegativeButtonImage,
+	commonPositiveButtonImage,
+} from "./buttonImages";
 import { unityToCssLength } from "./scale";
 
 const px = (unityPixels: number) => unityToCssLength(unityPixels);
@@ -64,6 +68,12 @@ export const linkLikeTokens = {
 		buttonVisibleRadius: px(30),
 		buttonShadowExtent: px(19),
 		buttonShadowOpacity: 11 / 255,
+		buttonPositiveImage: commonPositiveButtonImage,
+		buttonPositiveBorderWidth: `${px(46)} ${px(56)}`,
+		buttonPositiveSlice: "46 56 46 56 fill",
+		buttonNegativeImage: commonNegativeButtonImage,
+		buttonNegativeBorderWidth: px(56),
+		buttonNegativeSlice: "56 fill",
 		backdropOpacity: 0.6666666865348816,
 		initialScale: 0.2,
 		fadeOpenSeconds: 0.10000000149011612,

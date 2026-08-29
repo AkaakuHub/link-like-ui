@@ -25,9 +25,11 @@ export const actionOverrides = {
 					content: '""',
 					position: "absolute",
 					zIndex: -1,
-					inset: linkLikeTokens.popup.buttonVisibleInset,
-					borderRadius: linkLikeTokens.popup.buttonVisibleRadius,
-					boxShadow: `0 0 ${linkLikeTokens.popup.buttonShadowExtent} rgb(0 0 0 / ${linkLikeTokens.popup.buttonShadowOpacity})`,
+					inset: 0,
+					borderStyle: "solid",
+					borderColor: "transparent",
+					borderImageRepeat: "stretch",
+					borderImageWidth: 1,
 				},
 				"&:hover": {
 					boxShadow: "none",
@@ -41,7 +43,12 @@ export const actionOverrides = {
 					background: "transparent",
 					opacity: linkLikeTokens.interaction.disabledOpacity,
 					"&::before": {
+						inset: linkLikeTokens.popup.buttonVisibleInset,
+						border: 0,
+						borderRadius: linkLikeTokens.popup.buttonVisibleRadius,
+						borderImageSource: "none",
 						background: linkLikeTokens.color.disabledBackground,
+						boxShadow: `0 0 ${linkLikeTokens.popup.buttonShadowExtent} rgb(0 0 0 / ${linkLikeTokens.popup.buttonShadowOpacity})`,
 					},
 				},
 				variants: [
@@ -51,7 +58,9 @@ export const actionOverrides = {
 							background: "transparent",
 							color: linkLikeTokens.color.white,
 							"&::before": {
-								background: linkLikeTokens.gradient.positiveButton,
+								borderWidth: linkLikeTokens.popup.buttonPositiveBorderWidth,
+								borderImageSource: linkLikeTokens.popup.buttonPositiveImage,
+								borderImageSlice: linkLikeTokens.popup.buttonPositiveSlice,
 							},
 						},
 					},
@@ -62,7 +71,9 @@ export const actionOverrides = {
 							background: "transparent",
 							color: linkLikeTokens.color.text,
 							"&::before": {
-								background: linkLikeTokens.color.white,
+								borderWidth: linkLikeTokens.popup.buttonNegativeBorderWidth,
+								borderImageSource: linkLikeTokens.popup.buttonNegativeImage,
+								borderImageSlice: linkLikeTokens.popup.buttonNegativeSlice,
 							},
 							"&:hover": {
 								border: 0,

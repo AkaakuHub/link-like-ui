@@ -22,6 +22,18 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.popup.buttonHeight, 158);
 		expectUnityLength(linkLikeTokens.popup.buttonVisibleInset, 19);
 		expect(linkLikeTokens.popup.buttonShadowOpacity).toBe(11 / 255);
+		expect(linkLikeTokens.popup.buttonPositiveImage).toContain(
+			"data:image/png;base64",
+		);
+		expect(linkLikeTokens.popup.buttonPositiveBorderWidth).toBe(
+			`${unityToCssLength(46)} ${unityToCssLength(56)}`,
+		);
+		expect(linkLikeTokens.popup.buttonPositiveSlice).toBe("46 56 46 56 fill");
+		expect(linkLikeTokens.popup.buttonNegativeImage).toContain(
+			"data:image/png;base64",
+		);
+		expectUnityLength(linkLikeTokens.popup.buttonNegativeBorderWidth, 56);
+		expect(linkLikeTokens.popup.buttonNegativeSlice).toBe("56 fill");
 		expect(linkLikeTokens.popup.backdropOpacity).toBe(0.6666666865348816);
 		expect(linkLikeTokens.popup.initialScale).toBe(0.2);
 		expect(linkLikeTokens.popup.fadeOpenSeconds).toBe(0.10000000149011612);
