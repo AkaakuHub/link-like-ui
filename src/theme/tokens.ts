@@ -32,6 +32,10 @@ export const linkLikeTokens = {
 		disabledOpacity: 128 / 255,
 		fadeDurationMs: 100,
 	},
+	selection: {
+		markClipPath:
+			"polygon(65.217% 36.957%, 69.565% 43.478%, 45.652% 67.391%, 30.435% 52.174%, 34.783% 45.652%, 45.652% 56.522%, 60.87% 39.13%)",
+	},
 	typography: {
 		pageTitle: px(46),
 		popupTitle: px(44),

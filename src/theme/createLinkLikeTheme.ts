@@ -4,6 +4,15 @@ import { linkLikeTokens } from "./tokens";
 
 const interactionTransition = `${linkLikeTokens.interaction.fadeDurationMs}ms linear`;
 const loadingIndicator = `url("data:image/svg+xml,${encodeURIComponent(createLoadingIndicatorSvg())}")`;
+const selectionMark = {
+	"&::after": {
+		content: '""',
+		position: "absolute",
+		inset: 0,
+		backgroundColor: linkLikeTokens.color.white,
+		clipPath: linkLikeTokens.selection.markClipPath,
+	},
+} as const;
 
 export const linkLikeTheme = createTheme({
 	cssVariables: true,
@@ -383,6 +392,7 @@ export const linkLikeTheme = createTheme({
 		MuiRadio: {
 			styleOverrides: {
 				root: {
+					position: "relative",
 					width: linkLikeTokens.radio.size,
 					height: linkLikeTokens.radio.size,
 					padding: 0,
@@ -396,12 +406,14 @@ export const linkLikeTheme = createTheme({
 					"& .MuiSvgIcon-root": {
 						display: "none",
 					},
+					...selectionMark,
 				},
 			},
 		},
 		MuiCheckbox: {
 			styleOverrides: {
 				root: {
+					position: "relative",
 					width: linkLikeTokens.checkbox.size,
 					height: linkLikeTokens.checkbox.size,
 					padding: 0,
@@ -415,6 +427,7 @@ export const linkLikeTheme = createTheme({
 					"& .MuiSvgIcon-root": {
 						display: "none",
 					},
+					...selectionMark,
 				},
 			},
 		},
