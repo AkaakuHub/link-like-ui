@@ -30,13 +30,29 @@ export const dialogOverrides = {
 		},
 		styleOverrides: {
 			paper: ({ ownerState }) => ({
+				isolation: "isolate",
+				position: "relative",
 				width: linkLikeTokens.popup.width,
 				maxWidth: `calc(100% - ${linkLikeTokens.popup.viewportGap})`,
 				margin: 0,
-				borderRadius: `${linkLikeTokens.popup.headerRadius} ${linkLikeTokens.popup.headerRadius} 0 0`,
-				background: linkLikeTokens.color.content,
+				borderRadius: 0,
+				background: "transparent",
 				boxShadow: "none",
 				overflow: "visible",
+				"&::before": {
+					content: '""',
+					position: "absolute",
+					zIndex: -1,
+					inset: 0,
+					borderStyle: "solid",
+					borderColor: "transparent",
+					borderWidth: `${linkLikeTokens.popup.backgroundBorderTop} 0 ${linkLikeTokens.popup.backgroundBorderBottom}`,
+					borderImageSource: linkLikeTokens.popup.backgroundImage,
+					borderImageSlice: linkLikeTokens.popup.backgroundSlice,
+					borderImageRepeat: "stretch",
+					borderImageWidth: 1,
+					pointerEvents: "none",
+				},
 				animation: `${ownerState.open ? "linkLikeDialogOpen" : "linkLikeDialogClose"} ${
 					(ownerState.open
 						? linkLikeTokens.popup.scaleOpenSeconds
@@ -57,7 +73,7 @@ export const dialogOverrides = {
 				height: linkLikeTokens.popup.titleHeight,
 				marginInline: "auto",
 				padding: 0,
-				background: linkLikeTokens.gradient.header,
+				background: "transparent",
 				color: linkLikeTokens.color.white,
 				fontSize: linkLikeTokens.popup.titleFontSize,
 				fontWeight: 500,

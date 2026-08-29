@@ -9,6 +9,7 @@ import {
 	footerMenuLineImage,
 } from "./footerImages";
 import { friendNameInputImage } from "./inputImages";
+import { commonPopupImage } from "./popupImage";
 import { unityToCssLength } from "./scale";
 import { commonScrollbarImage } from "./scrollbarImage";
 import {
@@ -41,10 +42,6 @@ export const linkLikeTokens = {
 		alertBackground: "rgb(105 99 101 / 80%)",
 		white: "#ffffff",
 	},
-	gradient: {
-		header:
-			"linear-gradient(90deg, #6bd4fc 0%, #6ecefd 10%, #73c5fd 25%, #7bb3fd 50%, #83a2fd 75%, #9ba7fd 90%, #a4aaff 100%)",
-	},
 	interaction: {
 		highlightBrightness: 245 / 255,
 		pressedBrightness: 200 / 255,
@@ -64,6 +61,10 @@ export const linkLikeTokens = {
 	popup: {
 		width: px(1008),
 		viewportGap: px(72),
+		backgroundImage: commonPopupImage,
+		backgroundBorderTop: px(136),
+		backgroundBorderBottom: px(88),
+		backgroundSlice: "136 0 88 0 fill",
 		titleWidth: px(896),
 		titleHeight: px(100),
 		contentWidth: px(940),
@@ -85,7 +86,6 @@ export const linkLikeTokens = {
 		fadeCloseSeconds: 0.15000000596046448,
 		scaleOpenSeconds: 0.20000000298023224,
 		scaleCloseSeconds: 0.15000000596046448,
-		headerRadius: px(88),
 		titleFontSize: px(44),
 		bodyFontSize: px(36),
 		scrollbarWidth: px(8),
