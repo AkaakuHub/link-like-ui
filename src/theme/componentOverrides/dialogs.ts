@@ -1,5 +1,17 @@
 import type { Components, Theme } from "@mui/material/styles";
+import { createDialogScaleKeyframes } from "../dialogAnimation";
 import { linkLikeTokens } from "../tokens";
+
+const dialogOpenKeyframes = createDialogScaleKeyframes(
+	"open",
+	linkLikeTokens.popup.scaleOpenSeconds,
+	linkLikeTokens.popup.initialScale,
+);
+const dialogCloseKeyframes = createDialogScaleKeyframes(
+	"close",
+	linkLikeTokens.popup.scaleCloseSeconds,
+	linkLikeTokens.popup.initialScale,
+);
 
 export const dialogOverrides = {
 	MuiBackdrop: {
@@ -10,8 +22,14 @@ export const dialogOverrides = {
 		},
 	},
 	MuiDialog: {
+		defaultProps: {
+			transitionDuration: {
+				enter: linkLikeTokens.popup.fadeOpenSeconds * 1000,
+				exit: linkLikeTokens.popup.fadeCloseSeconds * 1000,
+			},
+		},
 		styleOverrides: {
-			paper: {
+			paper: ({ ownerState }) => ({
 				width: linkLikeTokens.popup.width,
 				maxWidth: `calc(100% - ${linkLikeTokens.popup.viewportGap})`,
 				margin: 0,
@@ -19,7 +37,14 @@ export const dialogOverrides = {
 				background: linkLikeTokens.color.content,
 				boxShadow: "none",
 				overflow: "visible",
-			},
+				animation: `${ownerState.open ? "linkLikeDialogOpen" : "linkLikeDialogClose"} ${
+					(ownerState.open
+						? linkLikeTokens.popup.scaleOpenSeconds
+						: linkLikeTokens.popup.scaleCloseSeconds) * 1000
+				}ms linear both`,
+				"@keyframes linkLikeDialogOpen": dialogOpenKeyframes,
+				"@keyframes linkLikeDialogClose": dialogCloseKeyframes,
+			}),
 		},
 	},
 	MuiDialogTitle: {
