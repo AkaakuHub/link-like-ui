@@ -528,6 +528,7 @@ export const linkLikeTheme = createTheme({
 		MuiMenuItem: {
 			styleOverrides: {
 				root: {
+					position: "relative",
 					minHeight: linkLikeTokens.dropdown.menuItemHeight,
 					padding: `0 ${linkLikeTokens.dropdown.menuItemPaddingRight} 0 ${linkLikeTokens.dropdown.menuItemPaddingLeft}`,
 					fontFamily: '"Poppins", sans-serif',
@@ -535,6 +536,21 @@ export const linkLikeTheme = createTheme({
 					color: linkLikeTokens.dropdown.textColor,
 					WebkitTextStroke: `${linkLikeTokens.dropdown.menuItemOutlineWidth} ${linkLikeTokens.dropdown.textOutlineColor}`,
 					paintOrder: "stroke fill",
+					"&.Mui-selected": {
+						WebkitTextStroke: `${linkLikeTokens.dropdown.menuItemOutlineWidth} ${linkLikeTokens.dropdown.selectedTextOutlineColor}`,
+						"&::after": {
+							content: '""',
+							position: "absolute",
+							right: linkLikeTokens.dropdown.checkRight,
+							top: `calc(50% + ${linkLikeTokens.dropdown.checkCenterOffsetY})`,
+							width: linkLikeTokens.dropdown.checkSize,
+							height: linkLikeTokens.dropdown.checkSize,
+							transform: "translateY(-50%)",
+							backgroundImage: linkLikeTokens.dropdown.checkImage,
+							backgroundSize: "contain",
+							backgroundRepeat: "no-repeat",
+						},
+					},
 				},
 			},
 		},
