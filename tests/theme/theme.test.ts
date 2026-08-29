@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { linkLikeTheme } from "../../src/theme/createLinkLikeTheme";
 import {
 	createLoadingCircles,
+	createLoadingFadeAnimation,
 	createLoadingIndicatorSvg,
 } from "../../src/theme/loading";
 import { unityToCssLength } from "../../src/theme/scale";
@@ -253,6 +254,7 @@ describe("5.1.0共通UIテーマ", () => {
 
 	it("LoadingAnimationと同じ式で8個のcircleを配置する", () => {
 		const circles = createLoadingCircles();
+		const fade = createLoadingFadeAnimation();
 
 		expect(circles).toHaveLength(8);
 		expect(circles[0]?.x).toBeCloseTo(0);
@@ -261,8 +263,15 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(circles[2]?.x).toBeCloseTo(-80);
 		expect(circles[2]?.y).toBeCloseTo(0);
 		expect(circles[7]?.delaySeconds).toBe(7 / 8);
+		expect(fade).toEqual({
+			values: "1;0;1",
+			durationSeconds: 2,
+			keyTimes: "0;0.5;1",
+			keySplines:
+				"0.3333333333333333 0.6666666666666666 0.6666666666666666 1;0.3333333333333333 0 0.6666666666666666 0.3333333333333333",
+		});
 		const loadingSvg = createLoadingIndicatorSvg();
-		expect(loadingSvg).toContain('values="1;0;1" dur="2s" begin="0.875s"');
+		expect(loadingSvg).toContain('begin="0.875s" calcMode="spline"');
 		expect(loadingSvg.match(/<image /g)).toHaveLength(9);
 		expect(loadingSvg).toContain('width="64" height="64"');
 		expect(loadingSvg).not.toContain("radialGradient");
