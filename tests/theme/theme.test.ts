@@ -66,6 +66,8 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.input.width, 703.0089111328125);
 		expect(linkLikeTokens.input.radius).toBe("50%");
 		expectUnityLength(linkLikeTokens.input.spriteBorder, 68);
+		expect(linkLikeTokens.input.spriteImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.input.spriteSlice).toBe("68 fill");
 		expectUnityLength(linkLikeTokens.input.horizontalPadding, 10);
 		expectUnityLength(linkLikeTokens.tab.width, 478);
 		expectUnityLength(linkLikeTokens.tab.indicatorHeight, (6 / 140) * 120);

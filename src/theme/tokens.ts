@@ -2,6 +2,7 @@ import {
 	commonNegativeButtonImage,
 	commonPositiveButtonImage,
 } from "./buttonImages";
+import { friendNameInputImage } from "./inputImages";
 import { unityToCssLength } from "./scale";
 
 const px = (unityPixels: number) => unityToCssLength(unityPixels);
@@ -91,6 +92,8 @@ export const linkLikeTokens = {
 		height: px(110.51589965820312),
 		radius: "50%",
 		spriteBorder: px(68),
+		spriteImage: friendNameInputImage,
+		spriteSlice: "68 fill",
 		fontSize: px(40),
 		horizontalPadding: px(10),
 		placeholder: "rgb(156 172 180 / 50%)",

@@ -25,11 +25,25 @@ export const formOverrides = {
 	MuiOutlinedInput: {
 		styleOverrides: {
 			root: {
+				position: "relative",
 				height: linkLikeTokens.input.height,
 				borderRadius: linkLikeTokens.input.radius,
-				backgroundColor: linkLikeTokens.color.content,
+				backgroundColor: "transparent",
 				color: linkLikeTokens.color.inputText,
 				fontSize: linkLikeTokens.input.fontSize,
+				"&::before": {
+					content: '""',
+					position: "absolute",
+					inset: 0,
+					borderStyle: "solid",
+					borderColor: "transparent",
+					borderWidth: linkLikeTokens.input.spriteBorder,
+					borderImageSource: linkLikeTokens.input.spriteImage,
+					borderImageSlice: linkLikeTokens.input.spriteSlice,
+					borderImageRepeat: "stretch",
+					borderImageWidth: 1,
+					pointerEvents: "none",
+				},
 				"&:has(> .MuiSelect-select)": {
 					width: linkLikeTokens.dropdown.width,
 					height: linkLikeTokens.dropdown.height,
@@ -37,6 +51,9 @@ export const formOverrides = {
 					fontFamily: '"Poppins", sans-serif',
 					backgroundColor: linkLikeTokens.color.white,
 					fontSize: linkLikeTokens.dropdown.fontSize,
+					"&::before": {
+						display: "none",
+					},
 				},
 				"& .MuiOutlinedInput-notchedOutline": {
 					border: 0,
