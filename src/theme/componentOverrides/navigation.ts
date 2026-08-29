@@ -63,13 +63,14 @@ export const navigationOverrides = {
 				backgroundSize: "contain",
 				color: "transparent",
 				fontSize: 0,
-				"&:hover": {
+				"&:hover, &.Mui-focusVisible": {
 					backgroundColor: "transparent",
 				},
-				"&.Mui-selected, &.Mui-selected:hover": {
-					backgroundColor: "transparent",
-					backgroundImage: linkLikeTokens.carousel.onImage,
-				},
+				"&.Mui-selected, &.Mui-selected:hover, &.Mui-selected.Mui-focusVisible":
+					{
+						backgroundColor: "transparent",
+						backgroundImage: linkLikeTokens.carousel.onImage,
+					},
 				"&.MuiPaginationItem-sizeSmall": {
 					width: linkLikeTokens.carousel.smallSize,
 					height: linkLikeTokens.carousel.smallSize,
