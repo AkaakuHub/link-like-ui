@@ -20,7 +20,6 @@ export const actionOverrides = {
 				borderRadius: 0,
 				background: "transparent",
 				boxShadow: "none",
-				transition: `filter ${interactionTransition}, opacity ${interactionTransition}`,
 				"&::before": {
 					content: '""',
 					position: "absolute",
@@ -30,12 +29,15 @@ export const actionOverrides = {
 					borderColor: "transparent",
 					borderImageRepeat: "stretch",
 					borderImageWidth: 1,
+					transition: `filter ${interactionTransition}`,
 				},
 				"&:hover": {
 					boxShadow: "none",
+				},
+				"&:hover::before, &.Mui-focusVisible::before": {
 					filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
 				},
-				"&:active": {
+				"&:active::before": {
 					filter: `brightness(${linkLikeTokens.interaction.pressedBrightness})`,
 				},
 				"&&.Mui-disabled": {
