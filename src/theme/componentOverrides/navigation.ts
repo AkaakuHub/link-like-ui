@@ -2,6 +2,33 @@ import type { Components, Theme } from "@mui/material/styles";
 import { linkLikeTokens } from "../tokens";
 
 export const navigationOverrides = {
+	MuiAppBar: {
+		defaultProps: {
+			color: "default",
+			elevation: 0,
+		},
+		styleOverrides: {
+			root: {
+				height: linkLikeTokens.header.height,
+				backgroundColor: linkLikeTokens.color.white,
+				backgroundImage: "none",
+				color: linkLikeTokens.color.text,
+				boxShadow: "none",
+			},
+		},
+	},
+	MuiToolbar: {
+		defaultProps: {
+			disableGutters: true,
+		},
+		styleOverrides: {
+			root: {
+				height: linkLikeTokens.header.height,
+				minHeight: `${linkLikeTokens.header.height} !important`,
+				paddingInline: linkLikeTokens.header.horizontalInset,
+			},
+		},
+	},
 	MuiPagination: {
 		defaultProps: {
 			boundaryCount: 99,

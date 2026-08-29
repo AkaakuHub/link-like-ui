@@ -106,6 +106,23 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.color.alertBackground).toBe("rgb(105 99 101 / 80%)");
 	});
 
+	it("通常HeaderをMUI AppBarへ割り当てる", () => {
+		expect(linkLikeTokens.header.height).toBe("53.33333333333333px");
+		expect(linkLikeTokens.header.horizontalInset).toBe("10px");
+		expect(linkLikeTokens.header.leftContentWidth).toBe("67.33333333333333px");
+		expect(linkLikeTokens.header.playerInfoWidth).toBe("184.33333333333331px");
+		expect(linkLikeTokens.header.rightContentWidth).toBe("72px");
+		expect(linkLikeTheme.components?.MuiAppBar?.defaultProps?.color).toBe(
+			"default",
+		);
+		expect(linkLikeTheme.components?.MuiAppBar?.defaultProps?.elevation).toBe(
+			0,
+		);
+		expect(
+			linkLikeTheme.components?.MuiToolbar?.defaultProps?.disableGutters,
+		).toBe(true);
+	});
+
 	it("FootPanelをMUI BottomNavigationへ割り当てる", () => {
 		expect(linkLikeTokens.footer.height).toBe("53.33333333333333px");
 		expect(linkLikeTokens.footer.separatorLeft).toBe("120px");

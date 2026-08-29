@@ -174,6 +174,16 @@ export const linkLikeTokens = {
 		height: px(220),
 		fontSize: px(36),
 	},
+	header: {
+		height: px(160),
+		horizontalInset: px(30),
+		leftContentWidth: px(202),
+		leftContentHeight: px(105),
+		playerInfoWidth: px(553),
+		playerInfoHeight: px(113),
+		rightContentWidth: px(216),
+		rightContentHeight: px(106),
+	},
 	footer: {
 		height: px(160),
 		separatorWidth: px(2),
