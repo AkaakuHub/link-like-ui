@@ -7,8 +7,10 @@ export const linkLikeTokens = {
 		text: "#5e6c75",
 		textDark: "#323232",
 		content: "#f7f8f8",
+		divider: "#e7e9ea",
 		disabledText: "#d7dbde",
 		disabledBackground: "#9cacb4",
+		selectionOff: "#d0dfe8",
 		scrollbar: "#bfc5c8",
 		white: "#ffffff",
 	},
@@ -17,6 +19,9 @@ export const linkLikeTokens = {
 			"linear-gradient(90deg, rgb(108 206 252) 10%, rgb(114 198 253) 25%, rgb(123 179 253) 50%, rgb(134 162 254) 75%, rgb(151 163 254) 90%)",
 		positiveButton:
 			"linear-gradient(90deg, rgb(107 208 251) 10%, rgb(114 199 253) 25%, rgb(122 177 252) 50%, rgb(132 160 253) 75%, rgb(139 150 255) 90%)",
+		selection:
+			"linear-gradient(90deg, rgb(110 205 254) 10%, rgb(113 197 252) 25%, rgb(122 184 252) 50%, rgb(132 163 255) 75%, rgb(138 151 254) 90%)",
+		tabIndicator: "linear-gradient(90deg, #64dffd, #7cb5fd)",
 	},
 	interaction: {
 		highlightBrightness: 245 / 255,
@@ -26,6 +31,7 @@ export const linkLikeTokens = {
 	},
 	popup: {
 		width: px(1008),
+		viewportGap: px(72),
 		titleWidth: px(896),
 		titleHeight: px(100),
 		contentWidth: px(940),
@@ -38,6 +44,21 @@ export const linkLikeTokens = {
 		titleFontSize: px(44),
 		bodyFontSize: px(36),
 		scrollbarWidth: px(8),
+	},
+	input: {
+		width: px(703.0089111328125),
+		height: px(110.51589965820312),
+		radius: px(68),
+		fontSize: px(40),
+		horizontalPadding: px(20),
+		placeholder: "rgb(156 172 180 / 50%)",
+	},
+	tab: {
+		width: px(478),
+		height: px(120),
+		fontSize: px(40),
+		indicatorHeight: px((6 / 140) * 120),
+		dividerWidth: px(1),
 	},
 	slider: {
 		width: px(400),
@@ -52,9 +73,9 @@ export const linkLikeTokens = {
 		valueFontSize: px(36),
 	},
 	radio: {
-		size: px(20),
-		fontSize: px(14),
-		labelGap: px(8),
+		size: px(50),
+		fontSize: px(30),
+		labelGap: px(20),
 	},
 } as const;
 

@@ -121,7 +121,7 @@ export const linkLikeTheme = createTheme({
 			styleOverrides: {
 				paper: {
 					width: linkLikeTokens.popup.width,
-					maxWidth: `calc(100% - ${24}px)`,
+					maxWidth: `calc(100% - ${linkLikeTokens.popup.viewportGap})`,
 					margin: 0,
 					borderRadius: `${linkLikeTokens.popup.headerRadius} ${linkLikeTokens.popup.headerRadius} 0 0`,
 					background: linkLikeTokens.color.content,
@@ -212,18 +212,105 @@ export const linkLikeTheme = createTheme({
 				},
 			},
 		},
+		MuiTextField: {
+			defaultProps: {
+				variant: "outlined",
+			},
+			styleOverrides: {
+				root: {
+					width: linkLikeTokens.input.width,
+				},
+			},
+		},
+		MuiOutlinedInput: {
+			styleOverrides: {
+				root: {
+					height: linkLikeTokens.input.height,
+					borderRadius: linkLikeTokens.input.radius,
+					backgroundColor: linkLikeTokens.color.content,
+					color: linkLikeTokens.color.text,
+					fontSize: linkLikeTokens.input.fontSize,
+					"& .MuiOutlinedInput-notchedOutline": {
+						border: 0,
+					},
+					"&:hover .MuiOutlinedInput-notchedOutline, &.Mui-focused .MuiOutlinedInput-notchedOutline":
+						{
+							border: 0,
+						},
+				},
+				input: {
+					padding: `0 ${linkLikeTokens.input.horizontalPadding}`,
+					"&::placeholder": {
+						color: linkLikeTokens.input.placeholder,
+						opacity: 1,
+					},
+				},
+			},
+		},
+		MuiTabs: {
+			styleOverrides: {
+				root: {
+					minHeight: linkLikeTokens.tab.height,
+					backgroundColor: linkLikeTokens.color.white,
+				},
+				indicator: {
+					height: linkLikeTokens.tab.indicatorHeight,
+					background: linkLikeTokens.gradient.tabIndicator,
+				},
+			},
+		},
+		MuiTab: {
+			styleOverrides: {
+				root: {
+					minWidth: linkLikeTokens.tab.width,
+					minHeight: linkLikeTokens.tab.height,
+					padding: 0,
+					borderRight: `${linkLikeTokens.tab.dividerWidth} solid ${linkLikeTokens.color.divider}`,
+					color: linkLikeTokens.color.text,
+					fontSize: linkLikeTokens.tab.fontSize,
+					fontWeight: 500,
+					lineHeight: 1,
+					textTransform: "none",
+					"&.Mui-selected": {
+						color: linkLikeTokens.color.text,
+					},
+				},
+			},
+		},
 		MuiRadio: {
 			styleOverrides: {
 				root: {
 					width: linkLikeTokens.radio.size,
 					height: linkLikeTokens.radio.size,
 					padding: 0,
-					color: linkLikeTokens.color.textDark,
+					borderRadius: "50%",
+					background: linkLikeTokens.color.selectionOff,
+					color: "transparent",
 					"&.Mui-checked": {
-						color: linkLikeTokens.color.textDark,
+						background: linkLikeTokens.gradient.selection,
+						color: "transparent",
 					},
 					"& .MuiSvgIcon-root": {
-						fontSize: linkLikeTokens.radio.size,
+						display: "none",
+					},
+				},
+			},
+		},
+		MuiCheckbox: {
+			styleOverrides: {
+				root: {
+					width: linkLikeTokens.radio.size,
+					height: linkLikeTokens.radio.size,
+					padding: 0,
+					borderRadius: "50%",
+					background: linkLikeTokens.color.selectionOff,
+					color: "transparent",
+					"&.Mui-checked": {
+						background: linkLikeTokens.gradient.selection,
+						color: "transparent",
+					},
+					"& .MuiSvgIcon-root": {
+						display: "none",
 					},
 				},
 			},
@@ -236,7 +323,7 @@ export const linkLikeTheme = createTheme({
 				},
 				label: {
 					fontSize: linkLikeTokens.radio.fontSize,
-					color: linkLikeTokens.color.textDark,
+					color: linkLikeTokens.color.text,
 				},
 			},
 		},

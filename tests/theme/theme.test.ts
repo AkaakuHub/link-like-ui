@@ -16,4 +16,11 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.interaction.pressedBrightness).toBe(200 / 255);
 		expect(linkLikeTokens.interaction.disabledOpacity).toBe(128 / 255);
 	});
+
+	it("入力欄とTabを公式単位から変換する", () => {
+		expect(linkLikeTokens.input.width).toBe("234.3363037109375px");
+		expect(linkLikeTokens.input.radius).toBe("22.666666666666664px");
+		expect(linkLikeTokens.tab.width).toBe("159.33333333333331px");
+		expect(linkLikeTokens.tab.indicatorHeight).toBe("1.7142857142857144px");
+	});
 });
