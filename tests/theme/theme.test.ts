@@ -85,6 +85,11 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.input.spriteImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.input.spriteSlice).toBe("68 fill");
 		expectUnityLength(linkLikeTokens.input.horizontalPadding, 10);
+		expect(linkLikeTokens.input.fontFamily).toBe('"Arial", sans-serif');
+		expect(linkLikeTokens.input.lineHeight).toBe(1.14990234375);
+		expect(linkLikeTokens.input.placeholderFontFamily).toBe(
+			'"Noto Sans JP", sans-serif',
+		);
 		expectUnityLength(linkLikeTokens.tab.width, 478);
 		expect(linkLikeTokens.tab.offImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.tab.onImage).toContain("data:image/png;base64");

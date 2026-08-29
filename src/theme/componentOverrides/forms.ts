@@ -20,7 +20,9 @@ export const formOverrides = {
 				borderRadius: linkLikeTokens.input.radius,
 				backgroundColor: "transparent",
 				color: linkLikeTokens.color.inputText,
+				fontFamily: linkLikeTokens.input.fontFamily,
 				fontSize: linkLikeTokens.input.fontSize,
+				lineHeight: linkLikeTokens.input.lineHeight,
 				"&::before": {
 					content: '""',
 					position: "absolute",
@@ -56,8 +58,15 @@ export const formOverrides = {
 			},
 			input: {
 				padding: `0 ${linkLikeTokens.input.horizontalPadding}`,
+				textAlign: "center",
+				"&:placeholder-shown": {
+					fontFamily: linkLikeTokens.input.placeholderFontFamily,
+					lineHeight: linkLikeTokens.input.placeholderLineHeight,
+				},
 				"&::placeholder": {
 					color: linkLikeTokens.input.placeholder,
+					fontFamily: linkLikeTokens.input.placeholderFontFamily,
+					lineHeight: linkLikeTokens.input.placeholderLineHeight,
 					opacity: 1,
 				},
 			},
