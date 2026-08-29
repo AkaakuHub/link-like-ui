@@ -1,7 +1,9 @@
+import { CssBaseline, ThemeProvider } from "@mui/material";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { linkLikeTheme } from "../../src";
+import "../../src/styles/index.css";
 import { App } from "./App";
-import "./playground.css";
 
 const app = document.querySelector("#app");
 
@@ -11,6 +13,9 @@ if (!app) {
 
 createRoot(app).render(
 	<StrictMode>
-		<App />
+		<ThemeProvider theme={linkLikeTheme}>
+			<CssBaseline />
+			<App />
+		</ThemeProvider>
 	</StrictMode>,
 );

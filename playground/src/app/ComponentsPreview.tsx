@@ -1,35 +1,101 @@
+import {
+	Box,
+	Button,
+	Checkbox,
+	Dialog,
+	DialogActions,
+	DialogContent,
+	DialogTitle,
+	FormControlLabel,
+	Radio,
+	RadioGroup,
+	Slider,
+	Stack,
+	Tab,
+	Tabs,
+	TextField,
+	Typography,
+} from "@mui/material";
 import { useState } from "react";
-import { LoadingOverlay } from "../../../src/Components/System/Loading";
-import { FilterModalPreview } from "./FilterModalPreview";
-import { FormModalPreview } from "./FormModalPreview";
-import { InfoModalPreview } from "./InfoModalPreview";
-import { NoticeModalPreview } from "./NoticeModalPreview";
-import { PanelModalPreview } from "./PanelModalPreview";
-import { PreviewToolbar } from "./PreviewToolbar";
-import { SoundModalPreview } from "./SoundModalPreview";
-import { TableModalPreview } from "./TableModalPreview";
-import { TextModalPreview } from "./TextModalPreview";
 
 export function ComponentsPreview() {
-	const [isLoadingVisible, setIsLoadingVisible] = useState<boolean>(false);
+	const [dialogOpen, setDialogOpen] = useState(false);
+	const [tab, setTab] = useState(0);
 
 	return (
-		<main className="grid min-h-screen place-items-center bg-ll-white p-6">
-			<PreviewToolbar
-				isLoadingVisible={isLoadingVisible}
-				onToggleLoading={() => {
-					setIsLoadingVisible((previous) => !previous);
+		<Box
+			component="main"
+			sx={{
+				minHeight: "100dvh",
+				mx: "auto",
+				px: 1.5,
+				py: 4,
+				width: 360,
+			}}
+		>
+			<Stack spacing={4} sx={{ alignItems: "center" }}>
+				<Typography variant="h6">MUIテーマ</Typography>
+
+				<Stack direction="row">
+					<Button variant="outlined">キャンセル</Button>
+					<Button>OK</Button>
+				</Stack>
+
+				<TextField placeholder="名前を入力してください" />
+
+				<Tabs
+					value={tab}
+					onChange={(_event, value: number) => {
+						setTab(value);
+					}}
+				>
+					<Tab label="絞り込み" />
+					<Tab label="並び替え" />
+				</Tabs>
+
+				<RadioGroup defaultValue="on" row>
+					<FormControlLabel control={<Radio />} label="ON" value="on" />
+					<FormControlLabel control={<Radio />} label="OFF" value="off" />
+				</RadioGroup>
+
+				<FormControlLabel control={<Checkbox defaultChecked />} label="選択" />
+				<Slider defaultValue={50} />
+
+				<Button
+					onClick={() => {
+						setDialogOpen(true);
+					}}
+				>
+					Popupを開く
+				</Button>
+			</Stack>
+
+			<Dialog
+				onClose={() => {
+					setDialogOpen(false);
 				}}
-			/>
-			<PanelModalPreview />
-			<SoundModalPreview />
-			<InfoModalPreview />
-			<FilterModalPreview />
-			<FormModalPreview />
-			<NoticeModalPreview />
-			<TableModalPreview />
-			<TextModalPreview />
-			{isLoadingVisible ? <LoadingOverlay /> : null}
-		</main>
+				open={dialogOpen}
+			>
+				<DialogTitle>確認</DialogTitle>
+				<DialogContent>この内容でよろしいですか？</DialogContent>
+				<DialogActions>
+					<Button
+						onClick={() => {
+							setDialogOpen(false);
+						}}
+						variant="outlined"
+					>
+						キャンセル
+					</Button>
+					<Button
+						onClick={() => {
+							setDialogOpen(false);
+						}}
+					>
+						OK
+					</Button>
+				</DialogActions>
+			</Dialog>
+		</Box>
 	);
 }

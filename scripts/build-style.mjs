@@ -1,51 +1,26 @@
-import {
-	cpSync,
-	mkdirSync,
-	readdirSync,
-	readFileSync,
-	statSync,
-	writeFileSync,
-} from "node:fs";
-import { join, relative } from "node:path";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, relative } from "node:path";
+
+const assetFiles = ["NotoSansJP-Medium.ttf", "Poppins-Regular.ttf"];
+const entryFiles = ["dist/index.js", "dist/theme/index.js"];
+const cssImportTarget = "dist/styles/index.css";
 
 mkdirSync("dist/assets/fonts", { recursive: true });
-cpSync(
-	"src/assets/fonts/Poppins-Regular.ttf",
-	"dist/assets/fonts/Poppins-Regular.ttf",
-);
-cpSync(
-	"src/assets/fonts/NotoSansJP-Medium.ttf",
-	"dist/assets/fonts/NotoSansJP-Medium.ttf",
-);
+mkdirSync("dist/styles", { recursive: true });
 
-const cssImportTarget = "dist/styles/index.css";
-const entryFiles = ["dist/index.js"];
-
-for (const entryName of readdirSync("dist")) {
-	const entryPath = join("dist", entryName);
-	if (!statSync(entryPath).isDirectory()) {
-		continue;
-	}
-
-	const candidate = join(entryPath, "index.js");
-	try {
-		if (statSync(candidate).isFile()) {
-			entryFiles.push(candidate);
-		}
-	} catch {}
+for (const assetFile of assetFiles) {
+	cpSync(`src/assets/fonts/${assetFile}`, `dist/assets/fonts/${assetFile}`);
 }
+cpSync("src/styles/index.css", cssImportTarget);
 
 for (const entryFile of entryFiles) {
 	const relativeCssPath = relative(
-		entryFile.replace(/[^/]+$/, ""),
+		dirname(entryFile),
 		cssImportTarget,
 	).replaceAll("\\", "/");
-	const cssImportStatement = `import "${relativeCssPath.startsWith(".") ? relativeCssPath : `./${relativeCssPath}`}";\n`;
-	const currentSource = readFileSync(entryFile, "utf8");
-
-	if (currentSource.startsWith(cssImportStatement)) {
-		continue;
-	}
-
-	writeFileSync(entryFile, `${cssImportStatement}${currentSource}`);
+	const importPath = relativeCssPath.startsWith(".")
+		? relativeCssPath
+		: `./${relativeCssPath}`;
+	const source = readFileSync(entryFile, "utf8");
+	writeFileSync(entryFile, `import "${importPath}";\n${source}`);
 }

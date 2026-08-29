@@ -1,9 +1,6 @@
 pre-commit:
   parallel: false
   commands:
-    tailwind-canonical:
-      run: pnpm run fix:tailwind-canonical
-      stage_fixed: true
     biome:
       run: pnpm run biome:check
       stage_fixed: true

@@ -1,37 +1,29 @@
 # Link-Like UI
 
-A certain UI library that looks like Link-Like-OS.
+保存済み5.1.0 APKのserialized値をMUIへ対応付けたテーマライブラリです。独自UIコンポーネントは公開しません。
 
-## Usage
+## 使用方法
 
 ```tsx
-import { LoadingOverlay } from "link-like-ui/System/Loading";
-import { TabRoot } from "link-like-ui/System/Tab";
-import { Button } from "link-like-ui/System/Button";
+import { Button, CssBaseline, ThemeProvider } from "@mui/material";
+import { linkLikeTheme } from "link-like-ui";
+
+export function App() {
+	return (
+		<ThemeProvider theme={linkLikeTheme}>
+			<CssBaseline />
+			<Button>OK</Button>
+		</ThemeProvider>
+	);
+}
 ```
 
-## Development
+package rootまたは`link-like-ui/theme`の読込時に、APKと同一のNotoSansJP-MediumとPoppins-Regularを定義するCSSも読み込みます。
 
-- Install dependencies:
-
-```bash
-pnpm install
-```
-
-- Run the playground:
+## 検証
 
 ```bash
-pnpm run play
-```
-
-- Run the unit tests:
-
-```bash
-pnpm run test
-```
-
-- Build the library:
-
-```bash
-pnpm run build
+pnpm test
+pnpm typecheck
+pnpm build
 ```

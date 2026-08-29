@@ -14,5 +14,5 @@
 		"emitDeclarationOnly": true,
 		"verbatimModuleSyntax": true
 	},
-	"include": ["src", "playground/src", "playground/server"]
+	"include": ["src", "playground/src", "tests"]
 }
