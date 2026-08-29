@@ -39,6 +39,15 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.tab.indicatorHeight).toBe("1.7142857142857144px");
 	});
 
+	it("Sliderの9-slice中央画素とhandle寸法を保持する", () => {
+		expect(linkLikeTokens.gradient.sliderFill).toContain(
+			"#64defd 2.333333333333333px",
+		);
+		expect(linkLikeTokens.gradient.sliderFill).toContain("#928aff");
+		expect(linkLikeTokens.slider.thumbCoreWidth).toBe("16.666666666666664px");
+		expect(linkLikeTokens.slider.thumbShadowOpacity).toBe(16 / 255);
+	});
+
 	it("共通RadioとDropdownを公式寸法へ変換する", () => {
 		expect(linkLikeTokens.radio.size).toBe("20px");
 		expect(linkLikeTokens.radio.fontSize).toBe("12px");
