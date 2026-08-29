@@ -49,6 +49,7 @@ export const feedbackOverrides = {
 			root: {
 				width: linkLikeTokens.alert.width,
 				minWidth: 0,
+				maxWidth: "none",
 				height: linkLikeTokens.alert.height,
 				minHeight: 0,
 				padding: 0,
