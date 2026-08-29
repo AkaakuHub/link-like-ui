@@ -61,6 +61,7 @@ export const linkLikeTokens = {
 		buttonVisibleRadius: px(30),
 		buttonShadowExtent: px(19),
 		buttonShadowOpacity: 11 / 255,
+		backdropOpacity: 0.6666666865348816,
 		headerRadius: px(88),
 		titleFontSize: px(44),
 		bodyFontSize: px(36),

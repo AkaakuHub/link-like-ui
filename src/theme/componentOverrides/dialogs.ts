@@ -2,6 +2,13 @@ import type { Components, Theme } from "@mui/material/styles";
 import { linkLikeTokens } from "../tokens";
 
 export const dialogOverrides = {
+	MuiBackdrop: {
+		styleOverrides: {
+			root: {
+				backgroundColor: `rgb(0 0 0 / ${linkLikeTokens.popup.backdropOpacity})`,
+			},
+		},
+	},
 	MuiDialog: {
 		styleOverrides: {
 			paper: {

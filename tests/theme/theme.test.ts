@@ -16,6 +16,7 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.popup.buttonHeight).toBe("52.666666666666664px");
 		expect(linkLikeTokens.popup.buttonVisibleInset).toBe("6.333333333333333px");
 		expect(linkLikeTokens.popup.buttonShadowOpacity).toBe(11 / 255);
+		expect(linkLikeTokens.popup.backdropOpacity).toBe(0.6666666865348816);
 		expect(linkLikeTokens.popup.titleWidth).toBe("298.66666666666663px");
 		expect(linkLikeTokens.popup.footerWidth).toBe("360px");
 		expect(linkLikeTokens.popup.scrollbarWidth).toBe("2.6666666666666665px");
