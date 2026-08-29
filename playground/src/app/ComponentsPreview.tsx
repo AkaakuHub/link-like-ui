@@ -1,6 +1,8 @@
 import {
 	AppBar,
 	Badge,
+	BottomNavigation,
+	BottomNavigationAction,
 	Box,
 	Button,
 	Checkbox,
@@ -31,6 +33,7 @@ export function ComponentsPreview() {
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [tab, setTab] = useState(0);
 	const [compactTab, setCompactTab] = useState(0);
+	const [footerAction, setFooterAction] = useState(1);
 
 	return (
 		<Box
@@ -138,6 +141,16 @@ export function ComponentsPreview() {
 				</DialogActions>
 			</Dialog>
 			<Snackbar message="フォロー数が上限に達しています" open />
+			<BottomNavigation
+				onChange={(_event, value: number) => {
+					setFooterAction(value);
+				}}
+				value={footerAction}
+			>
+				<BottomNavigationAction icon={<span />} label="戻る" />
+				<BottomNavigationAction icon={<span />} label="メニュー" />
+				<BottomNavigationAction icon={<span />} label="ホーム" />
+			</BottomNavigation>
 		</Box>
 	);
 }
