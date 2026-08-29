@@ -24,6 +24,11 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.popup.backgroundBorderTop, 136);
 		expectUnityLength(linkLikeTokens.popup.backgroundBorderBottom, 88);
 		expect(linkLikeTokens.popup.backgroundSlice).toBe("136 0 88 0 fill");
+		expectUnityLength(linkLikeTokens.popup.contentBorder, 28);
+		expect(linkLikeTokens.popup.contentImage).toContain(
+			"data:image/png;base64",
+		);
+		expect(linkLikeTokens.popup.contentSlice).toBe("28 fill");
 		expectUnityLength(linkLikeTokens.popup.buttonWidth, 428);
 		expectUnityLength(linkLikeTokens.popup.buttonHeight, 158);
 		expect(linkLikeTokens.popup.buttonDisabledImage).toContain(

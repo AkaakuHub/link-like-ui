@@ -2,6 +2,7 @@ import {
 	commonNegativeButtonImage,
 	commonPositiveButtonImage,
 } from "./buttonImages";
+import { commonDialogContentImage } from "./dialogContentImage";
 import { commonDisabledButtonImage } from "./disabledButtonImage";
 import {
 	footerBackImage,
@@ -69,6 +70,9 @@ export const linkLikeTokens = {
 		titleHeight: px(100),
 		contentWidth: px(940),
 		contentMaxHeight: px(1248),
+		contentBorder: px(28),
+		contentImage: commonDialogContentImage,
+		contentSlice: "28 fill",
 		footerWidth: px(1080),
 		footerHeight: px(238),
 		buttonWidth: px(428),
