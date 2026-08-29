@@ -47,6 +47,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.input.horizontalPadding).toBe("3.333333333333333px");
 		expect(linkLikeTokens.tab.width).toBe("159.33333333333331px");
 		expect(linkLikeTokens.tab.indicatorHeight).toBe("1.7142857142857144px");
+		expect(linkLikeTokens.tab.compactHeight).toBe("27.333333333333332px");
+		expect(linkLikeTokens.tab.compactItemWidth).toBe("50px");
+		expect(linkLikeTokens.tab.compactOffHeight).toBe("22.333333333333332px");
+		expect(linkLikeTokens.tab.compactSelectedBackground).toBe("#5e6d75");
 	});
 
 	it("Sliderの9-slice中央画素とhandle寸法を保持する", () => {

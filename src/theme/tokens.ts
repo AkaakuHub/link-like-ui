@@ -81,6 +81,13 @@ export const linkLikeTokens = {
 		fontSize: px(40),
 		indicatorHeight: px((6 / 140) * 120),
 		dividerWidth: px(1),
+		compactHeight: px(82),
+		compactItemWidth: px(150),
+		compactFontSize: px(26),
+		compactLabelHorizontalPadding: px(8),
+		compactOffHeight: px(67),
+		compactBorder: "#b8b8b8",
+		compactSelectedBackground: "#5e6d75",
 	},
 	slider: {
 		width: px(400),

@@ -365,6 +365,43 @@ export const linkLikeTheme = createTheme({
 				root: {
 					minHeight: linkLikeTokens.tab.height,
 					backgroundColor: linkLikeTokens.color.white,
+					variants: [
+						{
+							props: { variant: "fullWidth" },
+							style: {
+								minHeight: linkLikeTokens.tab.compactHeight,
+								"& .MuiTabs-indicator": {
+									display: "none",
+								},
+								"& .MuiTab-root": {
+									minWidth: linkLikeTokens.tab.compactItemWidth,
+									minHeight: linkLikeTokens.tab.compactHeight,
+									paddingInline:
+										linkLikeTokens.tab.compactLabelHorizontalPadding,
+									backgroundColor: linkLikeTokens.color.white,
+									color: linkLikeTokens.color.text,
+									fontSize: linkLikeTokens.tab.compactFontSize,
+									"&::before": {
+										content: '""',
+										position: "absolute",
+										insetInline: 0,
+										top: `calc(50% - ${linkLikeTokens.tab.compactOffHeight} / 2)`,
+										height: linkLikeTokens.tab.compactOffHeight,
+										borderBlock: `1px solid ${linkLikeTokens.tab.compactBorder}`,
+										pointerEvents: "none",
+									},
+									"&.Mui-selected": {
+										backgroundColor:
+											linkLikeTokens.tab.compactSelectedBackground,
+										color: linkLikeTokens.color.white,
+										"&::before": {
+											display: "none",
+										},
+									},
+								},
+							},
+						},
+					],
 				},
 				indicator: {
 					height: linkLikeTokens.tab.indicatorHeight,
