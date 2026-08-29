@@ -33,6 +33,8 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.radio.size).toBe("20px");
 		expect(linkLikeTokens.radio.fontSize).toBe("12px");
 		expect(linkLikeTokens.radio.labelGap).toBe("12px");
+		expect(linkLikeTokens.checkbox.size).toBe("15.333333333333332px");
+		expect(linkLikeTokens.checkbox.labelGap).toBe("6px");
 		expect(linkLikeTokens.dropdown.width).toBe("73.33333333333333px");
 		expect(linkLikeTokens.dropdown.height).toBe("20px");
 	});

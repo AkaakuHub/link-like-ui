@@ -308,8 +308,8 @@ export const linkLikeTheme = createTheme({
 		MuiCheckbox: {
 			styleOverrides: {
 				root: {
-					width: linkLikeTokens.radio.size,
-					height: linkLikeTokens.radio.size,
+					width: linkLikeTokens.checkbox.size,
+					height: linkLikeTokens.checkbox.size,
 					padding: 0,
 					borderRadius: "50%",
 					background: linkLikeTokens.color.selectionOff,
@@ -329,6 +329,12 @@ export const linkLikeTheme = createTheme({
 				root: {
 					gap: linkLikeTokens.radio.labelGap,
 					margin: 0,
+					"&:has(.MuiCheckbox-root)": {
+						gap: linkLikeTokens.checkbox.labelGap,
+					},
+					"&:has(.MuiCheckbox-root) .MuiFormControlLabel-label": {
+						fontSize: linkLikeTokens.checkbox.fontSize,
+					},
 				},
 				label: {
 					fontSize: linkLikeTokens.radio.fontSize,

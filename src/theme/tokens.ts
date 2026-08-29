@@ -77,6 +77,11 @@ export const linkLikeTokens = {
 		fontSize: px(36),
 		labelGap: px(36),
 	},
+	checkbox: {
+		size: px(46),
+		fontSize: px(35),
+		labelGap: px(18),
+	},
 	dropdown: {
 		width: px(220),
 		height: px(60),
