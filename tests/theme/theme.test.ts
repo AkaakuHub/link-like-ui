@@ -183,6 +183,14 @@ describe("5.1.0共通UIテーマ", () => {
 
 	it("FootPanelをMUI BottomNavigationへ割り当てる", () => {
 		expectUnityLength(linkLikeTokens.footer.height, 160);
+		expect(linkLikeTokens.footer.backgroundImage).toContain(
+			"data:image/png;base64",
+		);
+		expectUnityLength(linkLikeTokens.footer.backgroundBorderTop, 80);
+		expectUnityLength(linkLikeTokens.footer.backgroundBorderRight, 60);
+		expect(linkLikeTokens.footer.backgroundBorderBottom).toBe(0);
+		expectUnityLength(linkLikeTokens.footer.backgroundBorderLeft, 60);
+		expect(linkLikeTokens.footer.backgroundSlice).toBe("80 60 0 60 fill");
 		expect(linkLikeTokens.footer.separatorColor).toBe("#e4e7e7");
 		expectUnityLength(linkLikeTokens.footer.separatorLeft, 540 - 179 - 2 / 2);
 		expectUnityLength(linkLikeTokens.footer.separatorRight, 540 + 181 - 2 / 2);

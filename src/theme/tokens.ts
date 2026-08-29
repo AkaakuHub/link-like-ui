@@ -4,6 +4,7 @@ import {
 } from "./buttonImages";
 import { commonDialogContentImage } from "./dialogContentImage";
 import { commonDisabledButtonImage } from "./disabledButtonImage";
+import { footerBackgroundImage } from "./footerBackgroundImage";
 import {
 	footerBackImage,
 	footerHomeImage,
@@ -232,6 +233,12 @@ export const linkLikeTokens = {
 	},
 	footer: {
 		height: px(160),
+		backgroundImage: footerBackgroundImage,
+		backgroundBorderTop: px(80),
+		backgroundBorderRight: px(60),
+		backgroundBorderBottom: 0,
+		backgroundBorderLeft: px(60),
+		backgroundSlice: "80 60 0 60 fill",
 		separatorWidth: px(2),
 		separatorHeight: px(125),
 		separatorColor: "#e4e7e7",
