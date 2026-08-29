@@ -117,12 +117,15 @@ export const actionOverrides = {
 				borderImageRepeat: "stretch",
 				borderImageWidth: 1,
 				background: "transparent",
+				transition: "none",
 			},
 			thumb: {
 				width: linkLikeTokens.slider.thumbWidth,
 				height: linkLikeTokens.slider.thumbHeight,
+				borderRadius: 0,
 				background: `${linkLikeTokens.slider.thumbImage} center / 100% 100% no-repeat`,
 				boxShadow: "none",
+				transition: "none",
 				"&::before": {
 					display: "none",
 				},
