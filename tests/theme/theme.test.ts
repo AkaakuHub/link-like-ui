@@ -22,6 +22,16 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.interaction.disabledOpacity).toBe(128 / 255);
 	});
 
+	it("Typographyを共通popupの文字階層へ割り当てる", () => {
+		expect(linkLikeTheme.typography.h1.fontSize).toBe("15.333333333333332px");
+		expect(linkLikeTheme.typography.h2.fontSize).toBe("14.666666666666666px");
+		expect(linkLikeTheme.typography.body1.fontSize).toBe("12px");
+		expect(linkLikeTheme.typography.caption.fontSize).toBe(
+			"8.666666666666666px",
+		);
+		expect(linkLikeTheme.typography.overline.textTransform).toBe("none");
+	});
+
 	it("入力欄とTabを公式単位から変換する", () => {
 		expect(linkLikeTokens.input.width).toBe("234.3363037109375px");
 		expect(linkLikeTokens.input.radius).toBe("22.666666666666664px");

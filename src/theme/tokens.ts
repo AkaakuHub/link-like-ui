@@ -29,6 +29,16 @@ export const linkLikeTokens = {
 		disabledOpacity: 128 / 255,
 		fadeDurationMs: 100,
 	},
+	typography: {
+		pageTitle: px(46),
+		popupTitle: px(44),
+		listTitle: px(42),
+		tab: px(40),
+		body: px(36),
+		itemTitle: px(30),
+		compactTab: px(26),
+		supporting: px(24),
+	},
 	popup: {
 		width: px(1008),
 		viewportGap: px(72),

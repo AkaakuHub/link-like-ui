@@ -30,10 +30,74 @@ export const linkLikeTheme = createTheme({
 	typography: {
 		fontFamily: '"Noto Sans JP", sans-serif',
 		fontSize: 12,
+		fontWeightRegular: 500,
+		fontWeightMedium: 500,
+		fontWeightBold: 500,
+		h1: {
+			fontSize: linkLikeTokens.typography.pageTitle,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		h2: {
+			fontSize: linkLikeTokens.typography.popupTitle,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		h3: {
+			fontSize: linkLikeTokens.typography.listTitle,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		h4: {
+			fontSize: linkLikeTokens.typography.tab,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		h5: {
+			fontSize: linkLikeTokens.typography.body,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		h6: {
+			fontSize: linkLikeTokens.typography.itemTitle,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		subtitle1: {
+			fontSize: linkLikeTokens.typography.body,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		subtitle2: {
+			fontSize: linkLikeTokens.typography.itemTitle,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		body1: {
+			fontSize: linkLikeTokens.typography.body,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		body2: {
+			fontSize: linkLikeTokens.typography.itemTitle,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		caption: {
+			fontSize: linkLikeTokens.typography.compactTab,
+			fontWeight: 500,
+			lineHeight: "normal",
+		},
+		overline: {
+			fontSize: linkLikeTokens.typography.supporting,
+			fontWeight: 500,
+			lineHeight: "normal",
+			textTransform: "none",
+		},
 		button: {
 			fontSize: linkLikeTokens.popup.bodyFontSize,
 			fontWeight: 500,
-			lineHeight: 1,
+			lineHeight: "normal",
 			textTransform: "none",
 		},
 	},
@@ -144,7 +208,7 @@ export const linkLikeTheme = createTheme({
 					color: linkLikeTokens.color.white,
 					fontSize: linkLikeTokens.popup.titleFontSize,
 					fontWeight: 500,
-					lineHeight: 1,
+					lineHeight: "normal",
 				},
 			},
 		},
@@ -278,7 +342,7 @@ export const linkLikeTheme = createTheme({
 					color: linkLikeTokens.color.text,
 					fontSize: linkLikeTokens.tab.fontSize,
 					fontWeight: 500,
-					lineHeight: 1,
+					lineHeight: "normal",
 					textTransform: "none",
 					"&.Mui-selected": {
 						color: linkLikeTokens.color.text,
