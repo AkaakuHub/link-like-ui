@@ -8,6 +8,7 @@ import { foundationOverrides } from "./foundation";
 import { navigationOverrides } from "./navigation";
 import { questLiveMenuOverrides } from "./questLiveMenu";
 import { rhythmGameAutoConfigOverrides } from "./rhythmGameAutoConfig";
+import { rhythmGameCommonItemIconOverrides } from "./rhythmGameCommonItemIcon";
 import { rhythmGameConsumePointOverrides } from "./rhythmGameConsumePoint";
 import { rhythmGameGrandPrixCardUsageOverrides } from "./rhythmGameGrandPrixCardUsage";
 import { rhythmGameGrandPrixResetOverrides } from "./rhythmGameGrandPrixReset";
@@ -37,7 +38,10 @@ export const linkLikeComponentOverrides = deepmerge(
 		deepmerge(
 			deepmerge(
 				deepmerge(commonComponentOverrides, soundSettingsOverrides),
-				rhythmGameAutoConfigOverrides,
+				deepmerge(
+					rhythmGameAutoConfigOverrides,
+					rhythmGameCommonItemIconOverrides,
+				),
 			),
 			deepmerge(
 				deepmerge(
