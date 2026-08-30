@@ -13,6 +13,7 @@ import { useState } from "react";
 import { CommonControlsPreview } from "./CommonControlsPreview";
 import { CommonDialogPreview } from "./CommonDialogPreview";
 import { MusicSelectCampaignPreview } from "./MusicSelectCampaignPreview";
+import { MusicSelectEventListPreview } from "./MusicSelectEventListPreview";
 import { PreviewSection } from "./PreviewSection";
 import { QuestLiveMenuPreview } from "./QuestLiveMenuPreview";
 import { RhythmGameAutoConfigPreview } from "./RhythmGameAutoConfigPreview";
@@ -88,6 +89,7 @@ export function ComponentsPreview() {
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
 					<MusicSelectCampaignPreview />
+					<MusicSelectEventListPreview />
 					<RhythmGameCommonItemIconPreview />
 					<RhythmGameGrowEvolutionPreview />
 					<RhythmGameGrowEvolutionResultPreview />
