@@ -12,6 +12,11 @@ export const rhythmGameOptionTokens = {
 		background: "#9b91ae",
 		bodyBackground: "#ececef",
 		shadow: "0 0 12px 3px rgba(0, 0, 0, 0.301961)",
+		initialScale: 0.2,
+		fadeOpenSeconds: 0.10000000149011612,
+		fadeCloseSeconds: 0.15000000596046448,
+		scaleOpenSeconds: 0.20000000298023224,
+		scaleCloseSeconds: 0.15000000596046448,
 	},
 	tab: {
 		left: 175,

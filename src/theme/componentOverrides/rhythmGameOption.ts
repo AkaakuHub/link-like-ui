@@ -1,11 +1,33 @@
 import type { Components, Theme } from "@mui/material/styles";
 import {
+	createDialogOpacityKeyframes,
+	createDialogScaleKeyframes,
+} from "../dialogAnimation";
+import {
 	rhythmGameOptionCancelButtonImage,
 	rhythmGameOptionOkButtonImage,
 } from "../rhythmGameOptionImages";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 
 const tokens = rhythmGameOptionTokens;
+const dialogOpenKeyframes = createDialogScaleKeyframes(
+	"open",
+	tokens.popup.scaleOpenSeconds,
+	tokens.popup.initialScale,
+);
+const dialogCloseKeyframes = createDialogScaleKeyframes(
+	"close",
+	tokens.popup.scaleCloseSeconds,
+	tokens.popup.initialScale,
+);
+const dialogFadeOpenKeyframes = createDialogOpacityKeyframes(
+	"open",
+	tokens.popup.fadeOpenSeconds,
+);
+const dialogFadeCloseKeyframes = createDialogOpacityKeyframes(
+	"close",
+	tokens.popup.fadeCloseSeconds,
+);
 
 export const rhythmGameOptionComponentOverrides = {
 	MuiDialog: {
@@ -13,11 +35,18 @@ export const rhythmGameOptionComponentOverrides = {
 			maxWidth: false,
 		},
 		styleOverrides: {
-			container: {
+			container: ({ ownerState }) => ({
 				alignItems: "center",
 				justifyContent: "center",
-			},
-			paper: {
+				animation: `${ownerState.open ? "rhythmGameOptionDialogFadeOpen" : "rhythmGameOptionDialogFadeClose"} ${
+					(ownerState.open
+						? tokens.popup.fadeOpenSeconds
+						: tokens.popup.fadeCloseSeconds) * 1000
+				}ms linear both`,
+				"@keyframes rhythmGameOptionDialogFadeOpen": dialogFadeOpenKeyframes,
+				"@keyframes rhythmGameOptionDialogFadeClose": dialogFadeCloseKeyframes,
+			}),
+			paper: ({ ownerState }) => ({
 				width: `min(${tokens.popup.width}px, calc(100vw - 16px), calc((100vh - 16px) * ${tokens.popup.width} / ${tokens.popup.height}))`,
 				height: "auto",
 				aspectRatio: `${tokens.popup.width} / ${tokens.popup.height}`,
@@ -30,10 +59,17 @@ export const rhythmGameOptionComponentOverrides = {
 				background: tokens.popup.background,
 				boxShadow: tokens.popup.shadow,
 				overflow: "hidden",
+				animation: `${ownerState.open ? "rhythmGameOptionDialogOpen" : "rhythmGameOptionDialogClose"} ${
+					(ownerState.open
+						? tokens.popup.scaleOpenSeconds
+						: tokens.popup.scaleCloseSeconds) * 1000
+				}ms linear both`,
+				"@keyframes rhythmGameOptionDialogOpen": dialogOpenKeyframes,
+				"@keyframes rhythmGameOptionDialogClose": dialogCloseKeyframes,
 				"&::before": {
 					display: "none",
 				},
-			},
+			}),
 		},
 	},
 	MuiDialogTitle: {
