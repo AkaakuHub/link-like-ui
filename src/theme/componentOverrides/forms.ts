@@ -256,27 +256,31 @@ export const formOverrides = {
 	MuiFormControlLabel: {
 		styleOverrides: {
 			root: {
-				gap: linkLikeTokens.radio.labelGap,
 				margin: 0,
+				"&:has(.MuiRadio-root)": {
+					gap: linkLikeTokens.radio.labelGap,
+				},
+				"&:has(.MuiRadio-root) .MuiFormControlLabel-label": {
+					fontSize: linkLikeTokens.radio.fontSize,
+					color: linkLikeTokens.color.white,
+				},
 				"&:has(.MuiRadio-sizeSmall)": {
 					gap: linkLikeTokens.radio.smallLabelGap,
 				},
 				"&:has(.MuiRadio-sizeSmall) .MuiFormControlLabel-label": {
 					fontSize: linkLikeTokens.radio.smallFontSize,
 				},
-				"& .MuiFormControlLabel-label.Mui-disabled": {
-					color: linkLikeTokens.color.selectionDisabledText,
-				},
+				"&:has(.MuiRadio-root) .MuiFormControlLabel-label.Mui-disabled, &:has(.MuiCheckbox-root) .MuiFormControlLabel-label.Mui-disabled":
+					{
+						color: linkLikeTokens.color.selectionDisabledText,
+					},
 				"&:has(.MuiCheckbox-root)": {
 					gap: linkLikeTokens.checkbox.labelGap,
 				},
 				"&:has(.MuiCheckbox-root) .MuiFormControlLabel-label": {
 					fontSize: linkLikeTokens.checkbox.fontSize,
+					color: linkLikeTokens.color.white,
 				},
-			},
-			label: {
-				fontSize: linkLikeTokens.radio.fontSize,
-				color: linkLikeTokens.color.white,
 			},
 		},
 	},
