@@ -319,11 +319,13 @@ describe("5.1.0共通UIテーマ", () => {
 		const fade = createLoadingFadeAnimation();
 
 		expect(circles).toHaveLength(8);
-		expect(circles[0]?.x).toBeCloseTo(0);
-		expect(circles[0]?.y).toBe(80);
+		expect(circles[0]?.x).toBe(80);
+		expect(circles[0]?.y).toBe(-0);
 		expect(circles[0]?.delaySeconds).toBe(0);
-		expect(circles[2]?.x).toBeCloseTo(-80);
-		expect(circles[2]?.y).toBeCloseTo(0);
+		expect(circles[1]?.x).toBe(56.56854248046875);
+		expect(circles[1]?.y).toBe(-56.56854248046875);
+		expect(circles[2]?.x).toBe(-0.000003496911176625872);
+		expect(circles[2]?.y).toBe(-80);
 		expect(circles[7]?.delaySeconds).toBe(7 / 8);
 		expect(fade).toEqual({
 			values: "1;0;1",
@@ -333,6 +335,7 @@ describe("5.1.0共通UIテーマ", () => {
 				"0.3333333333333333 0.6666666666666666 0.6666666666666666 1;0.3333333333333333 0 0.6666666666666666 0.3333333333333333",
 		});
 		const loadingSvg = createLoadingIndicatorSvg();
+		expect(loadingSvg).toContain('x="160" y="80"');
 		expect(loadingSvg).toContain('begin="0.875s" calcMode="spline"');
 		expect(loadingSvg.match(/<image /g)).toHaveLength(9);
 		expect(loadingSvg).toContain('width="64" height="64"');
