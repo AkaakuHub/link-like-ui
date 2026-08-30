@@ -7,6 +7,7 @@ import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { rhythmGameAutoConfigTokens } from "../rhythmGameAutoConfigTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
+import { rhythmGameStaminaListTokens } from "../rhythmGameStaminaListTokens";
 import { rhythmGameStaminaSiscaTokens } from "../rhythmGameStaminaSiscaTokens";
 import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
@@ -325,6 +326,12 @@ export const dialogOverrides = {
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (ownerState.fullWidth && ownerState.maxWidth === "md") {
+					return createRhythmGameStaminaPaperStyle(
+						ownerState.open,
+						rhythmGameStaminaListTokens.popup.height,
+					);
+				}
 				if (ownerState.fullWidth && ownerState.maxWidth === "sm") {
 					return createRhythmGameStaminaPaperStyle(
 						ownerState.open,

@@ -10,6 +10,7 @@ import { questLiveMenuOverrides } from "./questLiveMenu";
 import { rhythmGameAutoConfigOverrides } from "./rhythmGameAutoConfig";
 import { rhythmGameOptionComponentOverrides } from "./rhythmGameOption";
 import { rhythmGamePauseOverrides } from "./rhythmGamePause";
+import { rhythmGameStaminaListOverrides } from "./rhythmGameStaminaList";
 import { rhythmGameStaminaSiscaOverrides } from "./rhythmGameStaminaSisca";
 import { soundSettingsOverrides } from "./soundSettings";
 
@@ -29,7 +30,10 @@ export const linkLikeComponentOverrides = deepmerge(
 				deepmerge(commonComponentOverrides, soundSettingsOverrides),
 				rhythmGameAutoConfigOverrides,
 			),
-			rhythmGameStaminaSiscaOverrides,
+			deepmerge(
+				rhythmGameStaminaSiscaOverrides,
+				rhythmGameStaminaListOverrides,
+			),
 		),
 		deepmerge(rhythmGameOptionComponentOverrides, rhythmGamePauseOverrides),
 	),

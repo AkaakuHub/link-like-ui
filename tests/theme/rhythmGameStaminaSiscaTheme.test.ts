@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { rhythmGameStaminaListTokens } from "../../src/theme/rhythmGameStaminaListTokens";
 import { rhythmGameStaminaSiscaTokens } from "../../src/theme/rhythmGameStaminaSiscaTokens";
 
 describe("5.1.0スクショウSIsCa回復テーマ", () => {
@@ -35,5 +36,16 @@ describe("5.1.0スクショウSIsCa回復テーマ", () => {
 				(height) => height - bodyInset,
 			),
 		).toEqual([437.1000061035156, 539.1000061035156, 671.1000061035156]);
+	});
+
+	it("一覧Popupのstretch座標とセル内座標を左上基準へ変換する", () => {
+		const { actions, body, cell, popup, scroll } = rhythmGameStaminaListTokens;
+
+		expect(body.height).toBe(popup.height - 215.89999389648438);
+		expect(actions.top).toBe(popup.height - (168 - 2.10028076171875));
+		expect(actions.buttonLeft).toBe(popup.width / 2 - actions.buttonWidth / 2);
+		expect(scroll.height).toBeCloseTo(body.height - scroll.top, 4);
+		expect(cell.avatarLeft - cell.inset).toBe(29);
+		expect(cell.valueTop.map((top) => top - cell.inset)).toEqual([67, 103]);
 	});
 });
