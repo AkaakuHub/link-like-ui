@@ -26,6 +26,7 @@ import {
 	RhythmGameGrowSkillLevelPreview,
 } from "./RhythmGameGrowSkillLevelPreview";
 import { RhythmGameGrowLimitBreakPreview } from "./RhythmGameGrowLimitBreakPreview";
+import { RhythmGameGrowStyleLevelPreview } from "./RhythmGameGrowStyleLevelPreview";
 import { RhythmGameHintPreview } from "./RhythmGameHintPreview";
 import { RhythmGameItemDescriptionPreview } from "./RhythmGameItemDescriptionPreview";
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
@@ -89,6 +90,7 @@ export function ComponentsPreview() {
 					<RhythmGameGrowSkillLevelPreview />
 					<RhythmGameGrowCenterSkillLevelPreview />
 					<RhythmGameGrowLimitBreakPreview />
+					<RhythmGameGrowStyleLevelPreview />
 					<RhythmGameTimeSliderPreview />
 					<RhythmGameGrandPrixSafetyPreview />
 					<RhythmGameGrandPrixResetPreview />

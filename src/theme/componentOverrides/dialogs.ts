@@ -12,6 +12,7 @@ import { rhythmGameGrandPrixSafetyTokens } from "../rhythmGameGrandPrixSafetyTok
 import { rhythmGameGrowLimitBreakTokens } from "../rhythmGameGrowLimitBreakTokens";
 import { rhythmGameGrowSkillLevelTokens } from "../rhythmGameGrowSkillLevelTokens";
 import { rhythmGameGrowSkipConfirmTokens } from "../rhythmGameGrowSkipConfirmTokens";
+import { rhythmGameGrowStyleLevelTokens } from "../rhythmGameGrowStyleLevelTokens";
 import { rhythmGameHintTokens } from "../rhythmGameHintTokens";
 import { rhythmGameItemDescriptionTokens } from "../rhythmGameItemDescriptionTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
@@ -496,6 +497,35 @@ function createRhythmGameGrowSkillLevelPaperStyle(open: boolean): CSSObject {
 	};
 }
 
+function createRhythmGameGrowStyleLevelPaperStyle(open: boolean): CSSObject {
+	const tokens = rhythmGameGrowStyleLevelTokens;
+	const animation = rhythmGameGrowSkillLevelTokens.animation;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: `min(${tokens.popup.width}px, 100vw, calc(100vh * ${tokens.popup.width} / ${tokens.popup.height}))`,
+		height: "auto",
+		aspectRatio: `${tokens.popup.width} / ${tokens.popup.height}`,
+		maxWidth: "none !important",
+		maxHeight: "none",
+		margin: 0,
+		padding: 0,
+		rowGap: 0,
+		borderRadius: tokens.popup.borderRadius,
+		background: tokens.popup.background,
+		boxShadow: tokens.popup.shadow,
+		overflow: "hidden",
+		animation: `${open ? "rhythmStaminaSiscaDialogOpen" : "rhythmStaminaSiscaDialogClose"} ${
+			(open ? animation.scaleOpenSeconds : animation.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmStaminaSiscaDialogOpen":
+			rhythmStaminaSiscaDialogOpenKeyframes,
+		"@keyframes rhythmStaminaSiscaDialogClose":
+			rhythmStaminaSiscaDialogCloseKeyframes,
+		"&::before": { display: "none" },
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -531,6 +561,13 @@ export const dialogOverrides = {
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (
+					!ownerState.fullWidth &&
+					ownerState.maxWidth === "xl" &&
+					ownerState.scroll === "body"
+				) {
+					return createRhythmGameGrowStyleLevelPaperStyle(ownerState.open);
+				}
 				if (
 					!ownerState.fullWidth &&
 					ownerState.maxWidth === "sm" &&
