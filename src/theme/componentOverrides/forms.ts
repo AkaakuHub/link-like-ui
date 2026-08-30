@@ -74,6 +74,11 @@ export const formOverrides = {
 			input: {
 				padding: `0 ${linkLikeTokens.input.horizontalPadding}`,
 				textAlign: "center",
+				"&:-webkit-autofill": {
+					WebkitBackgroundClip: "text",
+					WebkitTextFillColor: linkLikeTokens.color.inputText,
+					caretColor: linkLikeTokens.color.inputText,
+				},
 				"&.Mui-disabled": {
 					color: linkLikeTokens.color.inputText,
 					WebkitTextFillColor: linkLikeTokens.color.inputText,

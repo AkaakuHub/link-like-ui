@@ -134,6 +134,13 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.input.placeholderFontFamily).toBe(
 			'"Noto Sans JP", sans-serif',
 		);
+		expect(
+			formOverrides.MuiOutlinedInput.styleOverrides.input["&:-webkit-autofill"],
+		).toEqual({
+			WebkitBackgroundClip: "text",
+			WebkitTextFillColor: linkLikeTokens.color.inputText,
+			caretColor: linkLikeTokens.color.inputText,
+		});
 		expectUnityLength(linkLikeTokens.tab.rootWidth, 958);
 		expectUnityLength(linkLikeTokens.tab.width, 478);
 		expect(linkLikeTokens.tab.baseImage).toContain("data:image/png;base64");
