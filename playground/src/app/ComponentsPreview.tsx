@@ -21,6 +21,7 @@ import { RhythmGameGrandPrixCardUsagePreview } from "./RhythmGameGrandPrixCardUs
 import { RhythmGameGrandPrixResetPreview } from "./RhythmGameGrandPrixResetPreview";
 import { RhythmGameGrandPrixSafetyPreview } from "./RhythmGameGrandPrixSafetyPreview";
 import { RhythmGameGrowSkipConfirmPreview } from "./RhythmGameGrowSkipConfirmPreview";
+import { RhythmGameGrowSkillLevelPreview } from "./RhythmGameGrowSkillLevelPreview";
 import { RhythmGameHintPreview } from "./RhythmGameHintPreview";
 import { RhythmGameItemDescriptionPreview } from "./RhythmGameItemDescriptionPreview";
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
@@ -81,6 +82,7 @@ export function ComponentsPreview() {
 					<RhythmGameWebViewPreview />
 					<RhythmGameReceiveItemPreview />
 					<RhythmGameGrowSkipConfirmPreview />
+					<RhythmGameGrowSkillLevelPreview />
 					<RhythmGameTimeSliderPreview />
 					<RhythmGameGrandPrixSafetyPreview />
 					<RhythmGameGrandPrixResetPreview />

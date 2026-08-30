@@ -9,6 +9,7 @@ import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
 import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
 import { rhythmGameGrandPrixResetTokens } from "../rhythmGameGrandPrixResetTokens";
 import { rhythmGameGrandPrixSafetyTokens } from "../rhythmGameGrandPrixSafetyTokens";
+import { rhythmGameGrowSkillLevelTokens } from "../rhythmGameGrowSkillLevelTokens";
 import { rhythmGameGrowSkipConfirmTokens } from "../rhythmGameGrowSkipConfirmTokens";
 import { rhythmGameHintTokens } from "../rhythmGameHintTokens";
 import { rhythmGameItemDescriptionTokens } from "../rhythmGameItemDescriptionTokens";
@@ -464,6 +465,36 @@ function createRhythmGameStaminaPaperStyle(
 	};
 }
 
+function createRhythmGameGrowSkillLevelPaperStyle(open: boolean): CSSObject {
+	const tokens = rhythmGameGrowSkillLevelTokens;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: `min(${tokens.popup.width}px, calc(100vw - 16px), calc((100vh - 16px) * ${tokens.popup.width} / ${tokens.popup.height}))`,
+		height: "auto",
+		aspectRatio: `${tokens.popup.width} / ${tokens.popup.height}`,
+		maxWidth: "none",
+		maxHeight: "none",
+		margin: 0,
+		padding: 0,
+		rowGap: 0,
+		borderRadius: tokens.popup.borderRadius,
+		background: tokens.popup.background,
+		boxShadow: tokens.popup.shadow,
+		overflow: "hidden",
+		animation: `${open ? "rhythmStaminaSiscaDialogOpen" : "rhythmStaminaSiscaDialogClose"} ${
+			(open
+				? tokens.animation.scaleOpenSeconds
+				: tokens.animation.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmStaminaSiscaDialogOpen":
+			rhythmStaminaSiscaDialogOpenKeyframes,
+		"@keyframes rhythmStaminaSiscaDialogClose":
+			rhythmStaminaSiscaDialogCloseKeyframes,
+		"&::before": { display: "none" },
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -499,6 +530,13 @@ export const dialogOverrides = {
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (
+					ownerState.fullWidth &&
+					ownerState.maxWidth === "md" &&
+					ownerState.scroll === "body"
+				) {
+					return createRhythmGameGrowSkillLevelPaperStyle(ownerState.open);
+				}
 				if (ownerState.fullScreen && ownerState.maxWidth === "lg") {
 					return createRhythmGameStaminaPaperStyle(
 						ownerState.open,
