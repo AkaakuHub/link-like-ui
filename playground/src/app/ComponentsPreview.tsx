@@ -114,6 +114,7 @@ export function ComponentsPreview() {
 				<Pagination count={5} page={2} />
 				<Pagination count={5} page={2} size="small" />
 				<Slider defaultValue={50} />
+				<Slider defaultValue={50} disabled />
 
 				<Button
 					onClick={() => {

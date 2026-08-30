@@ -21,6 +21,7 @@ import {
 	commonSelectionOffImage,
 	commonSelectionOnImage,
 } from "./selectionImages";
+import { commonSliderDisabledThumbImage } from "./sliderDisabledImage";
 import {
 	commonSliderRailImage,
 	commonSliderThumbImage,
@@ -166,6 +167,8 @@ export const linkLikeTokens = {
 		thumbWidth: px(76),
 		thumbHeight: px(64),
 		thumbImage: commonSliderThumbImage,
+		disabledThumbImage: commonSliderDisabledThumbImage,
+		disabledThumbOpacity: 128 / 255,
 		labelWidth: px(212),
 		labelHeight: px(64),
 		valueWidth: px(104),

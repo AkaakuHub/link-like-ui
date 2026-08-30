@@ -117,7 +117,7 @@ export const actionOverrides = {
 				borderImageRepeat: "stretch",
 				borderImageWidth: 1,
 				background: "transparent",
-				transition: "none",
+				transition: `filter ${interactionTransition}, opacity ${interactionTransition}`,
 			},
 			thumb: {
 				width: linkLikeTokens.slider.thumbWidth,
@@ -131,6 +131,17 @@ export const actionOverrides = {
 				},
 				"&:hover, &.Mui-focusVisible, &.Mui-active": {
 					boxShadow: "none",
+				},
+				"&:hover, &.Mui-focusVisible": {
+					filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
+				},
+				"&.Mui-active": {
+					filter: `brightness(${linkLikeTokens.interaction.pressedBrightness})`,
+				},
+				"&.Mui-disabled": {
+					backgroundImage: linkLikeTokens.slider.disabledThumbImage,
+					filter: "none",
+					opacity: linkLikeTokens.slider.disabledThumbOpacity,
 				},
 			},
 		},

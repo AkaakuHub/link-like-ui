@@ -127,6 +127,10 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.slider.railImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.slider.trackImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.slider.thumbImage).toContain("data:image/png;base64");
+		expect(linkLikeTokens.slider.disabledThumbImage).toContain(
+			"data:image/png;base64",
+		);
+		expect(linkLikeTokens.slider.disabledThumbOpacity).toBe(128 / 255);
 		expectUnityLength(linkLikeTokens.slider.thumbWidth, 76);
 		expectUnityLength(linkLikeTokens.slider.thumbHeight, 64);
 	});
