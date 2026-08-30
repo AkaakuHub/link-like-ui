@@ -20,6 +20,7 @@ import { RhythmGameConsumePointPreview } from "./RhythmGameConsumePointPreview";
 import { RhythmGameGrandPrixCardUsagePreview } from "./RhythmGameGrandPrixCardUsagePreview";
 import { RhythmGameGrandPrixResetPreview } from "./RhythmGameGrandPrixResetPreview";
 import { RhythmGameGrandPrixSafetyPreview } from "./RhythmGameGrandPrixSafetyPreview";
+import { RhythmGameGrowSkipConfirmPreview } from "./RhythmGameGrowSkipConfirmPreview";
 import { RhythmGameHintPreview } from "./RhythmGameHintPreview";
 import { RhythmGameItemDescriptionPreview } from "./RhythmGameItemDescriptionPreview";
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
@@ -73,11 +74,12 @@ export function ComponentsPreview() {
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
 					<RhythmGameCommonItemIconPreview />
-			<RhythmGamePlayerRatePreview />
-			<RhythmGameHintPreview />
-			<RhythmGameTextPopupPreview />
-			<RhythmGameWebViewPreview />
-			<RhythmGameReceiveItemPreview />
+					<RhythmGamePlayerRatePreview />
+					<RhythmGameHintPreview />
+					<RhythmGameTextPopupPreview />
+					<RhythmGameWebViewPreview />
+					<RhythmGameReceiveItemPreview />
+					<RhythmGameGrowSkipConfirmPreview />
 					<RhythmGameGrandPrixSafetyPreview />
 					<RhythmGameGrandPrixResetPreview />
 					<RhythmGameGrandPrixCardUsagePreview />

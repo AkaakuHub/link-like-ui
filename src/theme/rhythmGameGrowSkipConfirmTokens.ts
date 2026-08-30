@@ -1,0 +1,40 @@
+export const rhythmGameGrowSkipConfirmTokens = {
+	popup: {
+		width: 820,
+		height: 560,
+	},
+	title: {
+		top: 0,
+		height: 80.00630187988281,
+		fontSize: 40,
+		lineLeft: 50,
+		lineTop: 117,
+		lineWidth: 720,
+		lineHeight: 3,
+		lineColor: "#9b91ae",
+	},
+	close: {
+		left: 773.2999992370605,
+		top: 16.6200008392334,
+		size: 33,
+	},
+	body: {
+		top: 50,
+		height: 342,
+		questionTop: 202.36001586914062,
+		questionHeight: 35.639984130859375,
+		questionFontSize: 30,
+		descriptionTop: 273.9599914550781,
+		descriptionHeight: 68.04000854492188,
+		descriptionFontSize: 26,
+	},
+	footer: {
+		top: 392,
+		height: 168,
+		buttonTop: 40,
+		buttonWidth: 308,
+		buttonHeight: 88,
+		buttonGap: 52,
+		buttonFontSize: 30,
+	},
+} as const;

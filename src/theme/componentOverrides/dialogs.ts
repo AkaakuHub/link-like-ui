@@ -9,6 +9,7 @@ import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
 import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
 import { rhythmGameGrandPrixResetTokens } from "../rhythmGameGrandPrixResetTokens";
 import { rhythmGameGrandPrixSafetyTokens } from "../rhythmGameGrandPrixSafetyTokens";
+import { rhythmGameGrowSkipConfirmTokens } from "../rhythmGameGrowSkipConfirmTokens";
 import { rhythmGameHintTokens } from "../rhythmGameHintTokens";
 import { rhythmGameItemDescriptionTokens } from "../rhythmGameItemDescriptionTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
@@ -501,7 +502,9 @@ export const dialogOverrides = {
 				if (ownerState.fullScreen && ownerState.maxWidth === "lg") {
 					return createRhythmGameStaminaPaperStyle(
 						ownerState.open,
-						rhythmGameReceiveItemTokens.popup.height,
+						ownerState.scroll === "body"
+							? rhythmGameGrowSkipConfirmTokens.popup.height
+							: rhythmGameReceiveItemTokens.popup.height,
 					);
 				}
 				if (ownerState.fullScreen && ownerState.maxWidth === "md") {
