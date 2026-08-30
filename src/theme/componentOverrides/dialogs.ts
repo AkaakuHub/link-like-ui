@@ -207,7 +207,7 @@ export const dialogOverrides = {
 					};
 				}
 				const commonStyle = createDialogPaperStyle(ownerState.open);
-				return ownerState.maxWidth === "sm"
+				return ownerState.maxWidth === "md"
 					? {
 							...commonStyle,
 							width: soundSettingsTokens.dialog.width,

@@ -65,7 +65,7 @@ export function SoundSettingsPreview() {
 	return (
 		<>
 			<Button onClick={() => setOpen(true)}>サウンド設定を開く</Button>
-			<Dialog maxWidth="sm" onClose={() => setOpen(false)} open={open}>
+			<Dialog maxWidth="md" onClose={() => setOpen(false)} open={open}>
 				<DialogTitle>サウンド設定</DialogTitle>
 				<DialogContent>
 					<List dense disablePadding>

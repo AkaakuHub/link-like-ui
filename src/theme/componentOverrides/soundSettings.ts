@@ -3,7 +3,7 @@ import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
 
 const withinSoundDialog = (style: CSSObject): CSSObject => ({
-	".MuiDialog-paperWidthSm &": style,
+	".MuiDialog-paperWidthMd &": style,
 });
 
 export const soundSettingsOverrides: Components<Theme> = {
