@@ -56,5 +56,7 @@ export const rhythmGameOptionTokens = {
 		height: 88,
 		fontSize: 30,
 		okColor: "#1ec4a7",
+		pressedScale: 0.8999999761581421,
+		transitionDuration: 0.10000000149011612,
 	},
 } as const;

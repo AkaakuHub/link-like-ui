@@ -328,6 +328,7 @@ export const rhythmGameOptionComponentOverrides = {
 	MuiButton: {
 		defaultProps: {
 			disableElevation: true,
+			disableRipple: true,
 			variant: "contained",
 		},
 		styleOverrides: {
@@ -347,8 +348,13 @@ export const rhythmGameOptionComponentOverrides = {
 				color: "#ffffff",
 				fontSize: tokens.button.fontSize,
 				lineHeight: 1,
+				transform: "scale(1)",
+				transition: `transform ${tokens.button.transitionDuration}s linear`,
 				"&::before": {
 					display: "none",
+				},
+				"&:active": {
+					transform: `scale(${tokens.button.pressedScale})`,
 				},
 				"&:hover": {
 					backgroundColor: "transparent",
