@@ -22,6 +22,19 @@ package rootまたは`link-like-ui/theme`の読込時に、APKと同一のNotoSa
 
 `Button`、`TextField`、`Select`、`Radio`、`Checkbox`、`Switch`、`Slider`、`Tabs`、`Pagination`、`Snackbar`、`Dialog`、`AppBar`、`Badge`、`BottomNavigation`はMUI標準APIのまま使用します。
 
+公式variantはMUI標準propへ次のように対応します。
+
+| MUI | 5.1.0の表示 |
+| --- | --- |
+| `<Button>` | 肯定button |
+| `<Button variant="outlined">` | 否定button |
+| `<Radio>` | 60×60のCommonRadioButton |
+| `<Radio size="small">` | 50×50の設定画面RadioButton |
+| `<Tabs>` | 120px高のCommonTabButton |
+| `<Tabs variant="fullWidth">` | 82px高のcompact CommonTabButton |
+| `<Pagination>` | 20×20のHelp用CommonCarouselIndicator |
+| `<Pagination size="small">` | 16×16のHome時計用CommonCarouselIndicator |
+
 寸法は公式`CanvasScaler`の`Expand`と同じ`min(viewport width / 1080, viewport height / 1920)`でviewportへ追従します。
 
 ## 検証
