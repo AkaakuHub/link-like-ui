@@ -288,6 +288,8 @@ export const linkLikeTokens = {
 		menuWidth: px(320),
 		menuMaxHeight: px(1240),
 		menuRadius: px(14),
+		menuGap: px(20),
+		menuRightInset: px(6),
 		menuItemHeight: px(62),
 		menuItemFontSize: px(36),
 		menuItemOutlineWidth: px(36 * 0.095),

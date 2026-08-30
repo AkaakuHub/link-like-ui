@@ -291,6 +291,27 @@ export const formOverrides = {
 		},
 	},
 	MuiSelect: {
+		defaultProps: {
+			MenuProps: {
+				anchorOrigin: {
+					vertical: "bottom",
+					horizontal: "right",
+				},
+				transformOrigin: {
+					vertical: "top",
+					horizontal: "right",
+				},
+				marginThreshold: 0,
+				slotProps: {
+					paper: {
+						style: {
+							marginTop: linkLikeTokens.dropdown.menuGap,
+							marginLeft: `calc(-1 * ${linkLikeTokens.dropdown.menuRightInset})`,
+						},
+					},
+				},
+			},
+		},
 		styleOverrides: {
 			root: {
 				width: linkLikeTokens.dropdown.width,

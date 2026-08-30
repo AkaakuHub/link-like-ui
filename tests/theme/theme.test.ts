@@ -261,6 +261,13 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.dropdown.textPaddingLeft, 30);
 		expectUnityLength(linkLikeTokens.dropdown.arrowRight, 21);
 		expectUnityLength(linkLikeTokens.dropdown.arrowSize, 20);
+		expectUnityLength(linkLikeTokens.dropdown.menuGap, 20);
+		expectUnityLength(linkLikeTokens.dropdown.menuRightInset, 6);
+		expect(formOverrides.MuiSelect.defaultProps.MenuProps).toMatchObject({
+			anchorOrigin: { vertical: "bottom", horizontal: "right" },
+			transformOrigin: { vertical: "top", horizontal: "right" },
+			marginThreshold: 0,
+		});
 		expect(linkLikeTokens.dropdown.arrowImage).toContain(
 			"data:image/png;base64",
 		);
