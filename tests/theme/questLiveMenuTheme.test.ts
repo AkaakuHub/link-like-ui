@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { questLiveMenuOverrides } from "../../src/theme/componentOverrides/questLiveMenu";
 import { questLiveMenuTheme } from "../../src/theme/createQuestLiveMenuTheme";
+import { createQuestLiveGaugeMask } from "../../src/theme/questLiveGauge";
 import { questLiveMenuTokens } from "../../src/theme/questLiveMenuTokens";
 import { unityToCssLength } from "../../src/theme/scale";
 
@@ -41,5 +42,20 @@ describe("5.1.0スクステ一時停止メニューテーマ", () => {
 			width: unityToCssLength(528),
 			gap: unityToCssLength(38),
 		});
+	});
+
+	it("Filled ImageのTop起点・反時計回りをvalueへ変換する", () => {
+		expect(createQuestLiveGaugeMask(0, 0, 100)).toBe(
+			"conic-gradient(from 0deg, transparent 0 100%, #000 100% 100%)",
+		);
+		expect(createQuestLiveGaugeMask(25, 0, 100)).toBe(
+			"conic-gradient(from 0deg, transparent 0 75%, #000 75% 100%)",
+		);
+		expect(createQuestLiveGaugeMask(100, 0, 100)).toBe(
+			"conic-gradient(from 0deg, transparent 0 0%, #000 0% 100%)",
+		);
+		expect(() => createQuestLiveGaugeMask(101, 0, 100)).toThrow(
+			"スクステgauge値が範囲外です",
+		);
 	});
 });

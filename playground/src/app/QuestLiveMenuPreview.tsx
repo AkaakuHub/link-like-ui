@@ -1,10 +1,14 @@
 import {
 	Button,
 	ButtonGroup,
+	Card,
+	CircularProgress,
 	Dialog,
 	DialogActions,
 	DialogContent,
 	DialogTitle,
+	List,
+	ListItem,
 	ThemeProvider,
 	Typography,
 } from "@mui/material";
@@ -20,6 +24,27 @@ export function QuestLiveMenuPreview() {
 			<Dialog onClose={() => setOpen(false)} open={open}>
 				<DialogTitle>一時停止</DialogTitle>
 				<DialogContent>
+					<Card>
+						<Typography>298</Typography>
+						<Typography>298</Typography>
+						<Typography>×1.00</Typography>
+					</Card>
+					<List>
+						<ListItem>
+							<CircularProgress aria-label="メンタル" value={100} />
+							<Typography>298</Typography>
+							<Typography>298</Typography>
+						</ListItem>
+						<ListItem>
+							<CircularProgress aria-label="ボルテージ" value={70} />
+							<Typography>10</Typography>
+						</ListItem>
+						<ListItem>
+							<CircularProgress aria-label="AP第1層" value={100} />
+							<CircularProgress aria-label="AP第2層" value={20} />
+							<Typography>12</Typography>
+						</ListItem>
+					</List>
 					<ButtonGroup>
 						<Button size="small">カード確認</Button>
 						<Button size="small">詳細・ヒント</Button>
