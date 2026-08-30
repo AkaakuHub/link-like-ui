@@ -16,6 +16,7 @@ export const actionOverrides = {
 				width: linkLikeTokens.popup.buttonWidth,
 				minWidth: linkLikeTokens.popup.buttonWidth,
 				height: linkLikeTokens.popup.buttonHeight,
+				padding: 0,
 				border: 0,
 				borderRadius: 0,
 				background: "transparent",
@@ -77,6 +78,29 @@ export const actionOverrides = {
 							"&:hover": {
 								border: 0,
 								background: "transparent",
+							},
+						},
+					},
+					{
+						props: { size: "small" },
+						style: {
+							width: linkLikeTokens.backButton.width,
+							minWidth: linkLikeTokens.backButton.width,
+							height: linkLikeTokens.backButton.height,
+							color: linkLikeTokens.backButton.textColor,
+							fontFamily: linkLikeTokens.backButton.fontFamily,
+							fontSize: linkLikeTokens.backButton.fontSize,
+							lineHeight: linkLikeTokens.backButton.lineHeight,
+							"&::before": {
+								borderWidth: linkLikeTokens.backButton.imageBorder,
+								borderImageSource: linkLikeTokens.backButton.image,
+								borderImageSlice: linkLikeTokens.backButton.imageSlice,
+							},
+							"&&.Mui-disabled": {
+								color: linkLikeTokens.backButton.textColor,
+								"&::before": {
+									display: "none",
+								},
 							},
 						},
 					},

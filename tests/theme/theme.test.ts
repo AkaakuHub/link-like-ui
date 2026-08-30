@@ -64,6 +64,13 @@ describe("5.1.0共通UIテーマ", () => {
 			"data:image/png;base64",
 		);
 		expect(linkLikeTokens.popup.scrollbarSlice).toBe("8 0 8 0 fill");
+		expectUnityLength(linkLikeTokens.backButton.width, 253.8000030517578);
+		expectUnityLength(linkLikeTokens.backButton.height, 100);
+		expectUnityLength(linkLikeTokens.backButton.fontSize, 32);
+		expect(linkLikeTokens.backButton.fontFamily).toBe('"Arial", sans-serif');
+		expect(linkLikeTokens.backButton.image).toContain("data:image/png;base64");
+		expectUnityLength(linkLikeTokens.backButton.imageBorder, 10);
+		expect(linkLikeTokens.backButton.imageSlice).toBe("10 fill");
 	});
 
 	it("ColorTintの比率をbyte値から保持する", () => {

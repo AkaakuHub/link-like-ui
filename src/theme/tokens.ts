@@ -1,3 +1,4 @@
+import { commonBackButtonImage } from "./backButtonImage";
 import {
 	commonNegativeButtonImage,
 	commonPositiveButtonImage,
@@ -117,6 +118,17 @@ export const linkLikeTokens = {
 		scrollbarBorder: px(8),
 		scrollbarImage: commonScrollbarImage,
 		scrollbarSlice: "8 0 8 0 fill",
+	},
+	backButton: {
+		width: px(253.8000030517578),
+		height: px(100),
+		fontSize: px(32),
+		fontFamily: '"Arial", sans-serif',
+		lineHeight: 1.14990234375,
+		textColor: "#5e6c75",
+		image: commonBackButtonImage,
+		imageBorder: px(10),
+		imageSlice: "10 fill",
 	},
 	input: {
 		width: px(703.0089111328125),

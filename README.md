@@ -28,6 +28,7 @@ package rootまたは`link-like-ui/theme`の読込時に、APKと同一のNotoSa
 | --- | --- |
 | `<Button>` | 肯定button |
 | `<Button variant="outlined">` | 否定button |
+| `<Button size="small">` | 253.800003×100のCommonButtonBack |
 | `<Radio>` | 60×60のCommonRadioButton |
 | `<Radio size="small">` | 50×50の設定画面RadioButton |
 | `<Tabs>` | 120px高のCommonTabButton |
