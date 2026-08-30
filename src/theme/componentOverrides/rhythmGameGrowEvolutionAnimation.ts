@@ -8,10 +8,15 @@ import {
 	rhythmGameGrowEvolutionAnimationButtonDotImage,
 	rhythmGameGrowEvolutionAnimationButtonShineImage,
 	rhythmGameGrowEvolutionAnimationEffectBaseImage,
+	rhythmGameGrowEvolutionAnimationParticleAtlasImage,
 	rhythmGameGrowEvolutionAnimationSkipIconImage,
 	rhythmGameGrowEvolutionAnimationSphereOneImage,
 	rhythmGameGrowEvolutionAnimationSphereTwoImage,
 } from "../rhythmGameGrowEvolutionAnimationImages";
+import {
+	createParticleColorKeyframes,
+	evolutionParticleSystems,
+} from "../rhythmGameGrowEvolutionAnimationParticles";
 import { rhythmGameGrowEvolutionAnimationTokens } from "../rhythmGameGrowEvolutionAnimationTokens";
 
 const tokens = rhythmGameGrowEvolutionAnimationTokens;
@@ -24,6 +29,62 @@ const withinDialog = (style: CSSObject): CSSObject => ({
 const withinContent = (style: CSSObject): CSSObject => ({
 	[`${paperSelector} > .MuiDialogContent-root &`]: style,
 });
+
+function createParticleSystemStyles(): CSSObject {
+	const styles: CSSObject = {
+		"@keyframes evolutionParticleVisibility": {
+			"0%": { opacity: 1 },
+			"99.999%": { opacity: 1 },
+			"100%": { opacity: 0 },
+		},
+		"@keyframes evolutionParticleMotion": {
+			from: {
+				transform:
+					"translate(calc(-50% + var(--particle-start-x)), calc(-50% + var(--particle-start-y)))",
+			},
+			to: {
+				transform:
+					"translate(calc(-50% + var(--particle-end-x)), calc(-50% + var(--particle-end-y)))",
+			},
+		},
+	};
+	for (const [name, system] of Object.entries(evolutionParticleSystems)) {
+		const iterationCount = system.loop ? "infinite" : "1";
+		const fillMode = system.loop ? "none" : "forwards";
+		styles[
+			`& [aria-label="特訓演出particle system"][data-particle-system="${name}"]`
+		] = {
+			position: "absolute",
+			inset: 0,
+			opacity: 0,
+			pointerEvents: "none",
+			animation: `evolutionParticleVisibility ${system.lifetime}s linear ${system.phaseStart}s ${iterationCount}`,
+			animationFillMode: fillMode,
+			'& > [aria-label="特訓演出particle"]': {
+				position: "absolute",
+				left: "50%",
+				top: "50%",
+				width: "var(--particle-size)",
+				height: "var(--particle-size)",
+				backgroundColor: "transparent",
+				maskImage: rhythmGameGrowEvolutionAnimationParticleAtlasImage,
+				WebkitMaskImage: rhythmGameGrowEvolutionAnimationParticleAtlasImage,
+				maskPosition: `${(system.atlasColumn / 3) * 100}% 0%`,
+				WebkitMaskPosition: `${(system.atlasColumn / 3) * 100}% 0%`,
+				maskRepeat: "no-repeat",
+				WebkitMaskRepeat: "no-repeat",
+				maskSize: "400% 200%",
+				WebkitMaskSize: "400% 200%",
+				mixBlendMode: "screen",
+				animation: `evolutionParticleMotion ${system.lifetime}s linear ${system.phaseStart}s ${iterationCount}, evolutionParticleColor${name} ${system.lifetime}s linear ${system.phaseStart}s ${iterationCount}`,
+				animationFillMode: fillMode,
+			},
+		};
+		styles[`@keyframes evolutionParticleColor${name}`] =
+			createParticleColorKeyframes(system);
+	}
+	return styles;
+}
 
 export const rhythmGameGrowEvolutionAnimationOverrides: Components<Theme> = {
 	MuiDialogContent: {
@@ -199,6 +260,7 @@ export const rhythmGameGrowEvolutionAnimationOverrides: Components<Theme> = {
 					createEvolutionStillOpacityKeyframes(
 						evolutionStillCurves.resultSphereTwoOpacity,
 					),
+				...createParticleSystemStyles(),
 			}),
 		},
 	},

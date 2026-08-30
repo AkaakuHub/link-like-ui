@@ -22,6 +22,10 @@ const sphereTwoUrl = new URL(
 	"../assets/rhythmGameGrowEvolutionAnimation/Fx_cmn_Sphere_2.png",
 	import.meta.url,
 ).href;
+const particleAtlasUrl = new URL(
+	"../assets/rhythmGameGrowEvolutionAnimation/Fx_PtlTextureAtlas.png",
+	import.meta.url,
+).href;
 
 export const rhythmGameGrowEvolutionAnimationButtonDotImage = `url("${buttonDotUrl}")`;
 export const rhythmGameGrowEvolutionAnimationButtonShineImage = `url("${buttonShineUrl}")`;
@@ -29,3 +33,4 @@ export const rhythmGameGrowEvolutionAnimationSkipIconImage = `url("${skipIconUrl
 export const rhythmGameGrowEvolutionAnimationEffectBaseImage = `url("${effectBaseUrl}")`;
 export const rhythmGameGrowEvolutionAnimationSphereOneImage = `url("${sphereOneUrl}")`;
 export const rhythmGameGrowEvolutionAnimationSphereTwoImage = `url("${sphereTwoUrl}")`;
+export const rhythmGameGrowEvolutionAnimationParticleAtlasImage = `url("${particleAtlasUrl}")`;

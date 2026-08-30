@@ -1,5 +1,9 @@
 import { Avatar, Box, Button, CardMedia, Dialog, DialogContent, Typography } from "@mui/material";
 import { useState } from "react";
+import {
+	createEvolutionParticles,
+	evolutionParticleSystems,
+} from "../../../src/theme/rhythmGameGrowEvolutionAnimationParticles";
 
 type PreviewState =
 	| "stillWithChange"
@@ -30,6 +34,32 @@ function SkipButton({ onClick }: { onClick: () => void }) {
 	);
 }
 
+function ParticleSystem({
+	name,
+	system,
+}: {
+	name: string;
+	system: Parameters<typeof createEvolutionParticles>[0];
+}) {
+	return (
+		<Box aria-label="特訓演出particle system" data-particle-system={name}>
+			{createEvolutionParticles(system).map((particle, index) => (
+				<Box
+					aria-label="特訓演出particle"
+					key={`${name}-${index}`}
+					sx={{
+						"--particle-start-x": `${particle.startX}px`,
+						"--particle-start-y": `${particle.startY}px`,
+						"--particle-end-x": `${particle.endX}px`,
+						"--particle-end-y": `${particle.endY}px`,
+						"--particle-size": `${particle.size}px`,
+					}}
+				/>
+			))}
+		</Box>
+	);
+}
+
 function StillWithChangeAnimation() {
 	return (
 		<Box aria-label="特訓静止画演出">
@@ -39,6 +69,8 @@ function StillWithChangeAnimation() {
 				<Box aria-label="特訓演出overlay" data-color="black" data-layer="after" />
 				<Box aria-label="特訓演出sphere" data-effect="result-one" />
 				<Box aria-label="特訓演出sphere" data-effect="result-two" />
+				<ParticleSystem name="starOne" system={evolutionParticleSystems.starOne} />
+				<ParticleSystem name="starTwo" system={evolutionParticleSystems.starTwo} />
 			</Box>
 			<Box aria-label="特訓演出変更前">
 				<CardMedia aria-label="特訓演出変更前card" component="div" />
@@ -48,7 +80,11 @@ function StillWithChangeAnimation() {
 			<Box aria-label="特訓演出導入effect">
 				<Box aria-label="特訓演出sphere" data-effect="beginning" />
 				<Box aria-label="特訓演出sphere" data-effect="beginning-soft" />
+				<ParticleSystem name="introOne" system={evolutionParticleSystems.introOne} />
+				<ParticleSystem name="introTwo" system={evolutionParticleSystems.introTwo} />
 			</Box>
+			<ParticleSystem name="result" system={evolutionParticleSystems.result} />
+			<ParticleSystem name="resultLoop" system={evolutionParticleSystems.resultLoop} />
 		</Box>
 	);
 }
