@@ -3,6 +3,7 @@ import {
 	BottomNavigation,
 	BottomNavigationAction,
 	Box,
+	Button,
 	Snackbar,
 	Stack,
 	Toolbar,
@@ -18,6 +19,7 @@ import { SoundSettingsPreview } from "./SoundSettingsPreview";
 
 export function ComponentsPreview() {
 	const [footerAction, setFooterAction] = useState(1);
+	const [snackbarOpen, setSnackbarOpen] = useState(false);
 
 	return (
 		<Box
@@ -45,6 +47,7 @@ export function ComponentsPreview() {
 				<PreviewSection title="Common Popup">
 					<CommonDialogPreview />
 					<SoundSettingsPreview />
+					<Button onClick={() => setSnackbarOpen(true)}>通知を表示</Button>
 				</PreviewSection>
 				<PreviewSection title="School Idol Stage">
 					<QuestLiveMenuPreview />
@@ -52,7 +55,11 @@ export function ComponentsPreview() {
 				</PreviewSection>
 			</Stack>
 
-			<Snackbar message="フォロー数が上限に達しています" open />
+			<Snackbar
+				message="フォロー数が上限に達しています"
+				onClose={() => setSnackbarOpen(false)}
+				open={snackbarOpen}
+			/>
 			<BottomNavigation
 				onChange={(_event, value: number) => {
 					setFooterAction(value);
