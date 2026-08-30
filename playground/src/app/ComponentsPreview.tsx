@@ -17,6 +17,7 @@ import { QuestLiveMenuPreview } from "./QuestLiveMenuPreview";
 import { RhythmGameAutoConfigPreview } from "./RhythmGameAutoConfigPreview";
 import { RhythmGameCommonItemIconPreview } from "./RhythmGameCommonItemIconPreview";
 import { RhythmGameConsumePointPreview } from "./RhythmGameConsumePointPreview";
+import { RhythmGameDeckDetailPreview } from "./RhythmGameDeckDetailPreview";
 import { RhythmGameGrandPrixCardUsagePreview } from "./RhythmGameGrandPrixCardUsagePreview";
 import { RhythmGameGrandPrixResetPreview } from "./RhythmGameGrandPrixResetPreview";
 import { RhythmGameGrandPrixSafetyPreview } from "./RhythmGameGrandPrixSafetyPreview";
@@ -103,6 +104,7 @@ export function ComponentsPreview() {
 					<RhythmGameGrandPrixSafetyPreview />
 					<RhythmGameGrandPrixRankingPreview />
 					<RhythmGameGrandPrixRankingListPreview />
+					<RhythmGameDeckDetailPreview />
 					<RhythmGameGrandPrixResetPreview />
 					<RhythmGameGrandPrixCardUsagePreview />
 					<RhythmGameAutoConfigPreview />
