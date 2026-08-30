@@ -135,7 +135,11 @@ export const actionOverrides = {
 				width: linkLikeTokens.slider.width,
 				height: linkLikeTokens.slider.trackHeight,
 				padding: `${linkLikeTokens.slider.verticalPadding} 0`,
+				borderRadius: 0,
 				color: "transparent",
+				"@media (pointer: coarse)": {
+					padding: `${linkLikeTokens.slider.verticalPadding} 0`,
+				},
 				"&:not(.Mui-disabled):focus-within .MuiSlider-thumb": {
 					filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
 				},
@@ -145,6 +149,9 @@ export const actionOverrides = {
 						style: {
 							height: linkLikeTokens.slider.smallTrackHeight,
 							padding: `${linkLikeTokens.slider.smallVerticalPadding} 0`,
+							"@media (pointer: coarse)": {
+								padding: `${linkLikeTokens.slider.smallVerticalPadding} 0`,
+							},
 							"& .MuiSlider-rail": {
 								height: linkLikeTokens.slider.smallTrackHeight,
 								borderWidth: `0 ${linkLikeTokens.slider.smallSpriteBorder}`,
@@ -167,6 +174,7 @@ export const actionOverrides = {
 			rail: {
 				boxSizing: "border-box",
 				height: linkLikeTokens.slider.trackHeight,
+				borderRadius: 0,
 				borderStyle: "solid",
 				borderColor: "transparent",
 				borderWidth: `0 ${linkLikeTokens.slider.spriteBorder}`,
@@ -180,6 +188,7 @@ export const actionOverrides = {
 			track: {
 				boxSizing: "border-box",
 				height: linkLikeTokens.slider.trackHeight,
+				borderRadius: 0,
 				borderStyle: "solid",
 				borderColor: "transparent",
 				borderWidth: `0 ${linkLikeTokens.slider.spriteBorder}`,

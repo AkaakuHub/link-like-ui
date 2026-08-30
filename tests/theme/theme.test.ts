@@ -201,6 +201,23 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.slider.disabledThumbOpacity).toBe(128 / 255);
 		expectUnityLength(linkLikeTokens.slider.thumbWidth, 76);
 		expectUnityLength(linkLikeTokens.slider.thumbHeight, 64);
+		expect(
+			actionOverrides.MuiSlider.styleOverrides.root["@media (pointer: coarse)"],
+		).toEqual({
+			padding: `${linkLikeTokens.slider.verticalPadding} 0`,
+		});
+		expect(
+			actionOverrides.MuiSlider.styleOverrides.root.variants,
+		).toContainEqual(
+			expect.objectContaining({
+				props: { size: "small" },
+				style: expect.objectContaining({
+					"@media (pointer: coarse)": {
+						padding: `${linkLikeTokens.slider.smallVerticalPadding} 0`,
+					},
+				}),
+			}),
+		);
 	});
 
 	it("共通RadioとDropdownを公式寸法へ変換する", () => {
