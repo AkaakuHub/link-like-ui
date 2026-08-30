@@ -22,6 +22,7 @@ import { RhythmGameGrandPrixSafetyPreview } from "./RhythmGameGrandPrixSafetyPre
 import { RhythmGameItemDescriptionPreview } from "./RhythmGameItemDescriptionPreview";
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
 import { RhythmGamePausePreview } from "./RhythmGamePausePreview";
+import { RhythmGamePlayerRatePreview } from "./RhythmGamePlayerRatePreview";
 import { RhythmGameStaminaSiscaPreview } from "./RhythmGameStaminaSiscaPreview";
 import { RhythmGameStaminaDailyPreview } from "./RhythmGameStaminaDailyPreview";
 import { RhythmGameStaminaItemPreview } from "./RhythmGameStaminaItemPreview";
@@ -66,6 +67,7 @@ export function ComponentsPreview() {
 					<SchoolIdolStagePreview />
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
+					<RhythmGamePlayerRatePreview />
 					<RhythmGameGrandPrixSafetyPreview />
 					<RhythmGameGrandPrixResetPreview />
 					<RhythmGameGrandPrixCardUsagePreview />
