@@ -16,19 +16,31 @@ import {
 import { rhythmGameStaminaSiscaTokens } from "../rhythmGameStaminaSiscaTokens";
 
 const tokens = rhythmGameStaminaSiscaTokens;
+const staminaPaperSelectors = [
+	".MuiDialog-scrollPaper .MuiDialog-paperFullWidth.MuiDialog-paperWidthSm",
+	".MuiDialog-scrollBody .MuiDialog-paperFullWidth.MuiDialog-paperWidthSm",
+	".MuiDialog-paperFullWidth.MuiDialog-paperWidthFalse",
+] as const;
+const descendantSelector = (suffix: string) =>
+	staminaPaperSelectors.map((selector) => `${selector}${suffix} &`).join(", ");
 const withinStaminaSiscaDialog = (style: CSSObject): CSSObject => ({
-	".MuiDialog-paperFullWidth.MuiDialog-paperWidthSm &": style,
+	[descendantSelector("")]: style,
 });
 const withinStaminaSiscaContent = (style: CSSObject): CSSObject => ({
-	".MuiDialog-paperFullWidth.MuiDialog-paperWidthSm .MuiDialogContent-root &":
-		style,
+	[descendantSelector(" .MuiDialogContent-root")]: style,
 });
 const withinStaminaSiscaActions = (style: CSSObject): CSSObject => ({
-	".MuiDialog-paperFullWidth.MuiDialog-paperWidthSm .MuiDialogActions-root &":
-		style,
+	[descendantSelector(" .MuiDialogActions-root")]: style,
 });
 const withinStaminaSiscaCounter = (style: CSSObject): CSSObject => ({
-	".MuiDialog-paperFullWidth.MuiDialog-paperWidthSm .MuiStack-root:has(> .MuiButton-root) &":
+	[descendantSelector(" .MuiStack-root:has(> .MuiButton-root)")]: style,
+});
+const withinSiscaContent = (style: CSSObject): CSSObject => ({
+	".MuiDialog-scrollPaper .MuiDialog-paperFullWidth.MuiDialog-paperWidthSm .MuiDialogContent-root &":
+		style,
+});
+const withinDailyContent = (style: CSSObject): CSSObject => ({
+	".MuiDialog-scrollBody .MuiDialog-paperFullWidth.MuiDialog-paperWidthSm .MuiDialogContent-root &":
 		style,
 });
 
@@ -66,7 +78,7 @@ export const rhythmGameStaminaSiscaOverrides: Components<Theme> = {
 					background: `${rhythmGameAutoConfigCloseImage} center / 100% 100% no-repeat`,
 					borderRadius: 0,
 				}),
-				...withinStaminaSiscaContent({
+				...withinSiscaContent({
 					left: tokens.cost.infoLeft,
 					top: tokens.cost.infoTop,
 					right: "auto",
@@ -91,7 +103,7 @@ export const rhythmGameStaminaSiscaOverrides: Components<Theme> = {
 				left: 0,
 				top: tokens.body.top,
 				width: "100%",
-				height: tokens.body.height,
+				height: `calc(100% - ${887 - tokens.body.height}px)`,
 				margin: 0,
 				padding: 0,
 				border: 0,
@@ -158,34 +170,63 @@ export const rhythmGameStaminaSiscaOverrides: Components<Theme> = {
 	},
 	MuiStack: {
 		styleOverrides: {
-			root: withinStaminaSiscaContent({
-				"&:has(> .MuiButton-root)": {
-					position: "absolute",
-					inset: 0,
-				},
-				"&:has(> .MuiTypography-root):not(:has(> .MuiButton-root))": {
-					position: "absolute",
-					left: tokens.daily.left,
-					top: tokens.daily.top,
-					width: tokens.daily.valueLeft + tokens.daily.valueWidth,
-					height: tokens.daily.height,
-					"& > .MuiTypography-root": {
+			root: {
+				...withinStaminaSiscaContent({
+					"&:has(> .MuiButton-root)": {
 						position: "absolute",
-						top: 0,
+						inset: 0,
+					},
+				}),
+				...withinSiscaContent({
+					"&:has(> .MuiTypography-root):not(:has(> .MuiButton-root))": {
+						position: "absolute",
+						left: tokens.daily.left,
+						top: tokens.daily.top,
+						width: tokens.daily.valueLeft + tokens.daily.valueWidth,
 						height: tokens.daily.height,
-						fontSize: tokens.daily.fontSize,
+						"& > .MuiTypography-root": {
+							position: "absolute",
+							top: 0,
+							height: tokens.daily.height,
+							fontSize: tokens.daily.fontSize,
+						},
+						"& > .MuiTypography-root:first-of-type": {
+							left: 0,
+							width: tokens.daily.labelWidth,
+						},
+						"& > .MuiTypography-root:last-of-type": {
+							left: tokens.daily.valueLeft,
+							width: tokens.daily.valueWidth,
+							textAlign: "center",
+						},
 					},
-					"& > .MuiTypography-root:first-of-type": {
-						left: 0,
-						width: tokens.daily.labelWidth,
+				}),
+				...withinDailyContent({
+					"&:has(> .MuiTypography-root):not(:has(> .MuiButton-root))": {
+						position: "absolute",
+						left: tokens.dailyRecovery.left,
+						top: tokens.dailyRecovery.top,
+						width:
+							tokens.dailyRecovery.valueLeft + tokens.dailyRecovery.valueWidth,
+						height: tokens.dailyRecovery.height,
+						"& > .MuiTypography-root": {
+							position: "absolute",
+							top: 0,
+							height: tokens.dailyRecovery.height,
+							fontSize: tokens.dailyRecovery.fontSize,
+						},
+						"& > .MuiTypography-root:first-of-type": {
+							left: 0,
+							width: tokens.dailyRecovery.labelWidth,
+						},
+						"& > .MuiTypography-root:last-of-type": {
+							left: tokens.dailyRecovery.valueLeft,
+							width: tokens.dailyRecovery.valueWidth,
+							textAlign: "center",
+						},
 					},
-					"& > .MuiTypography-root:last-of-type": {
-						left: tokens.daily.valueLeft,
-						width: tokens.daily.valueWidth,
-						textAlign: "center",
-					},
-				},
-			}),
+				}),
+			},
 		},
 	},
 	MuiButton: {
@@ -392,7 +433,7 @@ export const rhythmGameStaminaSiscaOverrides: Components<Theme> = {
 			root: withinStaminaSiscaDialog({
 				position: "absolute",
 				left: 0,
-				top: tokens.actions.top,
+				top: `calc(100% - ${tokens.popup.height - tokens.actions.top}px)`,
 				width: "100%",
 				height: tokens.actions.height,
 				padding: 0,

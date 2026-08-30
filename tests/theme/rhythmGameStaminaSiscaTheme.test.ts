@@ -22,4 +22,18 @@ describe("5.1.0スクショウSIsCa回復テーマ", () => {
 			820 / 2 + 174.4270477294922 - 308 / 2,
 		]);
 	});
+
+	it("共通insetからItem・Daily・SIsCaのBody高を算出する", () => {
+		const { popup } = rhythmGameStaminaSiscaTokens;
+		const bodyInset = popup.height - rhythmGameStaminaSiscaTokens.body.height;
+
+		expect([popup.itemHeight, popup.dailyHeight, popup.height]).toEqual([
+			653, 755, 887,
+		]);
+		expect(
+			[popup.itemHeight, popup.dailyHeight, popup.height].map(
+				(height) => height - bodyInset,
+			),
+		).toEqual([437.1000061035156, 539.1000061035156, 671.1000061035156]);
+	});
 });

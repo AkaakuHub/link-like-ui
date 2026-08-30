@@ -261,14 +261,17 @@ function createRhythmGameAutoConfigPaperStyle(open: boolean): CSSObject {
 	};
 }
 
-function createRhythmGameStaminaSiscaPaperStyle(open: boolean): CSSObject {
+function createRhythmGameStaminaPaperStyle(
+	open: boolean,
+	height: number,
+): CSSObject {
 	const tokens = rhythmGameStaminaSiscaTokens;
 	return {
 		isolation: "isolate",
 		position: "relative",
-		width: `min(${tokens.popup.width}px, calc(100vw - 16px), calc((100vh - 16px) * ${tokens.popup.width} / ${tokens.popup.height}))`,
+		width: `min(${tokens.popup.width}px, calc(100vw - 16px), calc((100vh - 16px) * ${tokens.popup.width} / ${height}))`,
 		height: "auto",
-		aspectRatio: `${tokens.popup.width} / ${tokens.popup.height}`,
+		aspectRatio: `${tokens.popup.width} / ${height}`,
 		maxWidth: "none",
 		maxHeight: "none",
 		margin: 0,
@@ -323,7 +326,18 @@ export const dialogOverrides = {
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
 				if (ownerState.fullWidth && ownerState.maxWidth === "sm") {
-					return createRhythmGameStaminaSiscaPaperStyle(ownerState.open);
+					return createRhythmGameStaminaPaperStyle(
+						ownerState.open,
+						ownerState.scroll === "body"
+							? rhythmGameStaminaSiscaTokens.popup.dailyHeight
+							: rhythmGameStaminaSiscaTokens.popup.height,
+					);
+				}
+				if (ownerState.fullWidth && ownerState.maxWidth === false) {
+					return createRhythmGameStaminaPaperStyle(
+						ownerState.open,
+						rhythmGameStaminaSiscaTokens.popup.itemHeight,
+					);
 				}
 				if (ownerState.fullScreen) {
 					return createRhythmGameAutoConfigPaperStyle(ownerState.open);

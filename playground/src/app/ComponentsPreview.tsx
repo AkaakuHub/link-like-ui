@@ -18,6 +18,8 @@ import { RhythmGameAutoConfigPreview } from "./RhythmGameAutoConfigPreview";
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
 import { RhythmGamePausePreview } from "./RhythmGamePausePreview";
 import { RhythmGameStaminaSiscaPreview } from "./RhythmGameStaminaSiscaPreview";
+import { RhythmGameStaminaDailyPreview } from "./RhythmGameStaminaDailyPreview";
+import { RhythmGameStaminaItemPreview } from "./RhythmGameStaminaItemPreview";
 import { SchoolIdolStagePreview } from "./SchoolIdolStagePreview";
 import { SoundSettingsPreview } from "./SoundSettingsPreview";
 
@@ -59,6 +61,8 @@ export function ComponentsPreview() {
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
 					<RhythmGameAutoConfigPreview />
+					<RhythmGameStaminaItemPreview />
+					<RhythmGameStaminaDailyPreview />
 					<RhythmGameStaminaSiscaPreview />
 					<RhythmGamePausePreview />
 					<RhythmGameOptionPreview />
