@@ -13,6 +13,7 @@ import { CommonControlsPreview } from "./CommonControlsPreview";
 import { CommonDialogPreview } from "./CommonDialogPreview";
 import { PreviewSection } from "./PreviewSection";
 import { SchoolIdolStagePreview } from "./SchoolIdolStagePreview";
+import { SoundSettingsPreview } from "./SoundSettingsPreview";
 
 export function ComponentsPreview() {
 	const [footerAction, setFooterAction] = useState(1);
@@ -42,6 +43,7 @@ export function ComponentsPreview() {
 				<CommonControlsPreview />
 				<PreviewSection title="Common Popup">
 					<CommonDialogPreview />
+					<SoundSettingsPreview />
 				</PreviewSection>
 				<PreviewSection title="School Idol Stage">
 					<SchoolIdolStagePreview />

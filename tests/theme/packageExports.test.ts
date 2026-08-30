@@ -7,10 +7,12 @@ describe("theme libraryの公開API", () => {
 		expect(Object.keys(packageExports)).toEqual([
 			"linkLikeTheme",
 			"schoolIdolStageTheme",
+			"soundSettingsTheme",
 		]);
 		expect(Object.keys(themeExports)).toEqual([
 			"linkLikeTheme",
 			"schoolIdolStageTheme",
+			"soundSettingsTheme",
 		]);
 	});
 });
