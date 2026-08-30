@@ -41,6 +41,7 @@ import { rhythmGameStaminaSiscaOverrides } from "./rhythmGameStaminaSisca";
 import { rhythmGameTextPopupOverrides } from "./rhythmGameTextPopup";
 import { rhythmGameTimeSliderOverrides } from "./rhythmGameTimeSlider";
 import { rhythmGameWebViewOverrides } from "./rhythmGameWebView";
+import { schoolIdolStageLearningUnreleasedOverrides } from "./schoolIdolStageLearningUnreleased";
 import { soundSettingsOverrides } from "./soundSettings";
 
 const commonComponentOverrides = {
@@ -143,7 +144,10 @@ export const linkLikeComponentOverrides = deepmerge(
 							),
 						),
 					),
-					rhythmGameTimeSliderOverrides,
+					deepmerge(
+						rhythmGameTimeSliderOverrides,
+						schoolIdolStageLearningUnreleasedOverrides,
+					),
 				),
 			),
 		),
