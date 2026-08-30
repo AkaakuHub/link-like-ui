@@ -14,6 +14,7 @@ import { CommonControlsPreview } from "./CommonControlsPreview";
 import { CommonDialogPreview } from "./CommonDialogPreview";
 import { PreviewSection } from "./PreviewSection";
 import { QuestLiveMenuPreview } from "./QuestLiveMenuPreview";
+import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
 import { SchoolIdolStagePreview } from "./SchoolIdolStagePreview";
 import { SoundSettingsPreview } from "./SoundSettingsPreview";
 
@@ -52,6 +53,9 @@ export function ComponentsPreview() {
 				<PreviewSection title="School Idol Stage">
 					<QuestLiveMenuPreview />
 					<SchoolIdolStagePreview />
+				</PreviewSection>
+				<PreviewSection title="School Idol Show">
+					<RhythmGameOptionPreview />
 				</PreviewSection>
 			</Stack>
 
