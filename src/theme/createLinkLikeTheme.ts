@@ -1,4 +1,5 @@
 import { createTheme, type ThemeOptions } from "@mui/material/styles";
+import deepmerge from "@mui/utils/deepmerge";
 import { linkLikeComponentOverrides } from "./componentOverrides";
 import { linkLikeTokens } from "./tokens";
 
@@ -114,18 +115,7 @@ const linkLikeThemeOptions = {
 } satisfies ThemeOptions;
 
 export function createLinkLikeTheme(overrides: ThemeOptions = {}) {
-	return createTheme({
-		...linkLikeThemeOptions,
-		...overrides,
-		palette: {
-			...linkLikeThemeOptions.palette,
-			...overrides.palette,
-		},
-		components: {
-			...linkLikeThemeOptions.components,
-			...overrides.components,
-		},
-	});
+	return createTheme(deepmerge(linkLikeThemeOptions, overrides));
 }
 
 export const linkLikeTheme = createLinkLikeTheme();

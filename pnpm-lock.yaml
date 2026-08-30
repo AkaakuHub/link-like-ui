@@ -20,6 +20,9 @@ importers:
       '@mui/material':
         specifier: ^9.4.0
         version: 9.4.0(@emotion/react@11.14.0(@types/react@19.2.13)(react@19.2.4))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.13)(react@19.2.4))(@types/react@19.2.13)(react@19.2.4))(@types/react@19.2.13)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@mui/utils':
+        specifier: ^9.4.0
+        version: 9.4.0(@types/react@19.2.13)(react@19.2.4)
       '@tsconfig/strictest':
         specifier: ^2.0.8
         version: 2.0.8

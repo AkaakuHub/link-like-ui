@@ -5,7 +5,10 @@ import { feedbackOverrides } from "../../src/theme/componentOverrides/feedback";
 import { formOverrides } from "../../src/theme/componentOverrides/forms";
 import { foundationOverrides } from "../../src/theme/componentOverrides/foundation";
 import { navigationOverrides } from "../../src/theme/componentOverrides/navigation";
-import { linkLikeTheme } from "../../src/theme/createLinkLikeTheme";
+import {
+	createLinkLikeTheme,
+	linkLikeTheme,
+} from "../../src/theme/createLinkLikeTheme";
 import {
 	createLoadingCircles,
 	createLoadingFadeAnimation,
@@ -19,6 +22,28 @@ function expectUnityLength(actual: unknown, unityPixels: number) {
 }
 
 describe("5.1.0共通UIテーマ", () => {
+	it("画面別overrideを加えても共通component設定を保持する", () => {
+		const screenTheme = createLinkLikeTheme({
+			components: {
+				MuiDialog: {
+					defaultProps: {
+						fullWidth: true,
+					},
+				},
+			},
+		});
+
+		expect(screenTheme.components?.MuiDialog?.defaultProps).toMatchObject({
+			fullWidth: true,
+			transitionDuration:
+				linkLikeTheme.components?.MuiDialog?.defaultProps?.transitionDuration,
+		});
+		expect(screenTheme.components?.MuiDialog?.styleOverrides).toBeDefined();
+		expect(screenTheme.components?.MuiButtonBase?.defaultProps).toEqual({
+			disableRipple: true,
+		});
+	});
+
 	it("CanvasScalerの1080幅を共通画面部品へ公開する", () => {
 		expectUnityLength(linkLikeTokens.canvas.width, 1080);
 	});
