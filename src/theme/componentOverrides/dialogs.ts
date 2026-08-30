@@ -5,6 +5,7 @@ import {
 } from "../dialogAnimation";
 import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
+import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
 import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
 
@@ -53,6 +54,16 @@ const rhythmDialogFadeOpenKeyframes = createDialogOpacityKeyframes(
 const rhythmDialogFadeCloseKeyframes = createDialogOpacityKeyframes(
 	"close",
 	rhythmGameOptionTokens.popup.fadeCloseSeconds,
+);
+const rhythmPauseDialogOpenKeyframes = createDialogScaleKeyframes(
+	"open",
+	rhythmGamePauseTokens.animation.scaleOpenSeconds,
+	rhythmGamePauseTokens.animation.initialScale,
+);
+const rhythmPauseDialogCloseKeyframes = createDialogScaleKeyframes(
+	"close",
+	rhythmGamePauseTokens.animation.scaleCloseSeconds,
+	rhythmGamePauseTokens.animation.initialScale,
 );
 
 type DialogPaperBackground = {
@@ -159,6 +170,45 @@ function createRhythmGameOptionPaperStyle(open: boolean): CSSObject {
 	};
 }
 
+function createRhythmGamePausePaperStyle(
+	open: boolean,
+	autoConfirmation: boolean,
+): CSSObject {
+	const confirmation = autoConfirmation
+		? rhythmGamePauseTokens.autoConfirmation
+		: rhythmGamePauseTokens.backConfirmation;
+	const select = rhythmGamePauseTokens.select;
+	const animation = rhythmGamePauseTokens.animation;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: `min(${confirmation.width}px, calc(100vw - 16px), calc((100vh - 16px) * ${confirmation.width} / ${confirmation.height}))`,
+		height: "auto",
+		aspectRatio: `${confirmation.width} / ${confirmation.height}`,
+		maxWidth: "none",
+		maxHeight: "none",
+		margin: 0,
+		padding: 0,
+		rowGap: 0,
+		borderRadius: rhythmGamePauseTokens.background.borderRadius,
+		background: rhythmGamePauseTokens.background.color,
+		boxShadow: rhythmGamePauseTokens.background.shadow,
+		overflow: "hidden",
+		animation: `${open ? "rhythmGamePauseDialogOpen" : "rhythmGamePauseDialogClose"} ${
+			(open ? animation.scaleOpenSeconds : animation.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmGamePauseDialogOpen": rhythmPauseDialogOpenKeyframes,
+		"@keyframes rhythmGamePauseDialogClose": rhythmPauseDialogCloseKeyframes,
+		"&::before": {
+			display: "none",
+		},
+		"&:has(.MuiDialogActions-root > .MuiButton-root:nth-of-type(3))": {
+			width: `min(${select.width}px, calc(100vw - 16px), calc((100vh - 16px) * ${select.width} / ${select.height}))`,
+			aspectRatio: `${select.width} / ${select.height}`,
+		},
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -183,10 +233,16 @@ export const dialogOverrides = {
 		},
 		styleOverrides: {
 			container: ({ ownerState }) =>
-				ownerState.maxWidth === "xl"
+				ownerState.maxWidth === "xl" || ownerState.maxWidth === "xs"
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (ownerState.maxWidth === "xs") {
+					return createRhythmGamePausePaperStyle(
+						ownerState.open,
+						ownerState.scroll === "body",
+					);
+				}
 				if (ownerState.maxWidth === "xl") {
 					return createRhythmGameOptionPaperStyle(ownerState.open);
 				}
