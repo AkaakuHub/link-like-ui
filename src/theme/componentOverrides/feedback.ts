@@ -9,6 +9,7 @@ export const feedbackOverrides = {
 		styleOverrides: {
 			badge: {
 				inset: `${linkLikeTokens.badge.inset} ${linkLikeTokens.badge.inset} auto auto`,
+				transition: "none",
 				width: linkLikeTokens.badge.size,
 				minWidth: 0,
 				height: linkLikeTokens.badge.size,

@@ -349,6 +349,9 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(feedbackOverrides.MuiBadge.styleOverrides.badge.inset).toBe(
 			`${linkLikeTokens.badge.inset} ${linkLikeTokens.badge.inset} auto auto`,
 		);
+		expect(feedbackOverrides.MuiBadge.styleOverrides.badge.transition).toBe(
+			"none",
+		);
 		expectUnityLength(linkLikeTokens.badge.fontSize, 35);
 		expect(linkLikeTokens.badge.image).toContain("data:image/png;base64");
 	});
