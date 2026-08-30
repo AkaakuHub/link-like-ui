@@ -7,6 +7,7 @@ import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { rhythmGameAutoConfigTokens } from "../rhythmGameAutoConfigTokens";
 import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
 import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
+import { rhythmGameGrandPrixResetTokens } from "../rhythmGameGrandPrixResetTokens";
 import { rhythmGameItemDescriptionTokens } from "../rhythmGameItemDescriptionTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
@@ -364,6 +365,16 @@ export const dialogOverrides = {
 			paper: ({ ownerState }) => {
 				if (ownerState.fullWidth && ownerState.maxWidth === "xl") {
 					return createRhythmGameGrandPrixCardUsagePaperStyle(ownerState.open);
+				}
+				if (
+					ownerState.fullWidth &&
+					ownerState.maxWidth === "lg" &&
+					ownerState.scroll === "paper"
+				) {
+					return createRhythmGameStaminaPaperStyle(
+						ownerState.open,
+						rhythmGameGrandPrixResetTokens.popup.height,
+					);
 				}
 				if (
 					ownerState.fullWidth &&
