@@ -8,7 +8,6 @@ import { createDialogPaperStyle } from "./dialogs";
 export const questLiveMenuOverrides = {
 	MuiDialog: {
 		defaultProps: {
-			hideBackdrop: true,
 			maxWidth: false,
 			slotProps: {
 				paper: {

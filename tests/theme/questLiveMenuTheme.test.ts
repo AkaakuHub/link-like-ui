@@ -10,7 +10,6 @@ describe("5.1.0スクステ一時停止メニューテーマ", () => {
 		expect(
 			questLiveMenuTheme.components?.MuiDialog?.defaultProps,
 		).toMatchObject({
-			hideBackdrop: true,
 			maxWidth: false,
 		});
 		expect(questLiveMenuTokens.dialog).toMatchObject({
