@@ -360,6 +360,12 @@ export const rhythmGameOptionComponentOverrides = {
 					backgroundColor: "transparent",
 					backgroundImage: rhythmGameOptionOkButtonImage,
 				},
+				"&.Mui-disabled": {
+					backgroundColor: "transparent",
+					backgroundImage: rhythmGameOptionOkButtonImage,
+					color: "#ffffff",
+					opacity: 1,
+				},
 				"&&.MuiButton-colorPrimary": {
 					backgroundColor: "transparent",
 					backgroundImage: rhythmGameOptionOkButtonImage,
@@ -370,6 +376,12 @@ export const rhythmGameOptionComponentOverrides = {
 					"&:hover": {
 						backgroundColor: "transparent",
 						backgroundImage: rhythmGameOptionCancelButtonImage,
+					},
+					"&.Mui-disabled": {
+						backgroundColor: "transparent",
+						backgroundImage: rhythmGameOptionCancelButtonImage,
+						color: "#ffffff",
+						opacity: 1,
 					},
 				},
 			},
