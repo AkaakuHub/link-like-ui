@@ -8,6 +8,7 @@ import { rhythmGameAutoConfigTokens } from "../rhythmGameAutoConfigTokens";
 import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
 import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
 import { rhythmGameGrandPrixResetTokens } from "../rhythmGameGrandPrixResetTokens";
+import { rhythmGameGrandPrixSafetyTokens } from "../rhythmGameGrandPrixSafetyTokens";
 import { rhythmGameItemDescriptionTokens } from "../rhythmGameItemDescriptionTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
@@ -357,7 +358,7 @@ export const dialogOverrides = {
 			container: ({ ownerState }) =>
 				ownerState.fullWidth ||
 				ownerState.fullScreen ||
-				(ownerState.maxWidth === false && ownerState.scroll === "body") ||
+				ownerState.maxWidth === false ||
 				ownerState.maxWidth === "xl" ||
 				ownerState.maxWidth === "xs"
 					? createRhythmGameOptionContainerStyle(ownerState.open)
@@ -365,6 +366,16 @@ export const dialogOverrides = {
 			paper: ({ ownerState }) => {
 				if (ownerState.fullWidth && ownerState.maxWidth === "xl") {
 					return createRhythmGameGrandPrixCardUsagePaperStyle(ownerState.open);
+				}
+				if (
+					!ownerState.fullWidth &&
+					ownerState.maxWidth === false &&
+					ownerState.scroll === "paper"
+				) {
+					return createRhythmGameStaminaPaperStyle(
+						ownerState.open,
+						rhythmGameGrandPrixSafetyTokens.popup.height,
+					);
 				}
 				if (
 					ownerState.fullWidth &&
