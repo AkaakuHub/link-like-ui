@@ -32,6 +32,17 @@ export const rhythmGameReceiveItemOverrides: Components<Theme> = {
 				textAlign: "center",
 				textIndent: tokens.title.textOffsetX * 2,
 				transform: "none",
+				"&.MuiTypography-subtitle1": {
+					display: "block",
+					paddingTop: tokens.title.prizeTextTop,
+					paddingRight:
+						tokens.title.width -
+						tokens.title.prizeTextLeft -
+						tokens.title.prizeTextWidth,
+					paddingLeft: tokens.title.prizeTextLeft,
+					textAlign: "left",
+					textIndent: 0,
+				},
 				"&::after": {
 					content: '""',
 					position: "absolute",

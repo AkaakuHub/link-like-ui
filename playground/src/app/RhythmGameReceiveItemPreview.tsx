@@ -13,23 +13,48 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 
-type ReceiveItemVariant = "normal" | "scroll" | null;
+type ItemPopupState = {
+	kind: "prize" | "receive";
+	layout: "normal" | "scroll";
+} | null;
 
 export function RhythmGameReceiveItemPreview() {
-	const [variant, setVariant] = useState<ReceiveItemVariant>(null);
-	const close = () => setVariant(null);
-	const itemCount = variant === "scroll" ? 8 : 5;
+	const [popupState, setPopupState] = useState<ItemPopupState>(null);
+	const close = () => setPopupState(null);
+	const itemCount = popupState?.layout === "scroll" ? 8 : 5;
 
 	return (
 		<>
-			<Stack direction="row">
-				<Button onClick={() => setVariant("normal")}>獲得プライズ5件を開く</Button>
-				<Button onClick={() => setVariant("scroll")}>獲得プライズ8件を開く</Button>
+			<Stack direction="row" style={{ flexWrap: "wrap" }}>
+				<Button
+					onClick={() => setPopupState({ kind: "receive", layout: "normal" })}
+				>
+					獲得プライズ5件を開く
+				</Button>
+				<Button
+					onClick={() => setPopupState({ kind: "receive", layout: "scroll" })}
+				>
+					獲得プライズ8件を開く
+				</Button>
+				<Button
+					onClick={() => setPopupState({ kind: "prize", layout: "normal" })}
+				>
+					プライズ5件を開く
+				</Button>
+				<Button
+					onClick={() => setPopupState({ kind: "prize", layout: "scroll" })}
+				>
+					プライズ8件を開く
+				</Button>
 			</Stack>
-			<Dialog fullScreen maxWidth="lg" onClose={close} open={variant !== null}>
+			<Dialog fullScreen maxWidth="lg" onClose={close} open={popupState !== null}>
 				<IconButton aria-label="閉じる" onClick={close} />
-				<DialogTitle>獲得プライズ一覧</DialogTitle>
-				<DialogContent dividers={variant === "scroll"}>
+				<DialogTitle
+					variant={popupState?.kind === "prize" ? "subtitle1" : "h6"}
+				>
+					{popupState?.kind === "prize" ? "プライズ" : "獲得プライズ一覧"}
+				</DialogTitle>
+				<DialogContent dividers={popupState?.layout === "scroll"}>
 					<ImageList cols={5}>
 						{Array.from({ length: itemCount }, (_, index) => (
 							<ImageListItem key={index}>
