@@ -334,6 +334,9 @@ export const formOverrides = {
 		},
 	},
 	MuiMenu: {
+		defaultProps: {
+			transitionDuration: 0,
+		},
 		styleOverrides: {
 			paper: {
 				width: linkLikeTokens.dropdown.menuWidth,

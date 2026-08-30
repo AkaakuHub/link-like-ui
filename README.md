@@ -21,6 +21,7 @@ export function App() {
 package rootまたは`link-like-ui/theme`の読込時に、APKと同一のNotoSansJP-MediumとPoppins-Regularを定義するCSSも読み込みます。
 
 `Button`、`TextField`、`Select`、`Radio`、`Checkbox`、`Switch`、`Slider`、`Tabs`、`Pagination`、`Snackbar`、`Dialog`、`AppBar`、`Badge`、`BottomNavigation`はMUI標準APIのまま使用します。
+`Select`のMenuは公式Dropdownと同じく開閉遷移を挟まず、項目の押下scaleだけを再現します。
 
 公式variantはMUI標準propへ次のように対応します。
 
