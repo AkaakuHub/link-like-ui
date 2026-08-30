@@ -91,6 +91,18 @@ export function ComponentsPreview() {
 					<FormControlLabel control={<Radio />} label="ON" value="on" />
 					<FormControlLabel control={<Radio />} label="OFF" value="off" />
 				</RadioGroup>
+				<RadioGroup defaultValue="on" row>
+					<FormControlLabel
+						control={<Radio size="small" />}
+						label="ON"
+						value="on"
+					/>
+					<FormControlLabel
+						control={<Radio size="small" />}
+						label="OFF"
+						value="off"
+					/>
+				</RadioGroup>
 
 				<FormControlLabel control={<Checkbox defaultChecked />} label="選択" />
 				<FormControlLabel control={<Switch defaultChecked />} label="ON" />

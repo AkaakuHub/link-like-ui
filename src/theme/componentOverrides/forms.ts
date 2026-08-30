@@ -121,7 +121,10 @@ export const formOverrides = {
 					"&::before": {
 						content: '""',
 						position: "absolute",
-						inset: 0,
+						left: 0,
+						top: "50%",
+						width: linkLikeTokens.radio.disabledSize,
+						height: linkLikeTokens.radio.disabledSize,
 						borderStyle: "solid",
 						borderColor: "transparent",
 						borderWidth: linkLikeTokens.radio.disabledBorder,
@@ -129,6 +132,19 @@ export const formOverrides = {
 						borderImageSlice: linkLikeTokens.radio.disabledSlice,
 						borderImageRepeat: "stretch",
 						borderImageWidth: 1,
+						transform: "translateY(-50%)",
+					},
+				},
+				"&.MuiRadio-sizeSmall": {
+					width: linkLikeTokens.radio.smallSize,
+					height: linkLikeTokens.radio.smallSize,
+					backgroundImage: linkLikeTokens.radio.smallOffImage,
+					"&.Mui-checked": {
+						backgroundImage: linkLikeTokens.radio.smallOnImage,
+					},
+					"&.Mui-disabled::before": {
+						width: linkLikeTokens.radio.smallDisabledSize,
+						height: linkLikeTokens.radio.smallDisabledSize,
 					},
 				},
 			},
@@ -242,6 +258,12 @@ export const formOverrides = {
 			root: {
 				gap: linkLikeTokens.radio.labelGap,
 				margin: 0,
+				"&:has(.MuiRadio-sizeSmall)": {
+					gap: linkLikeTokens.radio.smallLabelGap,
+				},
+				"&:has(.MuiRadio-sizeSmall) .MuiFormControlLabel-label": {
+					fontSize: linkLikeTokens.radio.smallFontSize,
+				},
 				"& .MuiFormControlLabel-label.Mui-disabled": {
 					color: linkLikeTokens.color.selectionDisabledText,
 				},
@@ -254,7 +276,7 @@ export const formOverrides = {
 			},
 			label: {
 				fontSize: linkLikeTokens.radio.fontSize,
-				color: linkLikeTokens.color.text,
+				color: linkLikeTokens.color.white,
 			},
 		},
 	},

@@ -137,21 +137,27 @@ describe("5.1.0共通UIテーマ", () => {
 
 	it("共通RadioとDropdownを公式寸法へ変換する", () => {
 		expect(linkLikeTokens.color.selectionDisabledText).toBe("#d0dfe8");
-		expectUnityLength(linkLikeTokens.radio.size, 50);
+		expect(linkLikeTokens.color.white).toBe("#ffffff");
+		expectUnityLength(linkLikeTokens.radio.size, 60);
 		expect(linkLikeTokens.radio.offImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.radio.onImage).toContain("data:image/png;base64");
-		expectUnityLength(linkLikeTokens.radio.fontSize, 30);
-		expectUnityLength(linkLikeTokens.radio.labelGap, 20);
+		expectUnityLength(linkLikeTokens.radio.fontSize, 36);
+		expectUnityLength(linkLikeTokens.radio.labelGap, 36);
+		expectUnityLength(linkLikeTokens.radio.disabledSize, 64);
 		expectUnityLength(linkLikeTokens.radio.disabledBorder, 10);
 		expect(linkLikeTokens.radio.disabledSlice).toBe("10 fill");
-		expectUnityLength(linkLikeTokens.checkbox.size, 46);
-		expectUnityLength(linkLikeTokens.checkbox.disabledSize, 64);
-		expect(linkLikeTokens.checkbox.offImage).not.toBe(
+		expectUnityLength(linkLikeTokens.radio.smallSize, 50);
+		expectUnityLength(linkLikeTokens.radio.smallFontSize, 30);
+		expectUnityLength(linkLikeTokens.radio.smallLabelGap, 20);
+		expect(linkLikeTokens.radio.smallOffImage).not.toBe(
 			linkLikeTokens.radio.offImage,
 		);
-		expect(linkLikeTokens.checkbox.onImage).not.toBe(
-			linkLikeTokens.radio.onImage,
+		expectUnityLength(linkLikeTokens.checkbox.size, 46);
+		expectUnityLength(linkLikeTokens.checkbox.disabledSize, 64);
+		expect(linkLikeTokens.checkbox.offImage).toBe(
+			linkLikeTokens.radio.offImage,
 		);
+		expect(linkLikeTokens.checkbox.onImage).toBe(linkLikeTokens.radio.onImage);
 		expectUnityLength(linkLikeTokens.checkbox.labelGap, 18);
 		expectUnityLength(linkLikeTokens.dropdown.width, 220);
 		expectUnityLength(linkLikeTokens.dropdown.height, 60);
