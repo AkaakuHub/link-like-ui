@@ -19,45 +19,58 @@ import { useState } from "react";
 type PreviewState = "maximum" | "minimum" | "insufficient" | null;
 
 const skillName = "スキル名スキル名スキル名スキル名スキル名スキル名";
+const centerSkillName = "スキル名スキル名スキル名";
 const skillDescription =
 	"スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明";
 
-function SkillState({ afterLevel }: { afterLevel?: number }) {
+function SkillState({
+	afterLevel,
+	centerSkill,
+}: {
+	afterLevel?: number;
+	centerSkill: boolean;
+}) {
 	const after = afterLevel !== undefined;
 	return (
 		<Stack aria-label={after ? "強化後" : "強化前"} role="group">
-			<Typography variant="h6">{after ? "スキル名" : skillName}</Typography>
+			<Typography variant="h6">
+				{after ? "スキル名" : centerSkill ? centerSkillName : skillName}
+			</Typography>
 			<Typography>{skillDescription}</Typography>
 			<Stack aria-label="スキルレベル" direction="row">
 				<Typography>Lv</Typography>
 				<Typography>{afterLevel ?? 2}</Typography>
 			</Stack>
-			<Chip
-				label={
-					<>
-						<span>AP</span>
-						<span>10</span>
-					</>
-				}
-			/>
+			{!centerSkill && (
+				<Chip
+					label={
+						<>
+							<span>AP</span>
+							<span>10</span>
+						</>
+					}
+				/>
+			)}
 		</Stack>
 	);
 }
 
-export function RhythmGameGrowSkillLevelPreview() {
+function GrowSkillLevelPreview({ centerSkill }: { centerSkill: boolean }) {
 	const [previewState, setPreviewState] = useState<PreviewState>(null);
 	const close = () => setPreviewState(null);
 	const selectedLevel = previewState === "minimum" ? 2 : 10;
+	const title = centerSkill ? "センタースキル" : "スキル";
+	const buttonPrefix = centerSkill ? "センタースキル強化" : "スキル強化";
 
 	return (
 		<>
 			<Stack direction="row" spacing={2} sx={{ flexWrap: "wrap" }} useFlexGap>
-				<Button onClick={() => setPreviewState("maximum")}>スキル強化を開く</Button>
+				<Button onClick={() => setPreviewState("maximum")}>{buttonPrefix}を開く</Button>
 				<Button onClick={() => setPreviewState("minimum")}>
-					スキル強化の最小値を開く
+					{buttonPrefix}の最小値を開く
 				</Button>
 				<Button onClick={() => setPreviewState("insufficient")}>
-					スキル強化の素材不足を開く
+					{buttonPrefix}の素材不足を開く
 				</Button>
 			</Stack>
 			<Dialog
@@ -65,15 +78,15 @@ export function RhythmGameGrowSkillLevelPreview() {
 				maxWidth="md"
 				onClose={close}
 				open={previewState !== null}
-				scroll="body"
+				scroll={centerSkill ? "paper" : "body"}
 			>
-				<DialogTitle>スキル</DialogTitle>
+				<DialogTitle>{title}</DialogTitle>
 				<IconButton aria-label="閉じる" onClick={close} />
 				<DialogContent>
 					<Stack aria-label="スキルパラメータ" role="group">
-						<SkillState />
+						<SkillState centerSkill={centerSkill} />
 						<Avatar aria-label="強化後へ" variant="square" />
-						<SkillState afterLevel={selectedLevel} />
+						<SkillState afterLevel={selectedLevel} centerSkill={centerSkill} />
 					</Stack>
 					<Stack aria-label="強化後レベル指定" role="group">
 						<Button aria-label="最小" disabled={selectedLevel === 2} />
@@ -89,8 +102,8 @@ export function RhythmGameGrowSkillLevelPreview() {
 						<ImageList cols={5}>
 							<ImageListItem>
 								<Badge
-									badgeContent="×99"
-									color="secondary"
+									badgeContent={centerSkill ? "9999/99999" : "×99"}
+									color={previewState === "insufficient" ? "error" : "secondary"}
 									overlap="rectangular"
 								>
 									<Avatar variant="square">
@@ -113,4 +126,12 @@ export function RhythmGameGrowSkillLevelPreview() {
 			</Dialog>
 		</>
 	);
+}
+
+export function RhythmGameGrowSkillLevelPreview() {
+	return <GrowSkillLevelPreview centerSkill={false} />;
+}
+
+export function RhythmGameGrowCenterSkillLevelPreview() {
+	return <GrowSkillLevelPreview centerSkill />;
 }

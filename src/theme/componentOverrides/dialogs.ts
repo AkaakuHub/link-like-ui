@@ -533,7 +533,7 @@ export const dialogOverrides = {
 				if (
 					ownerState.fullWidth &&
 					ownerState.maxWidth === "md" &&
-					ownerState.scroll === "body"
+					(ownerState.scroll === "body" || ownerState.scroll === "paper")
 				) {
 					return createRhythmGameGrowSkillLevelPaperStyle(ownerState.open);
 				}

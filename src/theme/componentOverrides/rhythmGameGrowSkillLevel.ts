@@ -19,39 +19,59 @@ import {
 } from "../rhythmGameStaminaSiscaImages";
 
 const tokens = rhythmGameGrowSkillLevelTokens;
-const paperSelector =
+const skillPaperSelector =
 	".MuiDialog-scrollBody .MuiDialog-paperFullWidth.MuiDialog-paperWidthMd";
+const centerSkillPaperSelector =
+	".MuiDialog-scrollPaper .MuiDialog-paperFullWidth.MuiDialog-paperWidthMd";
+const paperSelectors = [skillPaperSelector, centerSkillPaperSelector] as const;
 const withinGrowSkillDialog = (style: CSSObject): CSSObject => ({
-	[`${paperSelector} &`]: style,
+	[paperSelectors.map((paper) => `${paper} &`).join(", ")]: style,
 });
 const withinGrowSkillContent = (style: CSSObject): CSSObject => ({
-	[`${paperSelector} .MuiDialogContent-root &`]: style,
+	[paperSelectors
+		.map((paper) => `${paper} .MuiDialogContent-root &`)
+		.join(", ")]: style,
 });
 const withinGrowSkillActions = (style: CSSObject): CSSObject => ({
-	[`${paperSelector} .MuiDialogActions-root &`]: style,
+	[paperSelectors
+		.map((paper) => `${paper} .MuiDialogActions-root &`)
+		.join(", ")]: style,
 });
 const withinGrowSkillDirectChildren = (
 	parents: readonly string[],
 	style: CSSObject,
 ): CSSObject => ({
-	[parents
-		.map((parent) => `${paperSelector} .MuiDialogContent-root ${parent} > &`)
+	[paperSelectors
+		.flatMap((paper) =>
+			parents.map((parent) => `${paper} .MuiDialogContent-root ${parent} > &`),
+		)
 		.join(", ")]: style,
 });
 const withinGrowSkillAncestor = (
 	ancestor: string,
 	style: CSSObject,
 ): CSSObject => ({
-	[`${paperSelector} .MuiDialogContent-root ${ancestor} &`]: style,
+	[paperSelectors
+		.map((paper) => `${paper} .MuiDialogContent-root ${ancestor} &`)
+		.join(", ")]: style,
 });
-const withinSkillState = (style: CSSObject): CSSObject => ({
-	[`${paperSelector} [aria-label="スキルパラメータ"] > [aria-label="強化前"] &`]:
-		style,
-	[`${paperSelector} [aria-label="スキルパラメータ"] > [aria-label="強化後"] &`]:
-		style,
-});
+const withinSkillState = (style: CSSObject): CSSObject =>
+	Object.fromEntries(
+		paperSelectors.flatMap((paper) => [
+			[
+				`${paper} [aria-label="スキルパラメータ"] > [aria-label="強化前"] &`,
+				style,
+			],
+			[
+				`${paper} [aria-label="スキルパラメータ"] > [aria-label="強化後"] &`,
+				style,
+			],
+		]),
+	);
 const withinLevelStepper = (style: CSSObject): CSSObject => ({
-	[`${paperSelector} [aria-label="強化後レベル指定"] &`]: style,
+	[paperSelectors
+		.map((paper) => `${paper} [aria-label="強化後レベル指定"] &`)
+		.join(", ")]: style,
 });
 
 const stepButtonStyle: CSSObject = {
@@ -220,12 +240,15 @@ export const rhythmGameGrowSkillLevelOverrides: Components<Theme> = {
 						lineHeight: 1,
 					},
 				}),
-				...withinGrowSkillDirectChildren(['[aria-label="強化前"]'], {
-					"&.MuiTypography-h6": {
+				[`${skillPaperSelector} .MuiDialogContent-root [aria-label="強化前"] > &.MuiTypography-h6`]:
+					{
 						fontSize: 18,
 						whiteSpace: "nowrap",
 					},
-				}),
+				[`${centerSkillPaperSelector} .MuiDialogContent-root [aria-label="強化前"] > &, ${centerSkillPaperSelector} .MuiDialogContent-root [aria-label="強化後"] > &`]:
+					{
+						width: 650,
+					},
 				...withinGrowSkillDirectChildren(['[aria-label="スキルレベル"]'], {
 					position: "absolute",
 					top: 0,
@@ -298,13 +321,32 @@ export const rhythmGameGrowSkillLevelOverrides: Components<Theme> = {
 	},
 	MuiBadge: {
 		styleOverrides: {
-			root: withinGrowSkillAncestor('[aria-label="必要素材"]', {
-				position: "relative",
-				left: 0,
-				top: 0,
-				width: tokens.resource.cellSize,
-				height: tokens.resource.cellSize,
-			}),
+			root: {
+				...withinGrowSkillAncestor('[aria-label="必要素材"]', {
+					position: "relative",
+					left: 0,
+					top: 0,
+					width: tokens.resource.cellSize,
+					height: tokens.resource.cellSize,
+					"& .MuiBadge-colorError": {
+						background: tokens.colors.buttonOuter,
+						color: tokens.colors.shortage,
+					},
+				}),
+				[`${centerSkillPaperSelector} [aria-label="必要素材"] & .MuiBadge-badge`]:
+					{
+						left: "50%",
+						right: "auto",
+						top: "auto",
+						bottom: -10,
+						width: 126,
+						height: 20,
+						minWidth: 126,
+						padding: "0 8px",
+						fontSize: 16.6,
+						transform: "translateX(-50%)",
+					},
+			},
 		},
 	},
 	MuiChip: {
@@ -488,7 +530,9 @@ export const rhythmGameGrowSkillLevelOverrides: Components<Theme> = {
 					height: tokens.resource.spaceHeight,
 					border: 0,
 				}),
-				[`${paperSelector} .MuiDialogContent-root > &`]: {
+				[paperSelectors
+					.map((paper) => `${paper} .MuiDialogContent-root > &`)
+					.join(", ")]: {
 					flex: `0 0 ${tokens.resource.dotLineHeight}px`,
 					width: tokens.resource.dotLineWidth,
 					height: tokens.resource.dotLineHeight,
