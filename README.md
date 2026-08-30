@@ -41,6 +41,8 @@ package rootまたは`link-like-ui/theme`の読込時に、APKと同一のNotoSa
 
 寸法は公式`CanvasScaler`の`Expand`と同じ`min(viewport width / 1080, viewport height / 1920)`でviewportへ追従します。
 
+`CssBaseline`は縦横のscrollbarへ、5.1.0のCommonScrollBarと同じ8pxの公式spriteを適用します。
+
 ## 検証
 
 ```bash

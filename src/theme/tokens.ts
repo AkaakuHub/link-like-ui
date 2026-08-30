@@ -114,10 +114,12 @@ export const linkLikeTokens = {
 		scaleCloseSeconds: 0.15000000596046448,
 		titleFontSize: px(44),
 		bodyFontSize: px(36),
-		scrollbarWidth: px(8),
-		scrollbarBorder: px(8),
-		scrollbarImage: commonScrollbarImage,
-		scrollbarSlice: "8 0 8 0 fill",
+	},
+	scrollbar: {
+		size: px(8),
+		border: px(8),
+		image: commonScrollbarImage,
+		slice: "8 0 8 0 fill",
 	},
 	backButton: {
 		width: px(253.8000030517578),

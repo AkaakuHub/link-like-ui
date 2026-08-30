@@ -134,18 +134,6 @@ export const dialogOverrides = {
 				background: "transparent",
 				fontSize: linkLikeTokens.popup.bodyFontSize,
 				color: linkLikeTokens.color.text,
-				"&::-webkit-scrollbar": {
-					width: linkLikeTokens.popup.scrollbarWidth,
-				},
-				"&::-webkit-scrollbar-thumb": {
-					borderStyle: "solid",
-					borderColor: "transparent",
-					borderWidth: `${linkLikeTokens.popup.scrollbarBorder} 0`,
-					borderImageSource: linkLikeTokens.popup.scrollbarImage,
-					borderImageSlice: linkLikeTokens.popup.scrollbarSlice,
-					borderImageRepeat: "stretch",
-					borderImageWidth: 1,
-				},
 			},
 		},
 	},

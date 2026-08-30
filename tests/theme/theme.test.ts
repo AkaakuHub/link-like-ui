@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { actionOverrides } from "../../src/theme/componentOverrides/actions";
 import { formOverrides } from "../../src/theme/componentOverrides/forms";
+import { foundationOverrides } from "../../src/theme/componentOverrides/foundation";
 import { linkLikeTheme } from "../../src/theme/createLinkLikeTheme";
 import {
 	createLoadingCircles,
@@ -59,12 +60,16 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.popup.scaleCloseSeconds).toBe(0.15000000596046448);
 		expectUnityLength(linkLikeTokens.popup.titleWidth, 896);
 		expectUnityLength(linkLikeTokens.popup.footerWidth, 1080);
-		expectUnityLength(linkLikeTokens.popup.scrollbarWidth, 8);
-		expectUnityLength(linkLikeTokens.popup.scrollbarBorder, 8);
-		expect(linkLikeTokens.popup.scrollbarImage).toContain(
-			"data:image/png;base64",
-		);
-		expect(linkLikeTokens.popup.scrollbarSlice).toBe("8 0 8 0 fill");
+		expectUnityLength(linkLikeTokens.scrollbar.size, 8);
+		expectUnityLength(linkLikeTokens.scrollbar.border, 8);
+		expect(linkLikeTokens.scrollbar.image).toContain("data:image/png;base64");
+		expect(linkLikeTokens.scrollbar.slice).toBe("8 0 8 0 fill");
+		expect(
+			foundationOverrides.MuiCssBaseline.styleOverrides["*::-webkit-scrollbar"],
+		).toEqual({
+			width: linkLikeTokens.scrollbar.size,
+			height: linkLikeTokens.scrollbar.size,
+		});
 		expectUnityLength(linkLikeTokens.backButton.width, 253.8000030517578);
 		expectUnityLength(linkLikeTokens.backButton.height, 100);
 		expectUnityLength(linkLikeTokens.backButton.fontSize, 32);

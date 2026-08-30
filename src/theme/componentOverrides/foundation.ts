@@ -16,6 +16,22 @@ export const foundationOverrides = {
 			"*": {
 				boxSizing: "border-box",
 			},
+			"*::-webkit-scrollbar": {
+				width: linkLikeTokens.scrollbar.size,
+				height: linkLikeTokens.scrollbar.size,
+			},
+			"*::-webkit-scrollbar-track, *::-webkit-scrollbar-corner": {
+				background: "transparent",
+			},
+			"*::-webkit-scrollbar-thumb": {
+				borderStyle: "solid",
+				borderColor: "transparent",
+				borderWidth: `${linkLikeTokens.scrollbar.border} 0`,
+				borderImageSource: linkLikeTokens.scrollbar.image,
+				borderImageSlice: linkLikeTokens.scrollbar.slice,
+				borderImageRepeat: "stretch",
+				borderImageWidth: 1,
+			},
 		},
 	},
 	MuiButtonBase: {
