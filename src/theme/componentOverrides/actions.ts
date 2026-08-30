@@ -104,6 +104,26 @@ export const actionOverrides = {
 							},
 						},
 					},
+					{
+						props: { size: "large" },
+						style: {
+							width: linkLikeTokens.commonButton.width,
+							minWidth: linkLikeTokens.commonButton.width,
+							height: linkLikeTokens.commonButton.height,
+							color: linkLikeTokens.commonButton.textColor,
+							fontFamily: linkLikeTokens.commonButton.fontFamily,
+							fontSize: linkLikeTokens.commonButton.fontSize,
+							lineHeight: linkLikeTokens.commonButton.lineHeight,
+							"&::before": {
+								borderWidth: linkLikeTokens.commonButton.imageBorder,
+								borderImageSource: linkLikeTokens.commonButton.image,
+								borderImageSlice: linkLikeTokens.commonButton.imageSlice,
+							},
+							"&&.Mui-disabled": {
+								color: linkLikeTokens.commonButton.disabledTextColor,
+							},
+						},
+					},
 				],
 			},
 		},

@@ -59,6 +59,7 @@ export function ComponentsPreview() {
 					<Button variant="outlined">キャンセル</Button>
 					<Button>OK</Button>
 				</Stack>
+				<Button size="large">入場</Button>
 
 				<TextField placeholder="名前を入力してください" />
 				<TextField disabled value="入力済み" />

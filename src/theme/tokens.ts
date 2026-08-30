@@ -130,6 +130,18 @@ export const linkLikeTokens = {
 		imageBorder: px(10),
 		imageSlice: "10 fill",
 	},
+	commonButton: {
+		width: px(598),
+		height: px(158),
+		fontSize: px(36),
+		fontFamily: '"Arial", sans-serif',
+		lineHeight: 1.14990234375,
+		textColor: "#5e6d75",
+		disabledTextColor: "rgb(94 109 117 / 0.501960813999176)",
+		image: commonNegativeButtonImage,
+		imageBorder: px(56),
+		imageSlice: "56 fill",
+	},
 	input: {
 		width: px(703.0089111328125),
 		height: px(110.51589965820312),

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { actionOverrides } from "../../src/theme/componentOverrides/actions";
 import { formOverrides } from "../../src/theme/componentOverrides/forms";
 import { linkLikeTheme } from "../../src/theme/createLinkLikeTheme";
 import {
@@ -71,6 +72,26 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.backButton.image).toContain("data:image/png;base64");
 		expectUnityLength(linkLikeTokens.backButton.imageBorder, 10);
 		expect(linkLikeTokens.backButton.imageSlice).toBe("10 fill");
+		expectUnityLength(linkLikeTokens.commonButton.width, 598);
+		expectUnityLength(linkLikeTokens.commonButton.height, 158);
+		expectUnityLength(linkLikeTokens.commonButton.fontSize, 36);
+		expect(linkLikeTokens.commonButton.fontFamily).toBe('"Arial", sans-serif');
+		expect(linkLikeTokens.commonButton.textColor).toBe("#5e6d75");
+		expect(linkLikeTokens.commonButton.disabledTextColor).toBe(
+			"rgb(94 109 117 / 0.501960813999176)",
+		);
+		expect(
+			actionOverrides.MuiButton.styleOverrides.root.variants,
+		).toContainEqual(
+			expect.objectContaining({
+				props: { size: "large" },
+				style: expect.objectContaining({
+					width: linkLikeTokens.commonButton.width,
+					height: linkLikeTokens.commonButton.height,
+					color: linkLikeTokens.commonButton.textColor,
+				}),
+			}),
+		);
 	});
 
 	it("ColorTintの比率をbyte値から保持する", () => {
