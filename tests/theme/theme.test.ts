@@ -99,13 +99,19 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.input.placeholderFontFamily).toBe(
 			'"Noto Sans JP", sans-serif',
 		);
+		expectUnityLength(linkLikeTokens.tab.rootWidth, 958);
 		expectUnityLength(linkLikeTokens.tab.width, 478);
+		expect(linkLikeTokens.tab.baseImage).toContain("data:image/png;base64");
+		expectUnityLength(linkLikeTokens.tab.baseBorder, 8);
+		expect(linkLikeTokens.tab.baseSlice).toBe("0 8 0 8 fill");
+		expectUnityLength(linkLikeTokens.tab.itemGap, 2);
 		expect(linkLikeTokens.tab.offImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.tab.disabledImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.tab.onImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.tab.offSlice).toBe("0 2 0 2 fill");
 		expect(linkLikeTokens.tab.dividerSlice).toBe("4 0 4 0 fill");
 		expectUnityLength(linkLikeTokens.tab.compactHeight, 82);
+		expectUnityLength(linkLikeTokens.tab.compactWidth, 900);
 		expectUnityLength(linkLikeTokens.tab.compactItemWidth, 150);
 		expectUnityLength(linkLikeTokens.tab.compactLabelBottomPadding, 16);
 		expectUnityLength(linkLikeTokens.tab.compactOffHeight, 67);

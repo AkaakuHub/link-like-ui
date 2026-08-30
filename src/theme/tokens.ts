@@ -32,6 +32,7 @@ import {
 	soundSliderTrackImage,
 } from "./soundSliderImages";
 import {
+	commonTabBaseImage,
 	commonTabDisabledImage,
 	commonTabDividerImage,
 	commonTabOffImage,
@@ -135,9 +136,14 @@ export const linkLikeTokens = {
 		placeholder: "rgb(156 172 180 / 50%)",
 	},
 	tab: {
+		rootWidth: px(958),
 		width: px(478),
 		height: px(120),
 		fontSize: px(40),
+		baseImage: commonTabBaseImage,
+		baseBorder: px(8),
+		baseSlice: "0 8 0 8 fill",
+		itemGap: px(2),
 		offImage: commonTabOffImage,
 		disabledImage: commonTabDisabledImage,
 		offBorder: px(2),
@@ -149,6 +155,7 @@ export const linkLikeTokens = {
 		dividerImage: commonTabDividerImage,
 		dividerSlice: "4 0 4 0 fill",
 		compactHeight: px(82),
+		compactWidth: px(900),
 		compactItemWidth: px(150),
 		compactFontSize: px(26),
 		compactLabelHorizontalPadding: px(8),

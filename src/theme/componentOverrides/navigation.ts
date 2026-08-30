@@ -193,8 +193,26 @@ export const navigationOverrides = {
 	MuiTabs: {
 		styleOverrides: {
 			root: {
+				position: "relative",
+				width: linkLikeTokens.tab.rootWidth,
 				minHeight: linkLikeTokens.tab.height,
-				backgroundColor: linkLikeTokens.color.white,
+				backgroundColor: "transparent",
+				"&::before": {
+					content: '""',
+					position: "absolute",
+					inset: 0,
+					borderStyle: "solid",
+					borderColor: "transparent",
+					borderWidth: `0 ${linkLikeTokens.tab.baseBorder}`,
+					borderImageSource: linkLikeTokens.tab.baseImage,
+					borderImageSlice: linkLikeTokens.tab.baseSlice,
+					borderImageRepeat: "stretch",
+					borderImageWidth: 1,
+					pointerEvents: "none",
+				},
+				"& .MuiTabs-list": {
+					gap: linkLikeTokens.tab.itemGap,
+				},
 				"& .MuiTabs-indicator": {
 					display: "none",
 				},
@@ -202,8 +220,15 @@ export const navigationOverrides = {
 					{
 						props: { variant: "fullWidth" },
 						style: {
+							width: linkLikeTokens.tab.compactWidth,
 							minHeight: linkLikeTokens.tab.compactHeight,
 							backgroundColor: "transparent",
+							"&::before": {
+								display: "none",
+							},
+							"& .MuiTabs-list": {
+								gap: 0,
+							},
 							"& .MuiTab-root": {
 								minWidth: linkLikeTokens.tab.compactItemWidth,
 								minHeight: linkLikeTokens.tab.compactHeight,
