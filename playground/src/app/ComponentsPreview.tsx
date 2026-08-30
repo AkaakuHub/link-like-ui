@@ -27,6 +27,7 @@ import {
 } from "./RhythmGameGrowSkillLevelPreview";
 import { RhythmGameGrowLimitBreakPreview } from "./RhythmGameGrowLimitBreakPreview";
 import { RhythmGameGrowEvolutionPreview } from "./RhythmGameGrowEvolutionPreview";
+import { RhythmGameGrowEvolutionResultPreview } from "./RhythmGameGrowEvolutionResultPreview";
 import { RhythmGameGrowStyleLevelPreview } from "./RhythmGameGrowStyleLevelPreview";
 import { RhythmGameHintPreview } from "./RhythmGameHintPreview";
 import { RhythmGameItemDescriptionPreview } from "./RhythmGameItemDescriptionPreview";
@@ -83,6 +84,7 @@ export function ComponentsPreview() {
 				<PreviewSection title="School Idol Show">
 					<RhythmGameCommonItemIconPreview />
 					<RhythmGameGrowEvolutionPreview />
+					<RhythmGameGrowEvolutionResultPreview />
 					<RhythmGamePlayerRatePreview />
 					<RhythmGameHintPreview />
 					<RhythmGameTextPopupPreview />

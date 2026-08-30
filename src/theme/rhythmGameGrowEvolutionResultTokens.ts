@@ -1,0 +1,46 @@
+export const rhythmGameGrowEvolutionResultTokens = {
+	popup: {
+		width: 820,
+		borderRadius: 32,
+		background: "#ececef",
+		shadow: "0 0 12px 3px rgba(0, 0, 0, 0.301961)",
+	},
+	card: {
+		height: 531.4814453125,
+	},
+	header: {
+		closeTop: 20,
+		closeRight: 20,
+		closeSize: 33,
+	},
+	parameter: {
+		gap: 10,
+		topGap: 30,
+		rowWidth: 720,
+		rowHeight: 42,
+		labelWidth: 360,
+		labelFontSize: 24,
+		previousLeft: 425.0798645019531,
+		previousWidth: 84.92009735107422,
+		afterLeft: 619,
+		afterWidth: 84.91999816894531,
+		valueTop: 6,
+		valueHeight: 30,
+		valueFontSize: 30,
+		arrowLeft: 561.6999998092651,
+		arrowTop: 8,
+		arrowWidth: 15.600000381469727,
+		arrowHeight: 26,
+	},
+	footer: {
+		height: 168,
+		buttonTop: 40,
+		buttonWidth: 308,
+		buttonHeight: 88,
+		fontSize: 30,
+	},
+	colors: {
+		text: "#ffffff",
+		accent: "#9b91ae",
+	},
+} as const;

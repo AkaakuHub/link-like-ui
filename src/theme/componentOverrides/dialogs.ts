@@ -9,6 +9,7 @@ import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
 import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
 import { rhythmGameGrandPrixResetTokens } from "../rhythmGameGrandPrixResetTokens";
 import { rhythmGameGrandPrixSafetyTokens } from "../rhythmGameGrandPrixSafetyTokens";
+import { rhythmGameGrowEvolutionResultTokens } from "../rhythmGameGrowEvolutionResultTokens";
 import { rhythmGameGrowEvolutionTokens } from "../rhythmGameGrowEvolutionTokens";
 import { rhythmGameGrowLimitBreakTokens } from "../rhythmGameGrowLimitBreakTokens";
 import { rhythmGameGrowSkillLevelTokens } from "../rhythmGameGrowSkillLevelTokens";
@@ -557,6 +558,38 @@ function createRhythmGameGrowEvolutionPaperStyle(open: boolean): CSSObject {
 	};
 }
 
+function createRhythmGameGrowEvolutionResultPaperStyle(
+	open: boolean,
+): CSSObject {
+	const tokens = rhythmGameGrowEvolutionResultTokens;
+	const animation = rhythmGameGrowSkillLevelTokens.animation;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		display: "flex",
+		flexDirection: "column",
+		width: tokens.popup.width,
+		height: "auto",
+		maxWidth: "none",
+		maxHeight: "none",
+		margin: 0,
+		padding: 0,
+		rowGap: 0,
+		borderRadius: tokens.popup.borderRadius,
+		background: tokens.popup.background,
+		boxShadow: tokens.popup.shadow,
+		overflow: "hidden",
+		animation: `${open ? "rhythmStaminaSiscaDialogOpen" : "rhythmStaminaSiscaDialogClose"} ${
+			(open ? animation.scaleOpenSeconds : animation.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmStaminaSiscaDialogOpen":
+			rhythmStaminaSiscaDialogOpenKeyframes,
+		"@keyframes rhythmStaminaSiscaDialogClose":
+			rhythmStaminaSiscaDialogCloseKeyframes,
+		"&::before": { display: "none" },
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -757,6 +790,8 @@ export const dialogOverrides = {
 					...paperStyle,
 					'&:has(> .MuiDialogContent-root > [aria-label="特訓パラメータ"])':
 						createRhythmGameGrowEvolutionPaperStyle(ownerState.open),
+					'&:has(> .MuiDialogContent-root > [aria-label="特訓結果card"])':
+						createRhythmGameGrowEvolutionResultPaperStyle(ownerState.open),
 				};
 			},
 		},
