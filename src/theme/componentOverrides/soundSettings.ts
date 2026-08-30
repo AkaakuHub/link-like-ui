@@ -1,31 +1,12 @@
 import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
-import { createDialogPaperStyle } from "./dialogs";
 
 const withinSoundDialog = (style: CSSObject): CSSObject => ({
 	".MuiDialog-paperWidthSm &": style,
 });
 
 export const soundSettingsOverrides: Components<Theme> = {
-	MuiDialog: {
-		styleOverrides: {
-			paper: ({ ownerState }) => ({
-				...createDialogPaperStyle(ownerState.open),
-				...(ownerState.maxWidth === "sm"
-					? {
-							width: soundSettingsTokens.dialog.width,
-							height: soundSettingsTokens.dialog.height,
-							maxWidth: "none",
-							maxHeight: "none",
-							paddingTop: 0,
-							rowGap: 0,
-							overflow: "visible",
-						}
-					: {}),
-			}),
-		},
-	},
 	MuiDialogTitle: {
 		styleOverrides: {
 			root: withinSoundDialog({

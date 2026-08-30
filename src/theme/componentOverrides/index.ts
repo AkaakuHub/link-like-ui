@@ -6,6 +6,7 @@ import { feedbackOverrides } from "./feedback";
 import { formOverrides } from "./forms";
 import { foundationOverrides } from "./foundation";
 import { navigationOverrides } from "./navigation";
+import { rhythmGameOptionComponentOverrides } from "./rhythmGameOption";
 import { soundSettingsOverrides } from "./soundSettings";
 
 const commonComponentOverrides = {
@@ -18,6 +19,6 @@ const commonComponentOverrides = {
 } satisfies Components<Theme>;
 
 export const linkLikeComponentOverrides = deepmerge(
-	commonComponentOverrides,
-	soundSettingsOverrides,
+	deepmerge(commonComponentOverrides, soundSettingsOverrides),
+	rhythmGameOptionComponentOverrides,
 ) satisfies Components<Theme>;

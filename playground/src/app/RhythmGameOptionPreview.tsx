@@ -13,11 +13,9 @@ import {
 	Switch,
 	Tab,
 	Tabs,
-	ThemeProvider,
 	Typography,
 } from "@mui/material";
 import { useState } from "react";
-import { rhythmGameOptionTheme } from "../../../src";
 
 const liveVolumeRows = ["ノーツタップ音量", "SE", "VOICE", "楽曲"];
 const systemVolumeRows = ["BGM", "SE", "VOICE"];
@@ -142,9 +140,9 @@ export function RhythmGameOptionPreview() {
 	const [tab, setTab] = useState(0);
 
 	return (
-		<ThemeProvider theme={rhythmGameOptionTheme}>
+		<>
 			<Button onClick={() => setOpen(true)}>リズムゲーム設定を開く</Button>
-			<Dialog onClose={() => setOpen(false)} open={open}>
+			<Dialog maxWidth="xl" onClose={() => setOpen(false)} open={open}>
 				<DialogTitle>
 					<Tabs onChange={(_event, value: number) => setTab(value)} value={tab}>
 						<Tab label="リズムゲーム" />
@@ -159,6 +157,6 @@ export function RhythmGameOptionPreview() {
 					<Button onClick={() => setOpen(false)}>OK</Button>
 				</DialogActions>
 			</Dialog>
-		</ThemeProvider>
+		</>
 	);
 }

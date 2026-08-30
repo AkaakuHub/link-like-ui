@@ -1,8 +1,4 @@
-import type { Components, Theme } from "@mui/material/styles";
-import {
-	createDialogOpacityKeyframes,
-	createDialogScaleKeyframes,
-} from "../dialogAnimation";
+import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import {
 	rhythmGameOptionCancelButtonImage,
 	rhythmGameOptionOkButtonImage,
@@ -10,71 +6,14 @@ import {
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 
 const tokens = rhythmGameOptionTokens;
-const dialogOpenKeyframes = createDialogScaleKeyframes(
-	"open",
-	tokens.popup.scaleOpenSeconds,
-	tokens.popup.initialScale,
-);
-const dialogCloseKeyframes = createDialogScaleKeyframes(
-	"close",
-	tokens.popup.scaleCloseSeconds,
-	tokens.popup.initialScale,
-);
-const dialogFadeOpenKeyframes = createDialogOpacityKeyframes(
-	"open",
-	tokens.popup.fadeOpenSeconds,
-);
-const dialogFadeCloseKeyframes = createDialogOpacityKeyframes(
-	"close",
-	tokens.popup.fadeCloseSeconds,
-);
+const withinRhythmDialog = (style: CSSObject): CSSObject => ({
+	".MuiDialog-paperWidthXl &": style,
+});
 
-export const rhythmGameOptionComponentOverrides = {
-	MuiDialog: {
-		defaultProps: {
-			maxWidth: false,
-		},
-		styleOverrides: {
-			container: ({ ownerState }) => ({
-				alignItems: "center",
-				justifyContent: "center",
-				animation: `${ownerState.open ? "rhythmGameOptionDialogFadeOpen" : "rhythmGameOptionDialogFadeClose"} ${
-					(ownerState.open
-						? tokens.popup.fadeOpenSeconds
-						: tokens.popup.fadeCloseSeconds) * 1000
-				}ms linear both`,
-				"@keyframes rhythmGameOptionDialogFadeOpen": dialogFadeOpenKeyframes,
-				"@keyframes rhythmGameOptionDialogFadeClose": dialogFadeCloseKeyframes,
-			}),
-			paper: ({ ownerState }) => ({
-				width: `min(${tokens.popup.width}px, calc(100vw - 16px), calc((100vh - 16px) * ${tokens.popup.width} / ${tokens.popup.height}))`,
-				height: "auto",
-				aspectRatio: `${tokens.popup.width} / ${tokens.popup.height}`,
-				maxWidth: "none",
-				maxHeight: "none",
-				margin: 0,
-				padding: 0,
-				rowGap: 0,
-				borderRadius: tokens.popup.borderRadius,
-				background: tokens.popup.background,
-				boxShadow: tokens.popup.shadow,
-				overflow: "hidden",
-				animation: `${ownerState.open ? "rhythmGameOptionDialogOpen" : "rhythmGameOptionDialogClose"} ${
-					(ownerState.open
-						? tokens.popup.scaleOpenSeconds
-						: tokens.popup.scaleCloseSeconds) * 1000
-				}ms linear both`,
-				"@keyframes rhythmGameOptionDialogOpen": dialogOpenKeyframes,
-				"@keyframes rhythmGameOptionDialogClose": dialogCloseKeyframes,
-				"&::before": {
-					display: "none",
-				},
-			}),
-		},
-	},
+export const rhythmGameOptionComponentOverrides: Components<Theme> = {
 	MuiDialogTitle: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				boxSizing: "border-box",
 				display: "block",
 				width: "100%",
@@ -83,12 +22,12 @@ export const rhythmGameOptionComponentOverrides = {
 				margin: 0,
 				padding: 0,
 				position: "relative",
-			},
+			}),
 		},
 	},
 	MuiTabs: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				position: "absolute",
 				left: `${(tokens.tab.left / tokens.popup.width) * 100}%`,
 				top: `${(tokens.tab.top / tokens.popup.headerHeight) * 100}%`,
@@ -101,15 +40,15 @@ export const rhythmGameOptionComponentOverrides = {
 				"& .MuiTabs-list": {
 					gap: `${(10 / (tokens.tab.width * 2 + 10)) * 100}%`,
 				},
-			},
-			indicator: {
+			}),
+			indicator: withinRhythmDialog({
 				display: "none",
-			},
+			}),
 		},
 	},
 	MuiTab: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				width: `${(tokens.tab.width / (tokens.tab.width * 2 + 10)) * 100}%`,
 				minWidth: 0,
 				maxWidth: "none",
@@ -125,12 +64,12 @@ export const rhythmGameOptionComponentOverrides = {
 					background: tokens.tab.activeBackground,
 					color: tokens.tab.activeText,
 				},
-			},
+			}),
 		},
 	},
 	MuiDialogContent: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				boxSizing: "border-box",
 				width: "100%",
 				height: `${((tokens.popup.height - tokens.popup.headerHeight - tokens.popup.footerHeight) / tokens.popup.height) * 100}%`,
@@ -143,22 +82,22 @@ export const rhythmGameOptionComponentOverrides = {
 				overflowY: "auto",
 				scrollbarColor: `${tokens.popup.background} transparent`,
 				scrollbarWidth: "thin",
-			},
+			}),
 		},
 	},
 	MuiList: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				padding: 0,
 				"&.RhythmGameOption-panel": {
 					paddingTop: 42,
 				},
-			},
+			}),
 		},
 	},
 	MuiListSubheader: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				display: "flex",
 				alignItems: "center",
 				boxSizing: "border-box",
@@ -169,12 +108,12 @@ export const rhythmGameOptionComponentOverrides = {
 				color: tokens.section.labelColor,
 				fontSize: tokens.section.labelFontSize,
 				lineHeight: 1,
-			},
+			}),
 		},
 	},
 	MuiListItem: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				display: "block",
 				boxSizing: "border-box",
 				height: tokens.section.rowHeight,
@@ -236,12 +175,12 @@ export const rhythmGameOptionComponentOverrides = {
 						right: "auto",
 					},
 				},
-			},
+			}),
 		},
 	},
 	MuiListItemText: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				margin: 0,
 				position: "absolute",
 				zIndex: 1,
@@ -255,16 +194,16 @@ export const rhythmGameOptionComponentOverrides = {
 				".RhythmGameOption-toggle &": {
 					top: 16,
 				},
-			},
-			primary: {
+			}),
+			primary: withinRhythmDialog({
 				fontSize: tokens.section.labelFontSize,
 				lineHeight: 1,
-			},
+			}),
 		},
 	},
 	MuiSlider: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				boxSizing: "border-box",
 				position: "absolute",
 				left: `${(88 / tokens.popup.width) * 100}%`,
@@ -277,20 +216,20 @@ export const rhythmGameOptionComponentOverrides = {
 				"@media (pointer: coarse)": {
 					padding: "43px 0",
 				},
-			},
-			rail: {
+			}),
+			rail: withinRhythmDialog({
 				height: tokens.slider.height,
 				borderRadius: 50,
 				background: "#ffffff",
 				opacity: 1,
-			},
-			track: {
+			}),
+			track: withinRhythmDialog({
 				height: tokens.slider.height,
 				border: `${tokens.slider.fillInset}px solid #ffffff`,
 				borderRadius: 50,
 				background: `linear-gradient(90deg, ${tokens.slider.gradientStart}, ${tokens.slider.gradientEnd})`,
-			},
-			thumb: {
+			}),
+			thumb: withinRhythmDialog({
 				width: tokens.slider.thumbSize,
 				height: tokens.slider.thumbSize,
 				border: "4px solid #696365",
@@ -306,12 +245,12 @@ export const rhythmGameOptionComponentOverrides = {
 				"&:hover, &.Mui-focusVisible, &.Mui-active": {
 					boxShadow: `0 0 ${tokens.slider.thumbFalloff}px rgba(0, 0, 0, 0.3)`,
 				},
-			},
+			}),
 		},
 	},
 	MuiSwitch: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				position: "absolute",
 				top: 28,
 				right: `${(91 / tokens.popup.width) * 100}%`,
@@ -319,12 +258,12 @@ export const rhythmGameOptionComponentOverrides = {
 					top: 8,
 					right: `${(72 / tokens.popup.width) * 100}%`,
 				},
-			},
+			}),
 		},
 	},
 	MuiTypography: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				"&.RhythmGameOption-value": {
 					display: "flex",
 					alignItems: "center",
@@ -341,12 +280,12 @@ export const rhythmGameOptionComponentOverrides = {
 					fontSize: tokens.slider.valueFontSize,
 					lineHeight: 1,
 				},
-			},
+			}),
 		},
 	},
 	MuiDialogActions: {
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				display: "flex",
 				justifyContent: "center",
 				gap: 42,
@@ -358,17 +297,12 @@ export const rhythmGameOptionComponentOverrides = {
 				alignItems: "center",
 				padding: 0,
 				background: tokens.popup.bodyBackground,
-			},
+			}),
 		},
 	},
 	MuiButton: {
-		defaultProps: {
-			disableElevation: true,
-			disableRipple: true,
-			variant: "contained",
-		},
 		styleOverrides: {
-			root: {
+			root: withinRhythmDialog({
 				width: tokens.button.width,
 				minWidth: tokens.button.width,
 				height: tokens.button.height,
@@ -389,6 +323,9 @@ export const rhythmGameOptionComponentOverrides = {
 				"&::before": {
 					display: "none",
 				},
+				"& .MuiTouchRipple-root": {
+					display: "none",
+				},
 				"&:active": {
 					transform: `scale(${tokens.button.pressedScale})`,
 				},
@@ -402,11 +339,11 @@ export const rhythmGameOptionComponentOverrides = {
 					color: "#ffffff",
 					opacity: 1,
 				},
-				"&&.MuiButton-colorPrimary": {
+				"&.MuiButton-colorPrimary": {
 					backgroundColor: "transparent",
 					backgroundImage: rhythmGameOptionOkButtonImage,
 				},
-				"&&.MuiButton-colorInherit": {
+				"&.MuiButton-colorInherit": {
 					backgroundColor: "transparent",
 					backgroundImage: rhythmGameOptionCancelButtonImage,
 					"&:hover": {
@@ -420,7 +357,7 @@ export const rhythmGameOptionComponentOverrides = {
 						opacity: 1,
 					},
 				},
-			},
+			}),
 		},
 	},
-} satisfies Components<Theme>;
+};
