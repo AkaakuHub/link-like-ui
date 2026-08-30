@@ -8,6 +8,7 @@ import { foundationOverrides } from "./foundation";
 import { navigationOverrides } from "./navigation";
 import { questLiveMenuOverrides } from "./questLiveMenu";
 import { rhythmGameAutoConfigOverrides } from "./rhythmGameAutoConfig";
+import { rhythmGameItemDescriptionOverrides } from "./rhythmGameItemDescription";
 import { rhythmGameOptionComponentOverrides } from "./rhythmGameOption";
 import { rhythmGamePauseOverrides } from "./rhythmGamePause";
 import { rhythmGameStaminaListOverrides } from "./rhythmGameStaminaList";
@@ -31,8 +32,11 @@ export const linkLikeComponentOverrides = deepmerge(
 				rhythmGameAutoConfigOverrides,
 			),
 			deepmerge(
-				rhythmGameStaminaSiscaOverrides,
-				rhythmGameStaminaListOverrides,
+				deepmerge(
+					rhythmGameStaminaSiscaOverrides,
+					rhythmGameStaminaListOverrides,
+				),
+				rhythmGameItemDescriptionOverrides,
 			),
 		),
 		deepmerge(rhythmGameOptionComponentOverrides, rhythmGamePauseOverrides),

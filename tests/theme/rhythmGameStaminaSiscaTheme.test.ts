@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { rhythmGameItemDescriptionTokens } from "../../src/theme/rhythmGameItemDescriptionTokens";
 import { rhythmGameStaminaListTokens } from "../../src/theme/rhythmGameStaminaListTokens";
 import { rhythmGameStaminaSiscaTokens } from "../../src/theme/rhythmGameStaminaSiscaTokens";
 
@@ -47,5 +48,14 @@ describe("5.1.0スクショウSIsCa回復テーマ", () => {
 		expect(scroll.height).toBeCloseTo(body.height - scroll.top, 4);
 		expect(cell.avatarLeft - cell.inset).toBe(29);
 		expect(cell.valueTop.map((top) => top - cell.inset)).toEqual([67, 103]);
+	});
+
+	it("アイテム詳細Popupのstretch座標と中央anchorを左上基準へ変換する", () => {
+		const { actions, body, item, popup } = rhythmGameItemDescriptionTokens;
+
+		expect(body.height).toBe(popup.height - 215.89999389648438);
+		expect(item.nameLeft).toBe(410 - item.nameWidth / 2);
+		expect(actions.top).toBe(popup.height - (168 - 2.10028076171875));
+		expect(actions.buttonLeft).toBe(popup.width / 2 - actions.buttonWidth / 2);
 	});
 });

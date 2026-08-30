@@ -15,6 +15,7 @@ import { CommonDialogPreview } from "./CommonDialogPreview";
 import { PreviewSection } from "./PreviewSection";
 import { QuestLiveMenuPreview } from "./QuestLiveMenuPreview";
 import { RhythmGameAutoConfigPreview } from "./RhythmGameAutoConfigPreview";
+import { RhythmGameItemDescriptionPreview } from "./RhythmGameItemDescriptionPreview";
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
 import { RhythmGamePausePreview } from "./RhythmGamePausePreview";
 import { RhythmGameStaminaSiscaPreview } from "./RhythmGameStaminaSiscaPreview";
@@ -62,6 +63,7 @@ export function ComponentsPreview() {
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
 					<RhythmGameAutoConfigPreview />
+					<RhythmGameItemDescriptionPreview />
 					<RhythmGameStaminaItemPreview />
 					<RhythmGameStaminaListPreview />
 					<RhythmGameStaminaDailyPreview />

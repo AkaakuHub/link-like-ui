@@ -5,6 +5,7 @@ import {
 } from "../dialogAnimation";
 import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { rhythmGameAutoConfigTokens } from "../rhythmGameAutoConfigTokens";
+import { rhythmGameItemDescriptionTokens } from "../rhythmGameItemDescriptionTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
 import { rhythmGameStaminaListTokens } from "../rhythmGameStaminaListTokens";
@@ -321,11 +322,22 @@ export const dialogOverrides = {
 			container: ({ ownerState }) =>
 				ownerState.fullWidth ||
 				ownerState.fullScreen ||
+				(ownerState.maxWidth === false && ownerState.scroll === "body") ||
 				ownerState.maxWidth === "xl" ||
 				ownerState.maxWidth === "xs"
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (
+					!ownerState.fullWidth &&
+					ownerState.maxWidth === false &&
+					ownerState.scroll === "body"
+				) {
+					return createRhythmGameStaminaPaperStyle(
+						ownerState.open,
+						rhythmGameItemDescriptionTokens.popup.height,
+					);
+				}
 				if (ownerState.fullWidth && ownerState.maxWidth === "md") {
 					return createRhythmGameStaminaPaperStyle(
 						ownerState.open,
