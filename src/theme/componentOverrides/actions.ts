@@ -1,4 +1,5 @@
 import type { Components, Theme } from "@mui/material/styles";
+import { schoolIdolStageTokens } from "../schoolIdolStageTokens";
 import { linkLikeTokens } from "../tokens";
 
 const interactionTransition = `${linkLikeTokens.interaction.fadeDurationMs}ms linear`;
@@ -121,6 +122,49 @@ export const actionOverrides = {
 							},
 							"&&.Mui-disabled": {
 								color: linkLikeTokens.commonButton.disabledTextColor,
+							},
+						},
+					},
+					{
+						props: { variant: "text" },
+						style: {
+							width: schoolIdolStageTokens.button.width,
+							minWidth: schoolIdolStageTokens.button.width,
+							height: schoolIdolStageTokens.button.height,
+							padding: `0 0 ${schoolIdolStageTokens.button.labelBottomPadding}`,
+							background: "transparent",
+							color: linkLikeTokens.color.manualText,
+							fontFamily: schoolIdolStageTokens.button.fontFamily,
+							fontSize: schoolIdolStageTokens.button.fontSize,
+							fontWeight: schoolIdolStageTokens.button.fontWeight,
+							lineHeight: linkLikeTokens.typography.notoSansLineHeight,
+							"&::before": {
+								borderWidth: schoolIdolStageTokens.button.borderWidth,
+								borderImageSource: schoolIdolStageTokens.button.primaryImage,
+								borderImageSlice: schoolIdolStageTokens.button.borderSlice,
+							},
+							"&:hover": {
+								background: "transparent",
+							},
+							"&.MuiButton-sizeSmall": {
+								width: schoolIdolStageTokens.button.compactWidth,
+								minWidth: schoolIdolStageTokens.button.compactWidth,
+							},
+							"&.MuiButton-colorSecondary::before": {
+								borderImageSource: schoolIdolStageTokens.button.secondaryImage,
+							},
+							"&.MuiButton-colorError::before": {
+								borderImageSource: schoolIdolStageTokens.button.errorImage,
+							},
+							"&&.Mui-disabled": {
+								color: linkLikeTokens.color.manualText,
+								"&::before": {
+									borderWidth: schoolIdolStageTokens.button.disabledBorderWidth,
+									borderImageSource: schoolIdolStageTokens.button.disabledImage,
+									borderImageSlice:
+										schoolIdolStageTokens.button.disabledBorderSlice,
+									filter: "none",
+								},
 							},
 						},
 					},

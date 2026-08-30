@@ -1,15 +1,18 @@
-import { Button, Stack, ThemeProvider } from "@mui/material";
-import { schoolIdolStageTheme } from "../../../src";
+import { Button, Stack } from "@mui/material";
 
 export function SchoolIdolStagePreview() {
 	return (
-		<ThemeProvider theme={schoolIdolStageTheme}>
-			<Stack spacing={2} sx={{ alignItems: "center" }}>
-				<Button>リトライ</Button>
-				<Button color="secondary">ライブに戻る</Button>
-				<Button color="error">リタイア</Button>
-				<Button disabled>リトライ</Button>
-			</Stack>
-		</ThemeProvider>
+		<Stack spacing={2} sx={{ alignItems: "center" }}>
+			<Button variant="text">リトライ</Button>
+			<Button color="secondary" variant="text">
+				ライブに戻る
+			</Button>
+			<Button color="error" variant="text">
+				リタイア
+			</Button>
+			<Button disabled variant="text">
+				リトライ
+			</Button>
+		</Stack>
 	);
 }
