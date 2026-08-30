@@ -3,6 +3,7 @@ import { createQuestLiveGaugeMask } from "../questLiveGauge";
 import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { schoolIdolStageTokens } from "../schoolIdolStageTokens";
 import { linkLikeTokens } from "../tokens";
+import { createDialogPaperStyle } from "./dialogs";
 
 export const questLiveMenuOverrides = {
 	MuiDialog: {
@@ -24,13 +25,12 @@ export const questLiveMenuOverrides = {
 			},
 		},
 		styleOverrides: {
-			paper: {
-				"&::before": {
+			paper: ({ ownerState }) =>
+				createDialogPaperStyle(ownerState.open, {
 					borderWidth: questLiveMenuTokens.dialog.backgroundBorderWidth,
-					borderImageSource: questLiveMenuTokens.dialog.backgroundImage,
-					borderImageSlice: questLiveMenuTokens.dialog.backgroundSlice,
-				},
-			},
+					image: questLiveMenuTokens.dialog.backgroundImage,
+					slice: questLiveMenuTokens.dialog.backgroundSlice,
+				}),
 		},
 	},
 	MuiDialogTitle: {

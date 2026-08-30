@@ -1,4 +1,4 @@
-import type { Components, Theme } from "@mui/material/styles";
+import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import {
 	createDialogOpacityKeyframes,
 	createDialogScaleKeyframes,
@@ -34,6 +34,56 @@ const backdropFadeCloseKeyframes = createDialogOpacityKeyframes(
 	"out",
 );
 
+type DialogPaperBackground = {
+	borderWidth: number | string;
+	image: string;
+	slice: number | string;
+};
+
+export function createDialogPaperStyle(
+	open: boolean,
+	background: DialogPaperBackground = {
+		borderWidth: `${linkLikeTokens.popup.backgroundBorderTop} 0 ${linkLikeTokens.popup.backgroundBorderBottom}`,
+		image: linkLikeTokens.popup.backgroundImage,
+		slice: linkLikeTokens.popup.backgroundSlice,
+	},
+): CSSObject {
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: linkLikeTokens.popup.width,
+		maxWidth: `calc(100% - ${linkLikeTokens.popup.viewportGap})`,
+		margin: 0,
+		paddingTop: linkLikeTokens.popup.layoutTopPadding,
+		rowGap: linkLikeTokens.popup.layoutGap,
+		borderRadius: 0,
+		background: "transparent",
+		boxShadow: "none",
+		overflow: "visible",
+		"&::before": {
+			content: '""',
+			position: "absolute",
+			zIndex: -1,
+			inset: 0,
+			borderStyle: "solid",
+			borderColor: "transparent",
+			borderWidth: background.borderWidth,
+			borderImageSource: background.image,
+			borderImageSlice: background.slice,
+			borderImageRepeat: "stretch",
+			borderImageWidth: 1,
+			pointerEvents: "none",
+		},
+		animation: `${open ? "linkLikeDialogOpen" : "linkLikeDialogClose"} ${
+			(open
+				? linkLikeTokens.popup.scaleOpenSeconds
+				: linkLikeTokens.popup.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes linkLikeDialogOpen": dialogOpenKeyframes,
+		"@keyframes linkLikeDialogClose": dialogCloseKeyframes,
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -66,40 +116,7 @@ export const dialogOverrides = {
 				"@keyframes linkLikeDialogFadeOpen": dialogFadeOpenKeyframes,
 				"@keyframes linkLikeDialogFadeClose": dialogFadeCloseKeyframes,
 			}),
-			paper: ({ ownerState }) => ({
-				isolation: "isolate",
-				position: "relative",
-				width: linkLikeTokens.popup.width,
-				maxWidth: `calc(100% - ${linkLikeTokens.popup.viewportGap})`,
-				margin: 0,
-				paddingTop: linkLikeTokens.popup.layoutTopPadding,
-				rowGap: linkLikeTokens.popup.layoutGap,
-				borderRadius: 0,
-				background: "transparent",
-				boxShadow: "none",
-				overflow: "visible",
-				"&::before": {
-					content: '""',
-					position: "absolute",
-					zIndex: -1,
-					inset: 0,
-					borderStyle: "solid",
-					borderColor: "transparent",
-					borderWidth: `${linkLikeTokens.popup.backgroundBorderTop} 0 ${linkLikeTokens.popup.backgroundBorderBottom}`,
-					borderImageSource: linkLikeTokens.popup.backgroundImage,
-					borderImageSlice: linkLikeTokens.popup.backgroundSlice,
-					borderImageRepeat: "stretch",
-					borderImageWidth: 1,
-					pointerEvents: "none",
-				},
-				animation: `${ownerState.open ? "linkLikeDialogOpen" : "linkLikeDialogClose"} ${
-					(ownerState.open
-						? linkLikeTokens.popup.scaleOpenSeconds
-						: linkLikeTokens.popup.scaleCloseSeconds) * 1000
-				}ms linear both`,
-				"@keyframes linkLikeDialogOpen": dialogOpenKeyframes,
-				"@keyframes linkLikeDialogClose": dialogCloseKeyframes,
-			}),
+			paper: ({ ownerState }) => createDialogPaperStyle(ownerState.open),
 		},
 	},
 	MuiDialogTitle: {
