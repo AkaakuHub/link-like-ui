@@ -20,6 +20,7 @@ import { RhythmGameConsumePointPreview } from "./RhythmGameConsumePointPreview";
 import { RhythmGameGrandPrixCardUsagePreview } from "./RhythmGameGrandPrixCardUsagePreview";
 import { RhythmGameGrandPrixResetPreview } from "./RhythmGameGrandPrixResetPreview";
 import { RhythmGameGrandPrixSafetyPreview } from "./RhythmGameGrandPrixSafetyPreview";
+import { RhythmGameGrandPrixRankingPreview } from "./RhythmGameGrandPrixRankingPreview";
 import { RhythmGameGrowSkipConfirmPreview } from "./RhythmGameGrowSkipConfirmPreview";
 import {
 	RhythmGameGrowCenterSkillLevelPreview,
@@ -99,6 +100,7 @@ export function ComponentsPreview() {
 					<RhythmGameGrowStyleLevelPreview />
 					<RhythmGameTimeSliderPreview />
 					<RhythmGameGrandPrixSafetyPreview />
+					<RhythmGameGrandPrixRankingPreview />
 					<RhythmGameGrandPrixResetPreview />
 					<RhythmGameGrandPrixCardUsagePreview />
 					<RhythmGameAutoConfigPreview />

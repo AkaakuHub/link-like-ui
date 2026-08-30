@@ -11,6 +11,7 @@ import { rhythmGameAutoConfigOverrides } from "./rhythmGameAutoConfig";
 import { rhythmGameCommonItemIconOverrides } from "./rhythmGameCommonItemIcon";
 import { rhythmGameConsumePointOverrides } from "./rhythmGameConsumePoint";
 import { rhythmGameGrandPrixCardUsageOverrides } from "./rhythmGameGrandPrixCardUsage";
+import { rhythmGameGrandPrixRankingOverrides } from "./rhythmGameGrandPrixRanking";
 import { rhythmGameGrandPrixResetOverrides } from "./rhythmGameGrandPrixReset";
 import { rhythmGameGrandPrixSafetyOverrides } from "./rhythmGameGrandPrixSafety";
 import { rhythmGameGrowEvolutionOverrides } from "./rhythmGameGrowEvolution";
@@ -74,7 +75,10 @@ export const linkLikeComponentOverrides = deepmerge(
 				),
 				rhythmGameGrandPrixResetOverrides,
 			),
-			rhythmGameGrandPrixSafetyOverrides,
+			deepmerge(
+				rhythmGameGrandPrixSafetyOverrides,
+				rhythmGameGrandPrixRankingOverrides,
+			),
 		),
 		deepmerge(
 			deepmerge(
