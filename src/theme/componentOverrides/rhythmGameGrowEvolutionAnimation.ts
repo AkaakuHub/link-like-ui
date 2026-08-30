@@ -1,0 +1,198 @@
+import type { Components, CSSObject, Theme } from "@mui/material/styles";
+import {
+	rhythmGameGrowEvolutionAnimationButtonDotImage,
+	rhythmGameGrowEvolutionAnimationButtonShineImage,
+	rhythmGameGrowEvolutionAnimationSkipIconImage,
+} from "../rhythmGameGrowEvolutionAnimationImages";
+import { rhythmGameGrowEvolutionAnimationTokens } from "../rhythmGameGrowEvolutionAnimationTokens";
+
+const tokens = rhythmGameGrowEvolutionAnimationTokens;
+const paperSelector =
+	'.MuiDialog-paper:has(> .MuiDialogContent-root > [aria-label="特訓演出Canvas"])';
+const withinDialog = (style: CSSObject): CSSObject => ({
+	[`${paperSelector} &`]: style,
+});
+const withinContent = (style: CSSObject): CSSObject => ({
+	[`${paperSelector} > .MuiDialogContent-root &`]: style,
+});
+
+export const rhythmGameGrowEvolutionAnimationOverrides: Components<Theme> = {
+	MuiDialogContent: {
+		styleOverrides: {
+			root: withinDialog({
+				boxSizing: "border-box",
+				position: "relative",
+				flex: "0 0 auto",
+				width: tokens.canvas.width,
+				height: tokens.canvas.height,
+				maxHeight: "none",
+				margin: 0,
+				padding: 0,
+				background: tokens.colors.black,
+				overflow: "hidden",
+				'& > [aria-label="特訓演出Canvas"]': {
+					position: "relative",
+					width: tokens.canvas.width,
+					height: tokens.canvas.height,
+					background: tokens.colors.black,
+					overflow: "hidden",
+				},
+				'& > [aria-label="特訓演出Canvas"] > [aria-label="特訓演出Player"]': {
+					position: "absolute",
+					left: "50%",
+					top: "50%",
+					width: tokens.canvas.playerWidth,
+					height: tokens.canvas.playerHeight,
+					transform: "translate(-50%, -50%)",
+					background: tokens.colors.black,
+				},
+				'& [aria-label="特訓演出Movie"]': {
+					position: "absolute",
+					left: "50%",
+					top: "50%",
+					transform: "translate(-50%, -50%)",
+					background: tokens.colors.black,
+					'&[data-movie-ratio="ur"]': {
+						width: tokens.canvas.width,
+						height: tokens.canvas.height,
+					},
+					'&[data-movie-ratio="dr"]': {
+						width: tokens.canvas.height * tokens.movie.drAspectRatio,
+						height: tokens.canvas.height,
+					},
+				},
+				'& > [aria-label="特訓演出Canvas"] > [aria-label="特訓演出回転cover"]':
+					{
+						position: "absolute",
+						zIndex: 4,
+						left: "50%",
+						top: "50%",
+						width: 3080,
+						height: 3920,
+						transform: "translate(-50%, -50%)",
+						background: tokens.colors.black,
+					},
+			}),
+		},
+	},
+	MuiCardMedia: {
+		styleOverrides: {
+			root: withinContent({
+				position: "absolute",
+				inset: 0,
+				width: "100%",
+				height: "100%",
+				background: "#ffffff",
+				objectFit: "fill",
+			}),
+		},
+	},
+	MuiButton: {
+		styleOverrides: {
+			root: withinContent({
+				'&[aria-label="特訓演出Skip"]': {
+					boxSizing: "border-box",
+					position: "absolute",
+					zIndex: 3,
+					top: tokens.skip.top,
+					right: tokens.skip.right,
+					width: tokens.skip.width,
+					minWidth: tokens.skip.width,
+					height: tokens.skip.height,
+					padding: 0,
+					border: 0,
+					borderRadius: tokens.skip.height / 2,
+					background: tokens.colors.buttonOuter,
+					boxShadow: "0 0 8.4px rgba(105, 99, 101, 0.6)",
+					color: tokens.colors.text,
+					fontFamily: '"Rodin Pro EB", sans-serif',
+					fontSize: tokens.skip.fontSize,
+					fontWeight: 800,
+					lineHeight: 1,
+					textTransform: "none",
+					overflow: "hidden",
+					"&::before": {
+						boxSizing: "border-box",
+						position: "absolute",
+						content: '""',
+						inset: tokens.skip.innerInset,
+						borderRadius: (tokens.skip.height - tokens.skip.innerInset * 2) / 2,
+						background: tokens.colors.buttonInner,
+					},
+					"&::after": {
+						boxSizing: "border-box",
+						position: "absolute",
+						content: '""',
+						display: "none",
+					},
+					"&:hover": { background: tokens.colors.buttonOuter },
+					'& > [aria-label="特訓演出Skip color"]': {
+						position: "absolute",
+						zIndex: 2,
+						inset: tokens.skip.colorInset,
+						borderRadius: (tokens.skip.height - tokens.skip.colorInset * 2) / 2,
+						background: tokens.colors.buttonColor,
+						overflow: "hidden",
+					},
+					'& [aria-label="特訓演出Skip shine"]': {
+						position: "absolute",
+						left: tokens.skip.shineLeft,
+						top: tokens.skip.shineTop,
+						width: tokens.skip.shineWidth,
+						height: tokens.skip.shineHeight,
+						background: `${rhythmGameGrowEvolutionAnimationButtonShineImage} center / 100% 100% no-repeat`,
+						opacity: 0.3490196168422699,
+					},
+					'& [aria-label="特訓演出Skip dot"]': {
+						position: "absolute",
+						left: tokens.skip.dotLeft,
+						top: tokens.skip.dotTop,
+						width: tokens.skip.dotWidth,
+						height: tokens.skip.dotHeight,
+						background: `${rhythmGameGrowEvolutionAnimationButtonDotImage} center / 100% 100% no-repeat`,
+						opacity: 0.2980392277240753,
+					},
+				},
+			}),
+		},
+	},
+	MuiAvatar: {
+		styleOverrides: {
+			root: withinContent({
+				'&[aria-label="特訓演出Skip icon"]': {
+					position: "absolute",
+					zIndex: 4,
+					left: tokens.skip.iconLeft,
+					top: tokens.skip.iconTop,
+					width: tokens.skip.iconWidth,
+					height: tokens.skip.iconHeight,
+					borderRadius: 0,
+					background: `${rhythmGameGrowEvolutionAnimationSkipIconImage} center / 100% 100% no-repeat`,
+				},
+			}),
+		},
+	},
+	MuiTypography: {
+		styleOverrides: {
+			root: withinContent({
+				'&[aria-label="特訓演出Skip text"]': {
+					position: "absolute",
+					zIndex: 4,
+					left: tokens.skip.textLeft,
+					top: tokens.skip.textTop,
+					width: tokens.skip.textWidth,
+					height: tokens.skip.textHeight,
+					margin: 0,
+					color: tokens.colors.text,
+					fontFamily: '"Rodin Pro EB", sans-serif',
+					fontSize: tokens.skip.fontSize,
+					fontWeight: 800,
+					lineHeight: `${tokens.skip.textHeight}px`,
+					textAlign: "center",
+					textShadow:
+						"-1px -1px 0 #696365, 1px -1px 0 #696365, -1px 1px 0 #696365, 1px 1px 0 #696365",
+				},
+			}),
+		},
+	},
+};

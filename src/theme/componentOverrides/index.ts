@@ -14,6 +14,7 @@ import { rhythmGameGrandPrixCardUsageOverrides } from "./rhythmGameGrandPrixCard
 import { rhythmGameGrandPrixResetOverrides } from "./rhythmGameGrandPrixReset";
 import { rhythmGameGrandPrixSafetyOverrides } from "./rhythmGameGrandPrixSafety";
 import { rhythmGameGrowEvolutionOverrides } from "./rhythmGameGrowEvolution";
+import { rhythmGameGrowEvolutionAnimationOverrides } from "./rhythmGameGrowEvolutionAnimation";
 import { rhythmGameGrowEvolutionResultOverrides } from "./rhythmGameGrowEvolutionResult";
 import { rhythmGameGrowLimitBreakOverrides } from "./rhythmGameGrowLimitBreak";
 import { rhythmGameGrowSkillLevelOverrides } from "./rhythmGameGrowSkillLevel";
@@ -93,8 +94,11 @@ export const linkLikeComponentOverrides = deepmerge(
 									rhythmGameGrowStyleLevelOverrides,
 								),
 								deepmerge(
-									rhythmGameGrowEvolutionOverrides,
-									rhythmGameGrowEvolutionResultOverrides,
+									deepmerge(
+										rhythmGameGrowEvolutionOverrides,
+										rhythmGameGrowEvolutionResultOverrides,
+									),
+									rhythmGameGrowEvolutionAnimationOverrides,
 								),
 							),
 						),

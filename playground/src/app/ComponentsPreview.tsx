@@ -27,6 +27,7 @@ import {
 } from "./RhythmGameGrowSkillLevelPreview";
 import { RhythmGameGrowLimitBreakPreview } from "./RhythmGameGrowLimitBreakPreview";
 import { RhythmGameGrowEvolutionPreview } from "./RhythmGameGrowEvolutionPreview";
+import { RhythmGameGrowEvolutionAnimationPreview } from "./RhythmGameGrowEvolutionAnimationPreview";
 import { RhythmGameGrowEvolutionResultPreview } from "./RhythmGameGrowEvolutionResultPreview";
 import { RhythmGameGrowStyleLevelPreview } from "./RhythmGameGrowStyleLevelPreview";
 import { RhythmGameHintPreview } from "./RhythmGameHintPreview";
@@ -85,6 +86,7 @@ export function ComponentsPreview() {
 					<RhythmGameCommonItemIconPreview />
 					<RhythmGameGrowEvolutionPreview />
 					<RhythmGameGrowEvolutionResultPreview />
+					<RhythmGameGrowEvolutionAnimationPreview />
 					<RhythmGamePlayerRatePreview />
 					<RhythmGameHintPreview />
 					<RhythmGameTextPopupPreview />

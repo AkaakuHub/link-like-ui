@@ -9,6 +9,7 @@ import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
 import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
 import { rhythmGameGrandPrixResetTokens } from "../rhythmGameGrandPrixResetTokens";
 import { rhythmGameGrandPrixSafetyTokens } from "../rhythmGameGrandPrixSafetyTokens";
+import { rhythmGameGrowEvolutionAnimationTokens } from "../rhythmGameGrowEvolutionAnimationTokens";
 import { rhythmGameGrowEvolutionResultTokens } from "../rhythmGameGrowEvolutionResultTokens";
 import { rhythmGameGrowEvolutionTokens } from "../rhythmGameGrowEvolutionTokens";
 import { rhythmGameGrowLimitBreakTokens } from "../rhythmGameGrowLimitBreakTokens";
@@ -590,6 +591,27 @@ function createRhythmGameGrowEvolutionResultPaperStyle(
 	};
 }
 
+function createRhythmGameGrowEvolutionAnimationPaperStyle(): CSSObject {
+	const tokens = rhythmGameGrowEvolutionAnimationTokens;
+	return {
+		boxSizing: "border-box",
+		width: tokens.canvas.width,
+		height: tokens.canvas.height,
+		maxWidth: "none",
+		maxHeight: "none",
+		margin: 0,
+		padding: 0,
+		border: 0,
+		borderRadius: 0,
+		background: tokens.colors.black,
+		boxShadow: "none",
+		overflow: "hidden",
+		animation: "none",
+		transform: "none",
+		"&::before, &::after": { display: "none" },
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -792,6 +814,8 @@ export const dialogOverrides = {
 						createRhythmGameGrowEvolutionPaperStyle(ownerState.open),
 					'&:has(> .MuiDialogContent-root > [aria-label="特訓結果card"])':
 						createRhythmGameGrowEvolutionResultPaperStyle(ownerState.open),
+					'&:has(> .MuiDialogContent-root > [aria-label="特訓演出Canvas"])':
+						createRhythmGameGrowEvolutionAnimationPaperStyle(),
 				};
 			},
 		},
