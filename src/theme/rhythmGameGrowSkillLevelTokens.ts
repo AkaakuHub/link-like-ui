@@ -101,7 +101,9 @@ export const rhythmGameGrowSkillLevelTokens = {
 		buttonInner: "#ece1d8",
 		positive: "#1ec4a7",
 		invalid: "#fd5b91",
-		afterCostIncrease: "#f22149",
+		highlight: "#fd5b91",
+		enough: "#ffffff",
+		shortage: "#f22149",
 	},
 	animation: {
 		initialScale: 0.2,

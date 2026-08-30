@@ -16,19 +16,13 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 
-type PreviewState = "maximum" | "minimum" | "costIncrease" | "insufficient" | null;
+type PreviewState = "maximum" | "minimum" | "insufficient" | null;
 
 const skillName = "スキル名スキル名スキル名スキル名スキル名スキル名";
 const skillDescription =
 	"スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明スキル説明";
 
-function SkillState({
-	afterLevel,
-	costIncrease,
-}: {
-	afterLevel?: number;
-	costIncrease?: boolean;
-}) {
+function SkillState({ afterLevel }: { afterLevel?: number }) {
 	const after = afterLevel !== undefined;
 	return (
 		<Stack aria-label={after ? "強化後" : "強化前"} role="group">
@@ -39,11 +33,10 @@ function SkillState({
 				<Typography>{afterLevel ?? 2}</Typography>
 			</Stack>
 			<Chip
-				color={costIncrease ? "error" : "default"}
 				label={
 					<>
 						<span>AP</span>
-						<span>{costIncrease ? 11 : 10}</span>
+						<span>10</span>
 					</>
 				}
 			/>
@@ -54,7 +47,7 @@ function SkillState({
 export function RhythmGameGrowSkillLevelPreview() {
 	const [previewState, setPreviewState] = useState<PreviewState>(null);
 	const close = () => setPreviewState(null);
-	const selectedLevel = previewState === "minimum" ? 2 : previewState === "costIncrease" ? 3 : 10;
+	const selectedLevel = previewState === "minimum" ? 2 : 10;
 
 	return (
 		<>
@@ -62,9 +55,6 @@ export function RhythmGameGrowSkillLevelPreview() {
 				<Button onClick={() => setPreviewState("maximum")}>スキル強化を開く</Button>
 				<Button onClick={() => setPreviewState("minimum")}>
 					スキル強化の最小値を開く
-				</Button>
-				<Button onClick={() => setPreviewState("costIncrease")}>
-					スキル強化のAP増加を開く
 				</Button>
 				<Button onClick={() => setPreviewState("insufficient")}>
 					スキル強化の素材不足を開く
@@ -83,10 +73,7 @@ export function RhythmGameGrowSkillLevelPreview() {
 					<Stack aria-label="スキルパラメータ" role="group">
 						<SkillState />
 						<Avatar aria-label="強化後へ" variant="square" />
-						<SkillState
-							afterLevel={selectedLevel}
-							costIncrease={previewState === "costIncrease"}
-						/>
+						<SkillState afterLevel={selectedLevel} />
 					</Stack>
 					<Stack aria-label="強化後レベル指定" role="group">
 						<Button aria-label="最小" disabled={selectedLevel === 2} />

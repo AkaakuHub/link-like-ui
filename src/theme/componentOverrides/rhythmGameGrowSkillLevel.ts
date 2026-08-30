@@ -336,9 +336,6 @@ export const rhythmGameGrowSkillLevelOverrides: Components<Theme> = {
 				}),
 				...withinGrowSkillDirectChildren(['[aria-label="強化後"]'], {
 					top: tokens.parameter.afterApTop - tokens.parameter.apHeight,
-					"&.MuiChip-colorError .MuiChip-label": {
-						color: tokens.colors.afterCostIncrease,
-					},
 				}),
 				...withinGrowSkillDirectChildren(['[aria-label="必要素材"]'], {
 					width: tokens.resource.labelWidth,
