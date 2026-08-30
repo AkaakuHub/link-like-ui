@@ -3,8 +3,14 @@ import * as packageExports from "../../src";
 import * as themeExports from "../../src/theme";
 
 describe("theme libraryの公開API", () => {
-	it("package rootとtheme entryはlinkLikeThemeだけを公開する", () => {
-		expect(Object.keys(packageExports)).toEqual(["linkLikeTheme"]);
-		expect(Object.keys(themeExports)).toEqual(["linkLikeTheme"]);
+	it("package rootとtheme entryは対象UI系統のthemeだけを公開する", () => {
+		expect(Object.keys(packageExports)).toEqual([
+			"linkLikeTheme",
+			"schoolIdolStageTheme",
+		]);
+		expect(Object.keys(themeExports)).toEqual([
+			"linkLikeTheme",
+			"schoolIdolStageTheme",
+		]);
 	});
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { schoolIdolStageTokens } from "../../src/theme/schoolIdolStageTokens";
 import { linkLikeTokens } from "../../src/theme/tokens";
 
 const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
@@ -20,7 +21,10 @@ function collectPngDataUrls(value: unknown): string[] {
 
 describe("テーマ内蔵PNG", () => {
 	it("全data URLが完全なPNGとして復号できる", () => {
-		const dataUrls = collectPngDataUrls(linkLikeTokens);
+		const dataUrls = collectPngDataUrls([
+			linkLikeTokens,
+			schoolIdolStageTokens,
+		]);
 		expect(dataUrls.length).toBeGreaterThan(0);
 
 		for (const dataUrl of dataUrls) {

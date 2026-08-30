@@ -1,8 +1,8 @@
-import { createTheme } from "@mui/material/styles";
+import { createTheme, type ThemeOptions } from "@mui/material/styles";
 import { linkLikeComponentOverrides } from "./componentOverrides";
 import { linkLikeTokens } from "./tokens";
 
-export const linkLikeTheme = createTheme({
+const linkLikeThemeOptions = {
 	cssVariables: true,
 	palette: {
 		mode: "light",
@@ -111,4 +111,21 @@ export const linkLikeTheme = createTheme({
 		},
 	},
 	components: linkLikeComponentOverrides,
-});
+} satisfies ThemeOptions;
+
+export function createLinkLikeTheme(overrides: ThemeOptions = {}) {
+	return createTheme({
+		...linkLikeThemeOptions,
+		...overrides,
+		palette: {
+			...linkLikeThemeOptions.palette,
+			...overrides.palette,
+		},
+		components: {
+			...linkLikeThemeOptions.components,
+			...overrides.components,
+		},
+	});
+}
+
+export const linkLikeTheme = createLinkLikeTheme();

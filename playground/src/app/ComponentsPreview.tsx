@@ -28,6 +28,7 @@ import {
 	Typography,
 } from "@mui/material";
 import { useState } from "react";
+import { SchoolIdolStagePreview } from "./SchoolIdolStagePreview";
 
 export function ComponentsPreview() {
 	const [dialogOpen, setDialogOpen] = useState(false);
@@ -136,6 +137,7 @@ export function ComponentsPreview() {
 				>
 					Popupを開く
 				</Button>
+				<SchoolIdolStagePreview />
 			</Stack>
 
 			<Dialog
