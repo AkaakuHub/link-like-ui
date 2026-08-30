@@ -16,6 +16,7 @@ import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
 import { rhythmGamePlayerRateTokens } from "../rhythmGamePlayerRateTokens";
 import { rhythmGameStaminaListTokens } from "../rhythmGameStaminaListTokens";
 import { rhythmGameStaminaSiscaTokens } from "../rhythmGameStaminaSiscaTokens";
+import { rhythmGameTextPopupTokens } from "../rhythmGameTextPopupTokens";
 import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
 
@@ -288,6 +289,35 @@ function createRhythmGameHintPaperStyle(open: boolean): CSSObject {
 	};
 }
 
+function createRhythmGameTextPopupPaperStyle(open: boolean): CSSObject {
+	const tokens = rhythmGameTextPopupTokens;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: `${tokens.popup.width}px !important`,
+		minWidth: tokens.popup.width,
+		minHeight: tokens.popup.minimumHeight,
+		maxWidth: "none !important",
+		maxHeight: "none !important",
+		margin: 0,
+		padding: `${tokens.layout.paddingTop}px 0 0`,
+		rowGap: 0,
+		borderRadius: tokens.popup.borderRadius,
+		background: tokens.popup.background,
+		boxShadow: tokens.popup.shadow,
+		overflow: "visible",
+		zoom: `min(calc((100vw - 16px) / ${tokens.popup.width}px), calc((100vh - 16px) / ${tokens.popup.minimumHeight}px), 1)`,
+		animation: `${open ? "rhythmGameOptionDialogOpen" : "rhythmGameOptionDialogClose"} ${
+			(open
+				? rhythmGameOptionTokens.popup.scaleOpenSeconds
+				: rhythmGameOptionTokens.popup.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmGameOptionDialogOpen": rhythmDialogOpenKeyframes,
+		"@keyframes rhythmGameOptionDialogClose": rhythmDialogCloseKeyframes,
+		"&::before": { display: "none" },
+	};
+}
+
 function createRhythmGamePausePaperStyle(
 	open: boolean,
 	autoConfirmation: boolean,
@@ -418,12 +448,20 @@ export const dialogOverrides = {
 				ownerState.fullScreen ||
 				(ownerState.maxWidth === "md" && ownerState.scroll === "body") ||
 				(ownerState.maxWidth === "lg" && ownerState.scroll === "body") ||
+				(ownerState.maxWidth === "sm" && ownerState.scroll === "body") ||
 				ownerState.maxWidth === false ||
 				ownerState.maxWidth === "xl" ||
 				ownerState.maxWidth === "xs"
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (
+					!ownerState.fullWidth &&
+					ownerState.maxWidth === "sm" &&
+					ownerState.scroll === "body"
+				) {
+					return createRhythmGameTextPopupPaperStyle(ownerState.open);
+				}
 				if (ownerState.fullWidth && ownerState.maxWidth === "xl") {
 					return createRhythmGameGrandPrixCardUsagePaperStyle(ownerState.open);
 				}
