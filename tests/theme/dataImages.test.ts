@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { questLiveMenuTokens } from "../../src/theme/questLiveMenuTokens";
 import { schoolIdolStageTokens } from "../../src/theme/schoolIdolStageTokens";
 import { soundSettingsTokens } from "../../src/theme/soundSettingsTokens";
 import { linkLikeTokens } from "../../src/theme/tokens";
@@ -24,6 +25,7 @@ describe("テーマ内蔵PNG", () => {
 	it("全data URLが完全なPNGとして復号できる", () => {
 		const dataUrls = collectPngDataUrls([
 			linkLikeTokens,
+			questLiveMenuTokens,
 			schoolIdolStageTokens,
 			soundSettingsTokens,
 		]);

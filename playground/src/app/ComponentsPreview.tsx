@@ -12,6 +12,7 @@ import { useState } from "react";
 import { CommonControlsPreview } from "./CommonControlsPreview";
 import { CommonDialogPreview } from "./CommonDialogPreview";
 import { PreviewSection } from "./PreviewSection";
+import { QuestLiveMenuPreview } from "./QuestLiveMenuPreview";
 import { SchoolIdolStagePreview } from "./SchoolIdolStagePreview";
 import { SoundSettingsPreview } from "./SoundSettingsPreview";
 
@@ -46,6 +47,7 @@ export function ComponentsPreview() {
 					<SoundSettingsPreview />
 				</PreviewSection>
 				<PreviewSection title="School Idol Stage">
+					<QuestLiveMenuPreview />
 					<SchoolIdolStagePreview />
 				</PreviewSection>
 			</Stack>

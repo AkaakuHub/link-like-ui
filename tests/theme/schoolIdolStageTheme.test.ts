@@ -20,8 +20,18 @@ describe("5.1.0スクステUIテーマ", () => {
 				width: unityToCssLength(528),
 				height: unityToCssLength(122),
 				fontSize: unityToCssLength(40),
+				padding: `0 0 ${unityToCssLength(18)}`,
 			}),
 		);
+		expect(
+			schoolIdolStageComponentOverrides.MuiButton.styleOverrides.root.variants,
+		).toContainEqual({
+			props: { size: "small" },
+			style: {
+				width: unityToCssLength(380),
+				minWidth: unityToCssLength(380),
+			},
+		});
 		expect(
 			schoolIdolStageComponentOverrides.MuiButton.styleOverrides.root[
 				"&::before"

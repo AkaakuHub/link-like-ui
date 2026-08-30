@@ -11,6 +11,8 @@ export const schoolIdolStageTokens = {
 		width: unityToCssLength(528),
 		height: unityToCssLength(122),
 		fontSize: unityToCssLength(40),
+		labelBottomPadding: unityToCssLength(18),
+		compactWidth: unityToCssLength(380),
 		borderWidth: `${unityToCssLength(28)} ${unityToCssLength(28)} ${unityToCssLength(40)} ${unityToCssLength(28)}`,
 		borderSlice: "28 28 40 28 fill",
 		disabledBorderWidth: unityToCssLength(16),

@@ -6,11 +6,13 @@ describe("theme libraryの公開API", () => {
 	it("package rootとtheme entryは対象UI系統のthemeだけを公開する", () => {
 		expect(Object.keys(packageExports)).toEqual([
 			"linkLikeTheme",
+			"questLiveMenuTheme",
 			"schoolIdolStageTheme",
 			"soundSettingsTheme",
 		]);
 		expect(Object.keys(themeExports)).toEqual([
 			"linkLikeTheme",
+			"questLiveMenuTheme",
 			"schoolIdolStageTheme",
 			"soundSettingsTheme",
 		]);

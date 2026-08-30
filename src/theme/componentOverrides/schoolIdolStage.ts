@@ -17,7 +17,7 @@ export const schoolIdolStageComponentOverrides = {
 				width: schoolIdolStageTokens.button.width,
 				minWidth: schoolIdolStageTokens.button.width,
 				height: schoolIdolStageTokens.button.height,
-				padding: 0,
+				padding: `0 0 ${schoolIdolStageTokens.button.labelBottomPadding}`,
 				border: 0,
 				borderRadius: 0,
 				background: "transparent",
@@ -63,6 +63,13 @@ export const schoolIdolStageComponentOverrides = {
 					},
 				},
 				variants: [
+					{
+						props: { size: "small" },
+						style: {
+							width: schoolIdolStageTokens.button.compactWidth,
+							minWidth: schoolIdolStageTokens.button.compactWidth,
+						},
+					},
 					{
 						props: { color: "secondary", variant: "contained" },
 						style: {
