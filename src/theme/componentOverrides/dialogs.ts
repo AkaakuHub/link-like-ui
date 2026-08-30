@@ -9,6 +9,7 @@ import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
 import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
 import { rhythmGameGrandPrixResetTokens } from "../rhythmGameGrandPrixResetTokens";
 import { rhythmGameGrandPrixSafetyTokens } from "../rhythmGameGrandPrixSafetyTokens";
+import { rhythmGameGrowEvolutionTokens } from "../rhythmGameGrowEvolutionTokens";
 import { rhythmGameGrowLimitBreakTokens } from "../rhythmGameGrowLimitBreakTokens";
 import { rhythmGameGrowSkillLevelTokens } from "../rhythmGameGrowSkillLevelTokens";
 import { rhythmGameGrowSkipConfirmTokens } from "../rhythmGameGrowSkipConfirmTokens";
@@ -526,6 +527,36 @@ function createRhythmGameGrowStyleLevelPaperStyle(open: boolean): CSSObject {
 	};
 }
 
+function createRhythmGameGrowEvolutionPaperStyle(open: boolean): CSSObject {
+	const tokens = rhythmGameGrowEvolutionTokens;
+	const animation = rhythmGameGrowSkillLevelTokens.animation;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		display: "flex",
+		flexDirection: "column",
+		width: tokens.popup.width,
+		height: "auto",
+		maxWidth: "none",
+		maxHeight: "none",
+		margin: 0,
+		padding: 0,
+		rowGap: 0,
+		borderRadius: tokens.popup.borderRadius,
+		background: tokens.popup.background,
+		boxShadow: tokens.popup.shadow,
+		overflow: "hidden",
+		animation: `${open ? "rhythmStaminaSiscaDialogOpen" : "rhythmStaminaSiscaDialogClose"} ${
+			(open ? animation.scaleOpenSeconds : animation.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmStaminaSiscaDialogOpen":
+			rhythmStaminaSiscaDialogOpenKeyframes,
+		"@keyframes rhythmStaminaSiscaDialogClose":
+			rhythmStaminaSiscaDialogCloseKeyframes,
+		"&::before": { display: "none" },
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -709,18 +740,24 @@ export const dialogOverrides = {
 					};
 				}
 				const commonStyle = createDialogPaperStyle(ownerState.open);
-				return ownerState.maxWidth === "md"
-					? {
-							...commonStyle,
-							width: soundSettingsTokens.dialog.width,
-							height: soundSettingsTokens.dialog.height,
-							maxWidth: "none",
-							maxHeight: "none",
-							paddingTop: 0,
-							rowGap: 0,
-							overflow: "visible",
-						}
-					: commonStyle;
+				const paperStyle =
+					ownerState.maxWidth === "md"
+						? {
+								...commonStyle,
+								width: soundSettingsTokens.dialog.width,
+								height: soundSettingsTokens.dialog.height,
+								maxWidth: "none",
+								maxHeight: "none",
+								paddingTop: 0,
+								rowGap: 0,
+								overflow: "visible",
+							}
+						: commonStyle;
+				return {
+					...paperStyle,
+					'&:has(> .MuiDialogContent-root > [aria-label="特訓パラメータ"])':
+						createRhythmGameGrowEvolutionPaperStyle(ownerState.open),
+				};
 			},
 		},
 	},
