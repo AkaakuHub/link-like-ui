@@ -29,6 +29,8 @@ describe("5.1.0共通UIテーマ", () => {
 		);
 		expect(linkLikeTheme.transitions.duration.shortest).toBe(100);
 		expectUnityLength(linkLikeTokens.popup.width, 1008);
+		expectUnityLength(linkLikeTokens.popup.layoutTopPadding, 20);
+		expectUnityLength(linkLikeTokens.popup.layoutGap, 40);
 		expect(linkLikeTokens.popup.backgroundImage).toContain(
 			"data:image/png;base64",
 		);

@@ -72,6 +72,8 @@ export const dialogOverrides = {
 				width: linkLikeTokens.popup.width,
 				maxWidth: `calc(100% - ${linkLikeTokens.popup.viewportGap})`,
 				margin: 0,
+				paddingTop: linkLikeTokens.popup.layoutTopPadding,
+				rowGap: linkLikeTokens.popup.layoutGap,
 				borderRadius: 0,
 				background: "transparent",
 				boxShadow: "none",

@@ -84,6 +84,8 @@ export const linkLikeTokens = {
 	popup: {
 		width: px(1008),
 		viewportGap: px(72),
+		layoutTopPadding: px(20),
+		layoutGap: px(40),
 		backgroundImage: commonPopupImage,
 		backgroundBorderTop: px(136),
 		backgroundBorderBottom: px(88),
