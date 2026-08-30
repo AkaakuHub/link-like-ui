@@ -56,6 +56,7 @@ import { RhythmGameStaminaListPreview } from "./RhythmGameStaminaListPreview";
 import { SchoolIdolStagePreview } from "./SchoolIdolStagePreview";
 import { SchoolIdolStageLearningUnreleasedPreview } from "./SchoolIdolStageLearningUnreleasedPreview";
 import { SchoolIdolStageLearningLiveUnopenedPreview } from "./SchoolIdolStageLearningLiveUnopenedPreview";
+import { SchoolIdolStageLearningSortPreview } from "./SchoolIdolStageLearningSortPreview";
 import { SoundSettingsPreview } from "./SoundSettingsPreview";
 
 export function ComponentsPreview() {
@@ -93,6 +94,7 @@ export function ComponentsPreview() {
 				<PreviewSection title="School Idol Stage">
 					<QuestLiveMenuPreview />
 					<SchoolIdolStageLearningLiveUnopenedPreview />
+					<SchoolIdolStageLearningSortPreview />
 					<SchoolIdolStageLearningUnreleasedPreview />
 					<SchoolIdolStagePreview />
 				</PreviewSection>
