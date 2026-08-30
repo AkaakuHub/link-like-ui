@@ -1,40 +1,17 @@
-import type { Components, Theme } from "@mui/material/styles";
+import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import { createQuestLiveGaugeMask } from "../questLiveGauge";
 import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { schoolIdolStageTokens } from "../schoolIdolStageTokens";
 import { linkLikeTokens } from "../tokens";
-import { createDialogPaperStyle } from "./dialogs";
 
-export const questLiveMenuOverrides = {
-	MuiDialog: {
-		defaultProps: {
-			maxWidth: false,
-			slotProps: {
-				paper: {
-					sx: {
-						width: questLiveMenuTokens.dialog.width,
-						height: questLiveMenuTokens.dialog.height,
-						maxWidth: "none",
-						maxHeight: "none",
-						paddingTop: 0,
-						rowGap: 0,
-						overflow: "visible",
-					},
-				},
-			},
-		},
-		styleOverrides: {
-			paper: ({ ownerState }) =>
-				createDialogPaperStyle(ownerState.open, {
-					borderWidth: questLiveMenuTokens.dialog.backgroundBorderWidth,
-					image: questLiveMenuTokens.dialog.backgroundImage,
-					slice: questLiveMenuTokens.dialog.backgroundSlice,
-				}),
-		},
-	},
+const withinQuestLiveMenu = (style: CSSObject): CSSObject => ({
+	".MuiDialog-paperWidthLg &": style,
+});
+
+export const questLiveMenuOverrides: Components<Theme> = {
 	MuiDialogTitle: {
 		styleOverrides: {
-			root: {
+			root: withinQuestLiveMenu({
 				position: "absolute",
 				zIndex: 1,
 				top: questLiveMenuTokens.title.top,
@@ -46,12 +23,12 @@ export const questLiveMenuOverrides = {
 				fontSize: questLiveMenuTokens.title.fontSize,
 				fontFamily: schoolIdolStageTokens.button.fontFamily,
 				fontWeight: schoolIdolStageTokens.button.fontWeight,
-			},
+			}),
 		},
 	},
 	MuiDialogContent: {
 		styleOverrides: {
-			root: {
+			root: withinQuestLiveMenu({
 				position: "absolute",
 				inset: 0,
 				width: "100%",
@@ -108,12 +85,12 @@ export const questLiveMenuOverrides = {
 					fontFamily: schoolIdolStageTokens.button.fontFamily,
 					fontWeight: schoolIdolStageTokens.button.fontWeight,
 				},
-			},
+			}),
 		},
 	},
 	MuiCard: {
 		styleOverrides: {
-			root: {
+			root: withinQuestLiveMenu({
 				position: "absolute",
 				top: questLiveMenuTokens.heart.top,
 				left: questLiveMenuTokens.heart.left,
@@ -161,30 +138,23 @@ export const questLiveMenuOverrides = {
 					height: questLiveMenuTokens.heart.bonus.height,
 					fontSize: questLiveMenuTokens.heart.bonus.fontSize,
 				},
-			},
+			}),
 		},
 	},
 	MuiList: {
-		defaultProps: {
-			disablePadding: true,
-		},
 		styleOverrides: {
-			root: {
+			root: withinQuestLiveMenu({
 				position: "absolute",
 				inset: 0,
 				width: "100%",
 				height: "100%",
 				padding: 0,
-			},
+			}),
 		},
 	},
 	MuiListItem: {
-		defaultProps: {
-			disableGutters: true,
-			disablePadding: true,
-		},
 		styleOverrides: {
-			root: {
+			root: withinQuestLiveMenu({
 				position: "absolute",
 				padding: 0,
 				backgroundPosition: "center",
@@ -292,14 +262,10 @@ export const questLiveMenuOverrides = {
 						fontSize: questLiveMenuTokens.gauges.ap.valueFontSize,
 					},
 				},
-			},
+			}),
 		},
 	},
 	MuiCircularProgress: {
-		defaultProps: {
-			size: "100%",
-			variant: "determinate",
-		},
 		styleOverrides: {
 			root: ({ ownerState }) => {
 				const min = ownerState.min ?? 0;
@@ -308,7 +274,7 @@ export const questLiveMenuOverrides = {
 					min,
 					ownerState.max ?? 100,
 				);
-				return {
+				return withinQuestLiveMenu({
 					position: "absolute",
 					zIndex: 1,
 					inset: 0,
@@ -326,13 +292,13 @@ export const questLiveMenuOverrides = {
 						maskImage: mask,
 						WebkitMaskImage: mask,
 					},
-				};
+				});
 			},
 		},
 	},
 	MuiDialogActions: {
 		styleOverrides: {
-			root: {
+			root: withinQuestLiveMenu({
 				position: "absolute",
 				top: questLiveMenuTokens.actions.top,
 				left: questLiveMenuTokens.actions.left,
@@ -345,7 +311,7 @@ export const questLiveMenuOverrides = {
 				justifyContent: "flex-start",
 				gap: questLiveMenuTokens.actions.gap,
 				padding: 0,
-			},
+			}),
 		},
 	},
-} satisfies Components<Theme>;
+};

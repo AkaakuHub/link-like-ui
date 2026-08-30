@@ -1,17 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { questLiveMenuOverrides } from "../../src/theme/componentOverrides/questLiveMenu";
-import { questLiveMenuTheme } from "../../src/theme/createQuestLiveMenuTheme";
 import { createQuestLiveGaugeMask } from "../../src/theme/questLiveGauge";
 import { questLiveMenuTokens } from "../../src/theme/questLiveMenuTokens";
 import { unityToCssLength } from "../../src/theme/scale";
 
 describe("5.1.0スクステ一時停止メニューテーマ", () => {
 	it("Prefabのroot、区切り線、Button配置をMUIへ変換する", () => {
-		expect(
-			questLiveMenuTheme.components?.MuiDialog?.defaultProps,
-		).toMatchObject({
-			maxWidth: false,
-		});
 		expect(questLiveMenuTokens.dialog).toMatchObject({
 			width: unityToCssLength(1058),
 			height: unityToCssLength(1518),
@@ -33,9 +26,7 @@ describe("5.1.0スクステ一時停止メニューテーマ", () => {
 			settingsTop: unityToCssLength(747),
 			settingsLeft: unityToCssLength(339),
 		});
-		expect(
-			questLiveMenuOverrides.MuiDialogActions.styleOverrides.root,
-		).toMatchObject({
+		expect(questLiveMenuTokens.actions).toMatchObject({
 			top: unityToCssLength(999.1500854492188),
 			left: unityToCssLength(265),
 			width: unityToCssLength(528),

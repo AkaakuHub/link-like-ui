@@ -9,19 +9,17 @@ import {
 	DialogTitle,
 	List,
 	ListItem,
-	ThemeProvider,
 	Typography,
 } from "@mui/material";
 import { useState } from "react";
-import { questLiveMenuTheme } from "../../../src";
 
 export function QuestLiveMenuPreview() {
 	const [open, setOpen] = useState(false);
 
 	return (
-		<ThemeProvider theme={questLiveMenuTheme}>
+		<>
 			<Button onClick={() => setOpen(true)}>一時停止メニューを開く</Button>
-			<Dialog onClose={() => setOpen(false)} open={open}>
+			<Dialog maxWidth="lg" onClose={() => setOpen(false)} open={open}>
 				<DialogTitle>一時停止</DialogTitle>
 				<DialogContent>
 					<Card>
@@ -29,37 +27,37 @@ export function QuestLiveMenuPreview() {
 						<Typography>298</Typography>
 						<Typography>×1.00</Typography>
 					</Card>
-					<List>
-						<ListItem>
-							<CircularProgress aria-label="メンタル" value={100} />
+					<List disablePadding>
+						<ListItem disableGutters disablePadding>
+							<CircularProgress aria-label="メンタル" size="100%" value={100} variant="determinate" />
 							<Typography>298</Typography>
 							<Typography>298</Typography>
 						</ListItem>
-						<ListItem>
-							<CircularProgress aria-label="ボルテージ" value={70} />
+						<ListItem disableGutters disablePadding>
+							<CircularProgress aria-label="ボルテージ" size="100%" value={70} variant="determinate" />
 							<Typography>10</Typography>
 						</ListItem>
-						<ListItem>
-							<CircularProgress aria-label="AP第1層" value={100} />
-							<CircularProgress aria-label="AP第2層" value={20} />
+						<ListItem disableGutters disablePadding>
+							<CircularProgress aria-label="AP第1層" size="100%" value={100} variant="determinate" />
+							<CircularProgress aria-label="AP第2層" size="100%" value={20} variant="determinate" />
 							<Typography>12</Typography>
 						</ListItem>
 					</List>
-					<ButtonGroup>
+					<ButtonGroup variant="text">
 						<Button size="small">カード確認</Button>
 						<Button size="small">詳細・ヒント</Button>
 					</ButtonGroup>
-					<Button size="small">設定</Button>
+					<Button size="small" variant="text">設定</Button>
 					<Typography>現在の挑戦：1回目</Typography>
 				</DialogContent>
 				<DialogActions>
-					<Button>リトライ</Button>
-					<Button color="error">リタイア</Button>
-					<Button color="secondary" onClick={() => setOpen(false)}>
+					<Button variant="text">リトライ</Button>
+					<Button color="error" variant="text">リタイア</Button>
+					<Button color="secondary" onClick={() => setOpen(false)} variant="text">
 						ライブに戻る
 					</Button>
 				</DialogActions>
 			</Dialog>
-		</ThemeProvider>
+		</>
 	);
 }

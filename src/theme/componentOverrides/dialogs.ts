@@ -3,6 +3,7 @@ import {
 	createDialogOpacityKeyframes,
 	createDialogScaleKeyframes,
 } from "../dialogAnimation";
+import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
@@ -60,7 +61,7 @@ type DialogPaperBackground = {
 	slice: number | string;
 };
 
-export function createDialogPaperStyle(
+function createDialogPaperStyle(
 	open: boolean,
 	background: DialogPaperBackground = {
 		borderWidth: `${linkLikeTokens.popup.backgroundBorderTop} 0 ${linkLikeTokens.popup.backgroundBorderBottom}`,
@@ -188,6 +189,22 @@ export const dialogOverrides = {
 			paper: ({ ownerState }) => {
 				if (ownerState.maxWidth === "xl") {
 					return createRhythmGameOptionPaperStyle(ownerState.open);
+				}
+				if (ownerState.maxWidth === "lg") {
+					return {
+						...createDialogPaperStyle(ownerState.open, {
+							borderWidth: questLiveMenuTokens.dialog.backgroundBorderWidth,
+							image: questLiveMenuTokens.dialog.backgroundImage,
+							slice: questLiveMenuTokens.dialog.backgroundSlice,
+						}),
+						width: questLiveMenuTokens.dialog.width,
+						height: questLiveMenuTokens.dialog.height,
+						maxWidth: "none",
+						maxHeight: "none",
+						paddingTop: 0,
+						rowGap: 0,
+						overflow: "visible",
+					};
 				}
 				const commonStyle = createDialogPaperStyle(ownerState.open);
 				return ownerState.maxWidth === "sm"
