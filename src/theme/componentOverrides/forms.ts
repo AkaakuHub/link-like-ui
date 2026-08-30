@@ -247,6 +247,7 @@ export const formOverrides = {
 			thumb: {
 				width: linkLikeTokens.switch.thumbSize,
 				height: linkLikeTokens.switch.thumbSize,
+				border: 0,
 				borderRadius: linkLikeTokens.switch.radius,
 				boxShadow: "none",
 			},

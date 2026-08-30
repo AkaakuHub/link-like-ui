@@ -299,6 +299,7 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.switch.transitionEasing).toBe(
 			"cubic-bezier(0.3333333333333333, 0.6666666666666666, 0.6666666666666666, 1)",
 		);
+		expect(formOverrides.MuiSwitch.styleOverrides.thumb.border).toBe(0);
 	});
 
 	it("Header AlertをMUI Snackbarへ割り当てる", () => {
