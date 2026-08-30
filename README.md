@@ -32,6 +32,8 @@ package rootまたは`link-like-ui/theme`の読込時に、APKと同一のNotoSa
 | `<Radio size="small">` | 50×50の設定画面RadioButton |
 | `<Tabs>` | 120px高のCommonTabButton |
 | `<Tabs variant="fullWidth">` | 82px高のcompact CommonTabButton |
+| `<Slider>` | 12px track・76×64 handleのCommonSliderView |
+| `<Slider size="small">` | 30px track・76×48 handleのサウンド設定Slider |
 | `<Pagination>` | 20×20のHelp用CommonCarouselIndicator |
 | `<Pagination size="small">` | 16×16のHome時計用CommonCarouselIndicator |
 

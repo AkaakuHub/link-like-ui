@@ -28,6 +28,10 @@ import {
 	commonSliderTrackImage,
 } from "./sliderImages";
 import {
+	soundSliderRailImage,
+	soundSliderTrackImage,
+} from "./soundSliderImages";
+import {
 	commonTabDisabledImage,
 	commonTabDividerImage,
 	commonTabOffImage,
@@ -170,6 +174,14 @@ export const linkLikeTokens = {
 		thumbImage: commonSliderThumbImage,
 		disabledThumbImage: commonSliderDisabledThumbImage,
 		disabledThumbOpacity: 128 / 255,
+		smallRootHeight: px(64),
+		smallTrackHeight: px(30),
+		smallVerticalPadding: px((64 - 30) / 2),
+		smallSpriteBorder: px(15),
+		smallSpriteSlice: "0 15 0 15 fill",
+		smallRailImage: soundSliderRailImage,
+		smallTrackImage: soundSliderTrackImage,
+		smallThumbHeight: px(48),
 		labelWidth: px(212),
 		labelHeight: px(64),
 		valueWidth: px(104),

@@ -95,6 +95,30 @@ export const actionOverrides = {
 				"&:not(.Mui-disabled):focus-within .MuiSlider-thumb": {
 					filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
 				},
+				variants: [
+					{
+						props: { size: "small" },
+						style: {
+							height: linkLikeTokens.slider.smallTrackHeight,
+							padding: `${linkLikeTokens.slider.smallVerticalPadding} 0`,
+							"& .MuiSlider-rail": {
+								height: linkLikeTokens.slider.smallTrackHeight,
+								borderWidth: `0 ${linkLikeTokens.slider.smallSpriteBorder}`,
+								borderImageSource: linkLikeTokens.slider.smallRailImage,
+								borderImageSlice: linkLikeTokens.slider.smallSpriteSlice,
+							},
+							"& .MuiSlider-track": {
+								height: linkLikeTokens.slider.smallTrackHeight,
+								borderWidth: `0 ${linkLikeTokens.slider.smallSpriteBorder}`,
+								borderImageSource: linkLikeTokens.slider.smallTrackImage,
+								borderImageSlice: linkLikeTokens.slider.smallSpriteSlice,
+							},
+							"& .MuiSlider-thumb": {
+								height: linkLikeTokens.slider.smallThumbHeight,
+							},
+						},
+					},
+				],
 			},
 			rail: {
 				boxSizing: "border-box",

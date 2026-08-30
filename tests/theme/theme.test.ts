@@ -124,6 +124,18 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.slider.rootHeight, 88);
 		expectUnityLength(linkLikeTokens.slider.verticalPadding, (88 - 12) / 2);
 		expectUnityLength(linkLikeTokens.slider.spriteBorder, 7);
+		expectUnityLength(linkLikeTokens.slider.smallRootHeight, 64);
+		expectUnityLength(linkLikeTokens.slider.smallTrackHeight, 30);
+		expectUnityLength(linkLikeTokens.slider.smallVerticalPadding, 17);
+		expectUnityLength(linkLikeTokens.slider.smallSpriteBorder, 15);
+		expect(linkLikeTokens.slider.smallSpriteSlice).toBe("0 15 0 15 fill");
+		expect(linkLikeTokens.slider.smallRailImage).toContain(
+			"data:image/png;base64",
+		);
+		expect(linkLikeTokens.slider.smallTrackImage).toContain(
+			"data:image/png;base64",
+		);
+		expectUnityLength(linkLikeTokens.slider.smallThumbHeight, 48);
 		expect(linkLikeTokens.slider.spriteSlice).toBe("0 7 0 7 fill");
 		expect(linkLikeTokens.slider.railImage).toContain("data:image/png;base64");
 		expect(linkLikeTokens.slider.trackImage).toContain("data:image/png;base64");
