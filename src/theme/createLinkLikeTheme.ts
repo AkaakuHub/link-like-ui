@@ -11,6 +11,18 @@ const linkLikeThemeOptions = {
 			main: linkLikeTokens.color.primary,
 			contrastText: linkLikeTokens.color.white,
 		},
+		secondary: {
+			main: linkLikeTokens.color.secondary,
+			contrastText: linkLikeTokens.color.white,
+		},
+		success: {
+			main: linkLikeTokens.color.positive,
+			contrastText: linkLikeTokens.color.white,
+		},
+		error: {
+			main: linkLikeTokens.color.error,
+			contrastText: linkLikeTokens.color.white,
+		},
 		text: {
 			primary: linkLikeTokens.color.text,
 			secondary: linkLikeTokens.color.text,

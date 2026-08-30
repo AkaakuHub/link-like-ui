@@ -74,7 +74,7 @@ const withinLevelStepper = (style: CSSObject): CSSObject => ({
 		.join(", ")]: style,
 });
 
-const stepButtonStyle: CSSObject = {
+export const rhythmGameGrowStepButtonStyle: CSSObject = {
 	position: "absolute",
 	top: 0,
 	width: tokens.stepper.buttonSize,
@@ -396,7 +396,7 @@ export const rhythmGameGrowSkillLevelOverrides: Components<Theme> = {
 		styleOverrides: {
 			root: {
 				...withinLevelStepper({
-					...stepButtonStyle,
+					...rhythmGameGrowStepButtonStyle,
 					"&.Mui-disabled": {
 						filter: "brightness(68.62745%)",
 					},

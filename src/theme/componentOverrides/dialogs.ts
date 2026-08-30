@@ -9,6 +9,7 @@ import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
 import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
 import { rhythmGameGrandPrixResetTokens } from "../rhythmGameGrandPrixResetTokens";
 import { rhythmGameGrandPrixSafetyTokens } from "../rhythmGameGrandPrixSafetyTokens";
+import { rhythmGameGrowLimitBreakTokens } from "../rhythmGameGrowLimitBreakTokens";
 import { rhythmGameGrowSkillLevelTokens } from "../rhythmGameGrowSkillLevelTokens";
 import { rhythmGameGrowSkipConfirmTokens } from "../rhythmGameGrowSkipConfirmTokens";
 import { rhythmGameHintTokens } from "../rhythmGameHintTokens";
@@ -530,6 +531,16 @@ export const dialogOverrides = {
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (
+					!ownerState.fullWidth &&
+					ownerState.maxWidth === "sm" &&
+					ownerState.scroll === "paper"
+				) {
+					return createRhythmGameStaminaPaperStyle(
+						ownerState.open,
+						rhythmGameGrowLimitBreakTokens.popup.height,
+					);
+				}
 				if (
 					ownerState.fullWidth &&
 					ownerState.maxWidth === "md" &&

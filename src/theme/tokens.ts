@@ -50,6 +50,9 @@ export const linkLikeTokens = {
 	},
 	color: {
 		primary: "#7bb3fd",
+		secondary: "#696365",
+		positive: "#1ec4a7",
+		error: "#fd5b91",
 		text: "#5e6c75",
 		inputText: "#5e6d75",
 		manualText: "#000000",
