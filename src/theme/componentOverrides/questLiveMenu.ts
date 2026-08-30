@@ -5,7 +5,7 @@ import { schoolIdolStageTokens } from "../schoolIdolStageTokens";
 import { linkLikeTokens } from "../tokens";
 
 const withinQuestLiveMenu = (style: CSSObject): CSSObject => ({
-	".MuiDialog-paperWidthLg &": style,
+	".MuiDialog-paperWidthLg:not(.MuiDialog-paperFullWidth) &": style,
 });
 
 export const questLiveMenuOverrides: Components<Theme> = {

@@ -1,0 +1,72 @@
+export const rhythmGameConsumePointTokens = {
+	popup: {
+		width: 820,
+		height: 568,
+		borderRadius: 32,
+		background: "#ececef",
+		shadow: "0 0 12px 3px rgba(0, 0, 0, 0.301961)",
+	},
+	close: {
+		top: 37.379425048828125 - 35 * (1 - 0.5099999904632568),
+		right: 19.6099853515625,
+		size: 35,
+	},
+	description: {
+		containerTop: 122.84103393554688 - 114.31790161132812 / 2,
+		lineTop: [-5, 45],
+		height: 50,
+		fontSize: [30, 26],
+	},
+	selection: {
+		centerTop: 238.60000610351562,
+		height: 148.42210388183594,
+		pointLeft: 320,
+		pointTop: 193.60000610351562,
+		pointWidth: 180,
+		pointHeight: 90,
+		pointFontSize: 60,
+		buttonLeft: [61, 165, 531, 675],
+		buttonTop: [193.60000610351562, 196.60000610351562],
+		buttonWidth: [84, 124],
+		buttonHeight: 84,
+		buttonFontSize: 30,
+		iconSize: 45,
+	},
+	reward: {
+		containerTop: 284,
+		containerHeight: 124.58000183105469,
+		panelLeft: 410 - 8.358499526977539 - 313 / 2,
+		panelTop: 284 + 124.58000183105469 / 2 - 8.842399597167969 - 43 / 2,
+		panelWidth: 313,
+		panelHeight: 43,
+		panelRadius: 20,
+		labelLeft: 313 / 2 - 33.37901306152344 - (313 - 124.46389770507812) / 2,
+		labelWidth: 313 - 124.46389770507812,
+		valueLeft: 313 / 2 + 104.29692840576172 - (313 - 225.5561981201172) / 2,
+		valueWidth: 313 - 225.5561981201172,
+		fontSize: 26,
+		cautionTop:
+			284 +
+			124.58000183105469 / 2 +
+			43.432498931884766 -
+			(124.58000183105469 - 86.86509704589844) / 2,
+		cautionHeight: 124.58000183105469 - 86.86509704589844,
+		cautionFontSize: 20,
+	},
+	actions: {
+		containerTop: 368,
+		containerHeight: 200,
+		buttonLeft: 410 - 310 / 2,
+		buttonTop: 568 - 86.41462707519531 - 88 / 2,
+		buttonWidth: 310,
+		buttonHeight: 88,
+		fontSize: 30,
+		textStrokeWidth: 0.30000001192092896 * 0.800000011920929 * 5,
+	},
+	colors: {
+		text: "#ffffff",
+		dark: "#696365",
+		button: "#ece1d8",
+		positive: "#1dc4a7",
+	},
+} as const;
