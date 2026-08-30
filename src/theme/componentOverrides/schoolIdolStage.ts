@@ -22,7 +22,7 @@ export const schoolIdolStageComponentOverrides = {
 				borderRadius: 0,
 				background: "transparent",
 				boxShadow: "none",
-				color: linkLikeTokens.color.white,
+				color: linkLikeTokens.color.manualText,
 				fontFamily: schoolIdolStageTokens.button.fontFamily,
 				fontSize: schoolIdolStageTokens.button.fontSize,
 				fontWeight: schoolIdolStageTokens.button.fontWeight,
@@ -53,7 +53,7 @@ export const schoolIdolStageComponentOverrides = {
 				},
 				"&&.Mui-disabled": {
 					background: "transparent",
-					color: linkLikeTokens.color.white,
+					color: linkLikeTokens.color.manualText,
 					opacity: 1,
 					"&::before": {
 						borderWidth: schoolIdolStageTokens.button.disabledBorderWidth,

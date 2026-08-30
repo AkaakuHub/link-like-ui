@@ -52,6 +52,7 @@ export const linkLikeTokens = {
 		primary: "#7bb3fd",
 		text: "#5e6c75",
 		inputText: "#5e6d75",
+		manualText: "#000000",
 		content: "#f7f8f8",
 		disabledText: "#d7dbde",
 		selectionDisabledText: "#d0dfe8",
