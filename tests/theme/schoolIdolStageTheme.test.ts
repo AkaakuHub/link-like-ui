@@ -1,83 +1,49 @@
 import { describe, expect, it } from "vitest";
-import { schoolIdolStageComponentOverrides } from "../../src/theme/componentOverrides/schoolIdolStage";
-import { schoolIdolStageTheme } from "../../src/theme/createSchoolIdolStageTheme";
-import { unityToCssLength } from "../../src/theme/scale";
+import { actionOverrides } from "../../src/theme/componentOverrides/actions";
 import { schoolIdolStageTokens } from "../../src/theme/schoolIdolStageTokens";
 
 describe("5.1.0スクステUIテーマ", () => {
-	it("ポーズ画面の3色Buttonとdisabled状態をMUI colorへ割り当てる", () => {
-		expect(schoolIdolStageTheme.palette.primary.main).toBe("#efc949");
-		expect(schoolIdolStageTheme.palette.secondary.main).toBe("#49b3ef");
-		expect(schoolIdolStageTheme.palette.error.main).toBe("#ef6049");
-		expect(schoolIdolStageComponentOverrides.MuiButton.defaultProps).toEqual({
-			disableElevation: true,
-			variant: "contained",
-		});
-		expect(
-			schoolIdolStageComponentOverrides.MuiButton.styleOverrides.root,
-		).toEqual(
+	it("APK由来の3色Buttonとdisabled状態をMUI text variantへ割り当てる", () => {
+		const textVariant =
+			actionOverrides.MuiButton.styleOverrides.root.variants.find(
+				(variant) => variant.props.variant === "text",
+			);
+
+		expect(schoolIdolStageTokens.button).toEqual(
 			expect.objectContaining({
-				width: unityToCssLength(528),
-				height: unityToCssLength(122),
-				fontSize: unityToCssLength(40),
-				fontFamily: '"Rodin Pro EB", sans-serif',
-				fontWeight: 800,
-				padding: `0 0 ${unityToCssLength(18)}`,
+				primaryColor: "#efc949",
+				secondaryColor: "#49b3ef",
+				errorColor: "#ef6049",
+				disabledColor: "#d7dbdf",
 			}),
 		);
-		expect(
-			schoolIdolStageComponentOverrides.MuiButton.styleOverrides.root.variants,
-		).toContainEqual({
-			props: { size: "small" },
-			style: {
-				width: unityToCssLength(380),
-				minWidth: unityToCssLength(380),
-			},
-		});
-		expect(
-			schoolIdolStageComponentOverrides.MuiButton.styleOverrides.root[
-				"&::before"
-			],
-		).toEqual(
+		expect(textVariant?.style).toEqual(
 			expect.objectContaining({
-				borderWidth: schoolIdolStageTokens.button.borderWidth,
-				borderImageSource: schoolIdolStageTokens.button.primaryImage,
-				borderImageSlice: "28 28 40 28 fill",
-			}),
-		);
-		expect(
-			schoolIdolStageComponentOverrides.MuiButton.styleOverrides.root.variants,
-		).toContainEqual(
-			expect.objectContaining({
-				props: { color: "secondary", variant: "contained" },
-				style: expect.objectContaining({
+				width: schoolIdolStageTokens.button.width,
+				height: schoolIdolStageTokens.button.height,
+				fontFamily: schoolIdolStageTokens.button.fontFamily,
+				fontSize: schoolIdolStageTokens.button.fontSize,
+				fontWeight: schoolIdolStageTokens.button.fontWeight,
+				padding: `0 0 ${schoolIdolStageTokens.button.labelBottomPadding}`,
+				"&::before": {
+					borderWidth: schoolIdolStageTokens.button.borderWidth,
+					borderImageSource: schoolIdolStageTokens.button.primaryImage,
+					borderImageSlice: schoolIdolStageTokens.button.borderSlice,
+				},
+				"&.MuiButton-colorSecondary::before": {
+					borderImageSource: schoolIdolStageTokens.button.secondaryImage,
+				},
+				"&.MuiButton-colorError::before": {
+					borderImageSource: schoolIdolStageTokens.button.errorImage,
+				},
+				"&&.Mui-disabled": expect.objectContaining({
 					"&::before": {
-						borderImageSource: schoolIdolStageTokens.button.secondaryImage,
+						borderWidth: schoolIdolStageTokens.button.disabledBorderWidth,
+						borderImageSource: schoolIdolStageTokens.button.disabledImage,
+						borderImageSlice: schoolIdolStageTokens.button.disabledBorderSlice,
+						filter: "none",
 					},
 				}),
-			}),
-		);
-		expect(
-			schoolIdolStageComponentOverrides.MuiButton.styleOverrides.root.variants,
-		).toContainEqual(
-			expect.objectContaining({
-				props: { color: "error", variant: "contained" },
-				style: expect.objectContaining({
-					"&::before": {
-						borderImageSource: schoolIdolStageTokens.button.errorImage,
-					},
-				}),
-			}),
-		);
-		expect(
-			schoolIdolStageComponentOverrides.MuiButton.styleOverrides.root[
-				"&&.Mui-disabled"
-			]["&::before"],
-		).toEqual(
-			expect.objectContaining({
-				borderWidth: unityToCssLength(16),
-				borderImageSource: schoolIdolStageTokens.button.disabledImage,
-				borderImageSlice: "16 fill",
 			}),
 		);
 	});
