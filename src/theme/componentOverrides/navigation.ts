@@ -9,7 +9,9 @@ export const navigationOverrides = {
 		},
 		styleOverrides: {
 			root: {
+				width: linkLikeTokens.canvas.width,
 				height: linkLikeTokens.header.height,
+				marginInline: "auto",
 				backgroundColor: linkLikeTokens.color.white,
 				backgroundImage: "none",
 				color: linkLikeTokens.color.text,
@@ -86,8 +88,9 @@ export const navigationOverrides = {
 		styleOverrides: {
 			root: {
 				position: "relative",
-				width: "100%",
+				width: linkLikeTokens.canvas.width,
 				height: linkLikeTokens.footer.height,
+				marginInline: "auto",
 				borderStyle: "solid",
 				borderWidth: 0,
 				borderImageSource: linkLikeTokens.footer.backgroundImage,

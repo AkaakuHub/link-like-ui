@@ -13,6 +13,10 @@ function expectUnityLength(actual: unknown, unityPixels: number) {
 }
 
 describe("5.1.0共通UIテーマ", () => {
+	it("CanvasScalerの1080幅を共通画面部品へ公開する", () => {
+		expectUnityLength(linkLikeTokens.canvas.width, 1080);
+	});
+
 	it("PopupとButtonの公式値をMUI overrideへ公開する", () => {
 		expect(linkLikeTheme.typography.fontFamily).toBe(
 			'"Noto Sans JP", sans-serif',

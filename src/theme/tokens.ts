@@ -43,6 +43,9 @@ import {
 const px = (unityPixels: number) => unityToCssLength(unityPixels);
 
 export const linkLikeTokens = {
+	canvas: {
+		width: px(1080),
+	},
 	color: {
 		primary: "#7bb3fd",
 		text: "#5e6c75",
