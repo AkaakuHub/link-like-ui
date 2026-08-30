@@ -8,6 +8,7 @@ export const feedbackOverrides = {
 	MuiBadge: {
 		styleOverrides: {
 			badge: {
+				inset: `${linkLikeTokens.badge.inset} ${linkLikeTokens.badge.inset} auto auto`,
 				width: linkLikeTokens.badge.size,
 				minWidth: 0,
 				height: linkLikeTokens.badge.size,

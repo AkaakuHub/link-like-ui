@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { actionOverrides } from "../../src/theme/componentOverrides/actions";
 import { dialogOverrides } from "../../src/theme/componentOverrides/dialogs";
+import { feedbackOverrides } from "../../src/theme/componentOverrides/feedback";
 import { formOverrides } from "../../src/theme/componentOverrides/forms";
 import { foundationOverrides } from "../../src/theme/componentOverrides/foundation";
 import { navigationOverrides } from "../../src/theme/componentOverrides/navigation";
@@ -344,6 +345,10 @@ describe("5.1.0共通UIテーマ", () => {
 
 	it("共通通知BadgeをMUI Badgeへ割り当てる", () => {
 		expectUnityLength(linkLikeTokens.badge.size, 48);
+		expectUnityLength(linkLikeTokens.badge.inset, 16);
+		expect(feedbackOverrides.MuiBadge.styleOverrides.badge.inset).toBe(
+			`${linkLikeTokens.badge.inset} ${linkLikeTokens.badge.inset} auto auto`,
+		);
 		expectUnityLength(linkLikeTokens.badge.fontSize, 35);
 		expect(linkLikeTokens.badge.image).toContain("data:image/png;base64");
 	});
