@@ -110,6 +110,9 @@ export const rhythmGameOptionComponentOverrides = {
 		styleOverrides: {
 			root: {
 				padding: 0,
+				"&.RhythmGameOption-panel": {
+					paddingTop: 42,
+				},
 			},
 		},
 	},
@@ -138,6 +141,60 @@ export const rhythmGameOptionComponentOverrides = {
 				padding: 0,
 				position: "relative",
 				color: tokens.section.labelColor,
+				"&.RhythmGameOption-range": {
+					height: 182,
+					"&::after": {
+						content: '""',
+						position: "absolute",
+						left: `${(50 / tokens.popup.width) * 100}%`,
+						top: 66,
+						width: `${(960 / tokens.popup.width) * 100}%`,
+						height: 3,
+						background: tokens.section.lineColor,
+					},
+				},
+				"&.RhythmGameOption-toggle": {
+					height: 84,
+				},
+				"&.RhythmGameOption-note": {
+					height: 92,
+					padding: "0 60px",
+					whiteSpace: "pre-line",
+					fontSize: 26,
+				},
+				"& .RhythmGameOption-rangeControls": {
+					position: "absolute",
+					left: `${(90 / tokens.popup.width) * 100}%`,
+					top: 76,
+					width: `${(900 / tokens.popup.width) * 100}%`,
+					height: 100,
+					"& > .MuiButton-root": {
+						position: "absolute",
+						top: 15,
+						width: tokens.stepper.width,
+						minWidth: tokens.stepper.width,
+						height: tokens.stepper.height,
+						padding: 3,
+						border: 0,
+						borderRadius: 35,
+						background: "rgba(155, 145, 174, 0.6)",
+						boxShadow: "inset 0 0 0 3px #ffffff",
+						color: "#696365",
+						fontSize: 30,
+						"&::before": {
+							display: "none",
+						},
+						"&:nth-of-type(1)": { left: `${(131 / 900) * 100}%` },
+						"&:nth-of-type(2)": { left: `${(246 / 900) * 100}%` },
+						"&:nth-of-type(3)": { left: `${(554 / 900) * 100}%` },
+						"&:nth-of-type(4)": { left: `${(669 / 900) * 100}%` },
+					},
+					"& > .RhythmGameOption-value": {
+						top: 10,
+						left: `${(361 / 900) * 100}%`,
+						right: "auto",
+					},
+				},
 			},
 		},
 	},
@@ -151,6 +208,12 @@ export const rhythmGameOptionComponentOverrides = {
 				top: 35,
 				paddingRight: 16,
 				background: tokens.popup.bodyBackground,
+				".RhythmGameOption-range &": {
+					top: 16,
+				},
+				".RhythmGameOption-toggle &": {
+					top: 16,
+				},
 			},
 			primary: {
 				fontSize: tokens.section.labelFontSize,
@@ -211,6 +274,10 @@ export const rhythmGameOptionComponentOverrides = {
 				position: "absolute",
 				top: 28,
 				right: `${(91 / tokens.popup.width) * 100}%`,
+				".RhythmGameOption-toggle &": {
+					top: 8,
+					right: `${(72 / tokens.popup.width) * 100}%`,
+				},
 			},
 		},
 	},
