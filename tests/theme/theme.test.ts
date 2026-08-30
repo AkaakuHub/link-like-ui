@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { formOverrides } from "../../src/theme/componentOverrides/forms";
 import { linkLikeTheme } from "../../src/theme/createLinkLikeTheme";
 import {
 	createLoadingCircles,
@@ -200,7 +201,7 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.interaction.commonTogglePressEasing).toBe(
 			"cubic-bezier(0.3333333333333333, 0, 0.6666666666666666, 1)",
 		);
-		expect(linkLikeTokens.dropdown.shadowOpacity).toBe(62 / 255);
+		expect(formOverrides.MuiMenu.styleOverrides.paper.boxShadow).toBe("none");
 		expectUnityLength(linkLikeTokens.dropdown.checkSize, 20.440000534057617);
 		expectUnityLength(
 			linkLikeTokens.dropdown.checkRight,

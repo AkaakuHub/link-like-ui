@@ -333,7 +333,7 @@ export const formOverrides = {
 				width: linkLikeTokens.dropdown.menuWidth,
 				maxHeight: linkLikeTokens.dropdown.menuMaxHeight,
 				borderRadius: linkLikeTokens.dropdown.menuRadius,
-				boxShadow: `0 0 ${linkLikeTokens.dropdown.shadowFalloff} rgb(0 0 0 / ${linkLikeTokens.dropdown.shadowOpacity})`,
+				boxShadow: "none",
 			},
 			list: {
 				padding: 0,

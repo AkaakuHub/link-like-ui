@@ -274,8 +274,6 @@ export const linkLikeTokens = {
 		disabledImage: disabledSelectionImage,
 		disabledBorder: px(10),
 		disabledSlice: "10 fill",
-		shadowFalloff: px(45),
-		shadowOpacity: 62 / 255,
 	},
 	loading: {
 		rootSize: 0,
