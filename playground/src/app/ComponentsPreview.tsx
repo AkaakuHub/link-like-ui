@@ -15,6 +15,7 @@ import { CommonDialogPreview } from "./CommonDialogPreview";
 import { MusicSelectCampaignPreview } from "./MusicSelectCampaignPreview";
 import { MusicSelectEventListPreview } from "./MusicSelectEventListPreview";
 import { MusicSelectFilterPreview } from "./MusicSelectFilterPreview";
+import { MusicSelectLearningMusicPreview } from "./MusicSelectLearningMusicPreview";
 import { PreviewSection } from "./PreviewSection";
 import { QuestLiveMenuPreview } from "./QuestLiveMenuPreview";
 import { RhythmGameAutoConfigPreview } from "./RhythmGameAutoConfigPreview";
@@ -92,6 +93,7 @@ export function ComponentsPreview() {
 					<MusicSelectCampaignPreview />
 					<MusicSelectEventListPreview />
 					<MusicSelectFilterPreview />
+					<MusicSelectLearningMusicPreview />
 					<RhythmGameCommonItemIconPreview />
 					<RhythmGameGrowEvolutionPreview />
 					<RhythmGameGrowEvolutionResultPreview />
