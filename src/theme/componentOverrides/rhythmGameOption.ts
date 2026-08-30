@@ -1,4 +1,8 @@
 import type { Components, Theme } from "@mui/material/styles";
+import {
+	rhythmGameOptionCancelButtonImage,
+	rhythmGameOptionOkButtonImage,
+} from "../rhythmGameOptionImages";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 
 const tokens = rhythmGameOptionTokens;
@@ -178,6 +182,7 @@ export const rhythmGameOptionComponentOverrides = {
 						border: 0,
 						borderRadius: 35,
 						background: "rgba(155, 145, 174, 0.6)",
+						backgroundImage: "none",
 						boxShadow: "inset 0 0 0 3px #ffffff",
 						color: "#696365",
 						fontSize: 30,
@@ -331,10 +336,14 @@ export const rhythmGameOptionComponentOverrides = {
 				minWidth: tokens.button.width,
 				height: tokens.button.height,
 				padding: 5,
-				border: `3px solid ${tokens.button.frameColor}`,
-				borderRadius: 44,
-				background: tokens.button.okColor,
-				boxShadow: "inset 0 0 0 4px #ffffff",
+				border: 0,
+				borderRadius: 0,
+				backgroundColor: "transparent",
+				backgroundImage: rhythmGameOptionOkButtonImage,
+				backgroundPosition: "center",
+				backgroundRepeat: "no-repeat",
+				backgroundSize: "100% 100%",
+				boxShadow: "none",
 				color: "#ffffff",
 				fontSize: tokens.button.fontSize,
 				lineHeight: 1,
@@ -342,13 +351,20 @@ export const rhythmGameOptionComponentOverrides = {
 					display: "none",
 				},
 				"&:hover": {
-					background: tokens.button.okColor,
+					backgroundColor: "transparent",
+					backgroundImage: rhythmGameOptionOkButtonImage,
 				},
 				"&&.MuiButton-colorPrimary": {
-					background: tokens.button.okColor,
+					backgroundColor: "transparent",
+					backgroundImage: rhythmGameOptionOkButtonImage,
 				},
 				"&&.MuiButton-colorInherit": {
-					background: tokens.button.cancelColor,
+					backgroundColor: "transparent",
+					backgroundImage: rhythmGameOptionCancelButtonImage,
+					"&:hover": {
+						backgroundColor: "transparent",
+						backgroundImage: rhythmGameOptionCancelButtonImage,
+					},
 				},
 			},
 		},
