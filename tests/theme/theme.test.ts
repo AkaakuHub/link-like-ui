@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { actionOverrides } from "../../src/theme/componentOverrides/actions";
 import { formOverrides } from "../../src/theme/componentOverrides/forms";
 import { foundationOverrides } from "../../src/theme/componentOverrides/foundation";
+import { navigationOverrides } from "../../src/theme/componentOverrides/navigation";
 import { linkLikeTheme } from "../../src/theme/createLinkLikeTheme";
 import {
 	createLoadingCircles,
@@ -151,6 +152,16 @@ describe("5.1.0共通UIテーマ", () => {
 		expectUnityLength(linkLikeTokens.tab.compactOffHeight, 67);
 		expectUnityLength(linkLikeTokens.tab.compactOffTop, (82 - 67) / 2);
 		expectUnityLength(linkLikeTokens.tab.dividerWidth, 1);
+		expectUnityLength(linkLikeTokens.tab.betweenDividerWidth, 1 + 2);
+		expectUnityLength(linkLikeTokens.tab.betweenDividerRight, -2);
+		expect(
+			navigationOverrides.MuiTab.styleOverrides.root[
+				"&:not(:last-of-type)::after"
+			],
+		).toEqual({
+			right: linkLikeTokens.tab.betweenDividerRight,
+			width: linkLikeTokens.tab.betweenDividerWidth,
+		});
 		expect(linkLikeTokens.tab.compactOffImage).toContain(
 			"data:image/png;base64",
 		);

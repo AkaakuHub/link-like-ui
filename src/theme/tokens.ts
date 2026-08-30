@@ -176,6 +176,8 @@ export const linkLikeTokens = {
 		offSlice: "0 2 0 2 fill",
 		onImage: commonTabOnImage,
 		dividerWidth: px(1),
+		betweenDividerWidth: px(1 + 2),
+		betweenDividerRight: px(-2),
 		dividerHeight: px(100),
 		dividerBorder: px(4),
 		dividerImage: commonTabDividerImage,

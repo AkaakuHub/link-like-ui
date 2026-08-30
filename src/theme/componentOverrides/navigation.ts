@@ -272,6 +272,10 @@ export const navigationOverrides = {
 										borderImageSlice: linkLikeTokens.tab.compactDisabledSlice,
 									},
 								},
+								"&:not(:last-of-type)::after": {
+									right: 0,
+									width: linkLikeTokens.tab.dividerWidth,
+								},
 							},
 						},
 					},
@@ -322,6 +326,10 @@ export const navigationOverrides = {
 					borderImageWidth: 1,
 					transform: "translateY(-50%)",
 					pointerEvents: "none",
+				},
+				"&:not(:last-of-type)::after": {
+					right: linkLikeTokens.tab.betweenDividerRight,
+					width: linkLikeTokens.tab.betweenDividerWidth,
 				},
 				"&.Mui-selected": {
 					background: `${linkLikeTokens.tab.onImage} center / 100% 100% no-repeat`,
