@@ -200,10 +200,12 @@ export const navigationOverrides = {
 						props: { variant: "fullWidth" },
 						style: {
 							minHeight: linkLikeTokens.tab.compactHeight,
+							backgroundColor: "transparent",
 							"& .MuiTab-root": {
 								minWidth: linkLikeTokens.tab.compactItemWidth,
 								minHeight: linkLikeTokens.tab.compactHeight,
 								paddingInline: linkLikeTokens.tab.compactLabelHorizontalPadding,
+								paddingBlock: `0 ${linkLikeTokens.tab.compactLabelBottomPadding}`,
 								background: "transparent",
 								color: linkLikeTokens.color.white,
 								fontSize: linkLikeTokens.tab.compactFontSize,

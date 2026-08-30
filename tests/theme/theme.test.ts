@@ -103,6 +103,7 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.tab.dividerSlice).toBe("4 0 4 0 fill");
 		expectUnityLength(linkLikeTokens.tab.compactHeight, 82);
 		expectUnityLength(linkLikeTokens.tab.compactItemWidth, 150);
+		expectUnityLength(linkLikeTokens.tab.compactLabelBottomPadding, 16);
 		expectUnityLength(linkLikeTokens.tab.compactOffHeight, 67);
 		expectUnityLength(linkLikeTokens.tab.compactOffTop, (82 - 67) / 2);
 		expectUnityLength(linkLikeTokens.tab.dividerWidth, 1);

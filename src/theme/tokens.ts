@@ -145,6 +145,7 @@ export const linkLikeTokens = {
 		compactItemWidth: px(150),
 		compactFontSize: px(26),
 		compactLabelHorizontalPadding: px(8),
+		compactLabelBottomPadding: px(16),
 		compactOffHeight: px(67),
 		compactOffTop: px((82 - 67) / 2),
 		compactOffBorder: px(16),
