@@ -12,8 +12,12 @@ describe("PopupScaleAnimation", () => {
 		expect(Object.keys(keyframes)).toHaveLength(
 			0.2 * LINK_LIKE_UI_FRAME_RATE + 1,
 		);
-		expect(keyframes["0%"]).toEqual({ transform: "scale(0.2)" });
-		expect(keyframes["50%"]).toEqual({ transform: "scale(0.95)" });
+		expect(keyframes["0%"]).toEqual({
+			transform: "scale(0.20000000298023224)",
+		});
+		expect(keyframes["50%"]).toEqual({
+			transform: "scale(0.949999988079071)",
+		});
 		expect(keyframes["100%"]).toEqual({ transform: "scale(1)" });
 	});
 
@@ -25,7 +29,7 @@ describe("PopupScaleAnimation", () => {
 		);
 		expect(keyframes["0%"]).toEqual({ transform: "scale(1)" });
 		expect(keyframes["100%"]).toEqual({
-			transform: "scale(0.19999999999999996)",
+			transform: "scale(0.19999998807907104)",
 		});
 	});
 
@@ -47,6 +51,6 @@ describe("PopupScaleAnimation", () => {
 
 		expect(keyframes["0%"]).toEqual({ opacity: 1 });
 		expect(keyframes["100%"]).toEqual({ opacity: 0 });
-		expect(Object.values(keyframes)[3]?.opacity).toBeCloseTo(16 / 81, 15);
+		expect(Object.values(keyframes)[3]?.opacity).toBe(0.1975308656692505);
 	});
 });

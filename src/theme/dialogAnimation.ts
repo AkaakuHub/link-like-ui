@@ -3,8 +3,25 @@ export const LINK_LIKE_UI_FRAME_RATE = 60;
 type DialogScaleDirection = "open" | "close";
 type QuartEase = "in" | "out";
 
-const quartProgress = (ease: QuartEase, progress: number) =>
-	ease === "out" ? 1 - (1 - progress) ** 4 : progress ** 4;
+const multiplyFloat = (left: number, right: number) =>
+	Math.fround(left * right);
+
+const quartProgress = (ease: QuartEase, time: number, duration: number) => {
+	let progress = Math.fround(time / Math.fround(duration));
+	if (ease === "out") {
+		progress = Math.fround(progress - 1);
+		const fourthPower = multiplyFloat(
+			multiplyFloat(multiplyFloat(progress, progress), progress),
+			progress,
+		);
+		return Math.fround(-Math.fround(fourthPower - 1));
+	}
+
+	return multiplyFloat(
+		multiplyFloat(multiplyFloat(progress, progress), progress),
+		progress,
+	);
+};
 
 const dialogEase = (direction: DialogScaleDirection): QuartEase =>
 	direction === "open" ? "out" : "in";
@@ -20,10 +37,16 @@ export function createDialogScaleKeyframes(
 	const keyframes: Record<string, { transform: string }> = {};
 
 	for (let frame = 0; frame <= frameCount; frame += 1) {
-		const progress = frame / frameCount;
-		const scale =
-			startScale +
-			(endScale - startScale) * quartProgress(dialogEase(direction), progress);
+		const time = Math.fround(Math.fround(frame) / LINK_LIKE_UI_FRAME_RATE);
+		const progress = Math.fround(time / Math.fround(durationSeconds));
+		const change = Math.fround(Math.fround(endScale) - Math.fround(startScale));
+		const scale = Math.fround(
+			Math.fround(startScale) +
+				multiplyFloat(
+					change,
+					quartProgress(dialogEase(direction), time, durationSeconds),
+				),
+		);
 		keyframes[`${progress * 100}%`] = { transform: `scale(${scale})` };
 	}
 
@@ -41,10 +64,15 @@ export function createDialogOpacityKeyframes(
 	const keyframes: Record<string, { opacity: number }> = {};
 
 	for (let frame = 0; frame <= frameCount; frame += 1) {
-		const progress = frame / frameCount;
-		const opacity =
+		const time = Math.fround(Math.fround(frame) / LINK_LIKE_UI_FRAME_RATE);
+		const progress = Math.fround(time / Math.fround(durationSeconds));
+		const opacity = Math.fround(
 			startOpacity +
-			(endOpacity - startOpacity) * quartProgress(ease, progress);
+				multiplyFloat(
+					Math.fround(endOpacity - startOpacity),
+					quartProgress(ease, time, durationSeconds),
+				),
+		);
 		keyframes[`${progress * 100}%`] = { opacity };
 	}
 
