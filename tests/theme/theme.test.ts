@@ -281,6 +281,9 @@ describe("5.1.0共通UIテーマ", () => {
 			"cubic-bezier(0.3333333333333333, 0, 0.6666666666666666, 1)",
 		);
 		expect(formOverrides.MuiMenu.styleOverrides.paper.boxShadow).toBe("none");
+		expect(
+			formOverrides.MuiMenu.styleOverrides.paper["&::-webkit-scrollbar"],
+		).toEqual({ display: "none" });
 		expect(formOverrides.MuiMenu.defaultProps.transitionDuration).toBe(0);
 		expectUnityLength(linkLikeTokens.dropdown.checkSize, 20.440000534057617);
 		expectUnityLength(

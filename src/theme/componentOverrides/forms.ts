@@ -364,6 +364,10 @@ export const formOverrides = {
 				maxHeight: linkLikeTokens.dropdown.menuMaxHeight,
 				borderRadius: linkLikeTokens.dropdown.menuRadius,
 				boxShadow: "none",
+				scrollbarWidth: "none",
+				"&::-webkit-scrollbar": {
+					display: "none",
+				},
 			},
 			list: {
 				padding: 0,
