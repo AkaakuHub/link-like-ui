@@ -30,11 +30,32 @@ function SkipButton({ onClick }: { onClick: () => void }) {
 	);
 }
 
+function StillWithChangeAnimation() {
+	return (
+		<Box aria-label="特訓静止画演出">
+			<Box aria-label="特訓演出変更後">
+				<CardMedia aria-label="特訓演出変更後card" component="div" />
+				<Box aria-label="特訓演出overlay" data-color="white" data-layer="after" />
+				<Box aria-label="特訓演出overlay" data-color="black" data-layer="after" />
+				<Box aria-label="特訓演出sphere" data-effect="result-one" />
+				<Box aria-label="特訓演出sphere" data-effect="result-two" />
+			</Box>
+			<Box aria-label="特訓演出変更前">
+				<CardMedia aria-label="特訓演出変更前card" component="div" />
+				<Box aria-label="特訓演出overlay" data-color="white" data-layer="before" />
+				<Box aria-label="特訓演出overlay" data-color="black" data-layer="before" />
+			</Box>
+			<Box aria-label="特訓演出導入effect">
+				<Box aria-label="特訓演出sphere" data-effect="beginning" />
+				<Box aria-label="特訓演出sphere" data-effect="beginning-soft" />
+			</Box>
+		</Box>
+	);
+}
+
 export function RhythmGameGrowEvolutionAnimationPreview() {
 	const [previewState, setPreviewState] = useState<PreviewState>(null);
 	const close = () => setPreviewState(null);
-	const isStill =
-		previewState === "stillWithChange" || previewState === "stillWithoutChange";
 	const isMovie = previewState === "inToLoopMovie" || previewState === "loopMovie";
 
 	return (
@@ -50,7 +71,10 @@ export function RhythmGameGrowEvolutionAnimationPreview() {
 				<DialogContent>
 					<Box aria-label="特訓演出Canvas" data-animation-type={previewState ?? undefined}>
 						<Box aria-label="特訓演出Player">
-							{isStill && <CardMedia aria-label="特訓演出card" component="div" />}
+							{previewState === "stillWithChange" && <StillWithChangeAnimation />}
+							{previewState === "stillWithoutChange" && (
+								<CardMedia aria-label="特訓演出card" component="div" />
+							)}
 							{isMovie && <Box aria-label="特訓演出Movie" data-movie-ratio="ur" />}
 						</Box>
 						<SkipButton onClick={close} />

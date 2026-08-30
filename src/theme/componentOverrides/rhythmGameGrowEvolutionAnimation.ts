@@ -1,12 +1,21 @@
 import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import {
+	createEvolutionStillOpacityKeyframes,
+	createEvolutionStillScaleKeyframes,
+	evolutionStillCurves,
+} from "../rhythmGameGrowEvolutionAnimationCurves";
+import {
 	rhythmGameGrowEvolutionAnimationButtonDotImage,
 	rhythmGameGrowEvolutionAnimationButtonShineImage,
+	rhythmGameGrowEvolutionAnimationEffectBaseImage,
 	rhythmGameGrowEvolutionAnimationSkipIconImage,
+	rhythmGameGrowEvolutionAnimationSphereOneImage,
+	rhythmGameGrowEvolutionAnimationSphereTwoImage,
 } from "../rhythmGameGrowEvolutionAnimationImages";
 import { rhythmGameGrowEvolutionAnimationTokens } from "../rhythmGameGrowEvolutionAnimationTokens";
 
 const tokens = rhythmGameGrowEvolutionAnimationTokens;
+const stillAnimation = "5.166666507720947s linear forwards";
 const paperSelector =
 	'.MuiDialog-paper:has(> .MuiDialogContent-root > [aria-label="特訓演出Canvas"])';
 const withinDialog = (style: CSSObject): CSSObject => ({
@@ -61,6 +70,80 @@ export const rhythmGameGrowEvolutionAnimationOverrides: Components<Theme> = {
 						height: tokens.canvas.height,
 					},
 				},
+				'& [aria-label="特訓静止画演出"]': {
+					position: "absolute",
+					inset: 0,
+					overflow: "hidden",
+				},
+				'& [aria-label="特訓演出変更後"]': {
+					position: "absolute",
+					zIndex: 1,
+					inset: 0,
+					transformOrigin: "50% 50%",
+					animation: `evolutionAfterCardScale ${stillAnimation}`,
+				},
+				'& [aria-label="特訓演出変更前"]': {
+					position: "absolute",
+					zIndex: 2,
+					inset: 0,
+					animation: `evolutionBeforeCardOpacity ${stillAnimation}`,
+				},
+				'& [aria-label="特訓演出導入effect"]': {
+					position: "absolute",
+					zIndex: 3,
+					inset: 0,
+					pointerEvents: "none",
+				},
+				'& [aria-label="特訓演出overlay"]': {
+					position: "absolute",
+					left: 0,
+					top: -300,
+					width: tokens.canvas.playerWidth,
+					height: tokens.canvas.playerHeight + 600,
+					background: `${rhythmGameGrowEvolutionAnimationEffectBaseImage} center / 100% 100% no-repeat`,
+					opacity: 0,
+					pointerEvents: "none",
+					'&[data-color="white"][data-layer="before"]': {
+						animation: `evolutionBeforeWhiteOpacity ${stillAnimation}`,
+					},
+					'&[data-color="white"][data-layer="after"]': {
+						animation: `evolutionAfterWhiteOpacity ${stillAnimation}`,
+					},
+					'&[data-color="black"][data-layer="after"]': {
+						backgroundColor: tokens.colors.black,
+						backgroundBlendMode: "multiply",
+						animation: `evolutionAfterBlackOpacity ${stillAnimation}`,
+					},
+				},
+				'& [aria-label="特訓演出sphere"]': {
+					position: "absolute",
+					left: "50%",
+					top: "50%",
+					width: 500,
+					height: 500,
+					marginLeft: -250,
+					marginTop: -250,
+					background: `${rhythmGameGrowEvolutionAnimationSphereTwoImage} center / 100% 100% no-repeat`,
+					transformOrigin: "50% 50%",
+					pointerEvents: "none",
+					'&[data-effect="beginning"]': {
+						animation: `evolutionBeginningSphereScale ${stillAnimation}, evolutionBeginningSphereOpacity ${stillAnimation}`,
+					},
+					'&[data-effect="beginning-soft"]': {
+						width: 700,
+						height: 700,
+						marginLeft: -350,
+						marginTop: -350,
+						backgroundImage: rhythmGameGrowEvolutionAnimationSphereOneImage,
+						animation: `evolutionBeginningSphereScale ${stillAnimation}, evolutionBeginningSphereOpacity ${stillAnimation}`,
+					},
+					'&[data-effect="result-one"]': {
+						animation: `evolutionResultSphereOneScale ${stillAnimation}, evolutionResultSphereOneOpacity ${stillAnimation}`,
+					},
+					'&[data-effect="result-two"]': {
+						animation: `evolutionResultSphereTwoScale ${stillAnimation}, evolutionResultSphereTwoOpacity ${stillAnimation}`,
+					},
+				},
 				'& > [aria-label="特訓演出Canvas"] > [aria-label="特訓演出回転cover"]':
 					{
 						position: "absolute",
@@ -72,6 +155,50 @@ export const rhythmGameGrowEvolutionAnimationOverrides: Components<Theme> = {
 						transform: "translate(-50%, -50%)",
 						background: tokens.colors.black,
 					},
+				"@keyframes evolutionAfterCardScale":
+					createEvolutionStillScaleKeyframes(
+						evolutionStillCurves.afterCardScale,
+					),
+				"@keyframes evolutionBeforeCardOpacity":
+					createEvolutionStillOpacityKeyframes(
+						evolutionStillCurves.beforeCardOpacity,
+					),
+				"@keyframes evolutionBeforeWhiteOpacity":
+					createEvolutionStillOpacityKeyframes(
+						evolutionStillCurves.beforeWhiteOpacity,
+					),
+				"@keyframes evolutionAfterWhiteOpacity":
+					createEvolutionStillOpacityKeyframes(
+						evolutionStillCurves.afterWhiteOpacity,
+					),
+				"@keyframes evolutionAfterBlackOpacity":
+					createEvolutionStillOpacityKeyframes(
+						evolutionStillCurves.afterBlackOpacity,
+					),
+				"@keyframes evolutionBeginningSphereScale":
+					createEvolutionStillScaleKeyframes(
+						evolutionStillCurves.beginningSphereScale,
+					),
+				"@keyframes evolutionBeginningSphereOpacity":
+					createEvolutionStillOpacityKeyframes(
+						evolutionStillCurves.beginningSphereOpacity,
+					),
+				"@keyframes evolutionResultSphereOneScale":
+					createEvolutionStillScaleKeyframes(
+						evolutionStillCurves.resultSphereOneScale,
+					),
+				"@keyframes evolutionResultSphereOneOpacity":
+					createEvolutionStillOpacityKeyframes(
+						evolutionStillCurves.resultSphereOneOpacity,
+					),
+				"@keyframes evolutionResultSphereTwoScale":
+					createEvolutionStillScaleKeyframes(
+						evolutionStillCurves.resultSphereTwoScale,
+					),
+				"@keyframes evolutionResultSphereTwoOpacity":
+					createEvolutionStillOpacityKeyframes(
+						evolutionStillCurves.resultSphereTwoOpacity,
+					),
 			}),
 		},
 	},
