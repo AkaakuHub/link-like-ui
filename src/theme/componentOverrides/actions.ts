@@ -160,6 +160,8 @@ export const actionOverrides = {
 							},
 							"& .MuiSlider-track": {
 								height: linkLikeTokens.slider.smallTrackHeight,
+								borderStyle: "solid",
+								borderColor: "transparent",
 								borderWidth: `0 ${linkLikeTokens.slider.smallSpriteBorder}`,
 								borderImageSource: linkLikeTokens.slider.smallTrackImage,
 								borderImageSlice: linkLikeTokens.slider.smallSpriteSlice,

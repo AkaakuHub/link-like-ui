@@ -287,6 +287,7 @@ export const navigationOverrides = {
 		styleOverrides: {
 			root: {
 				position: "relative",
+				zIndex: 0,
 				minWidth: linkLikeTokens.tab.width,
 				minHeight: linkLikeTokens.tab.height,
 				padding: 0,
@@ -307,6 +308,7 @@ export const navigationOverrides = {
 					borderImageSlice: linkLikeTokens.tab.offSlice,
 					borderImageRepeat: "stretch",
 					borderImageWidth: 1,
+					zIndex: -1,
 					pointerEvents: "none",
 				},
 				"&::after": {
