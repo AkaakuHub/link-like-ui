@@ -67,6 +67,9 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(dialogOverrides.MuiDialogActions.styleOverrides.root.gap).toBe(
 			linkLikeTokens.popup.buttonGap,
 		);
+		expect(
+			dialogOverrides.MuiDialogActions.styleOverrides.root.alignItems,
+		).toBe("flex-start");
 		expect(dialogOverrides.MuiDialogActions.defaultProps.disableSpacing).toBe(
 			true,
 		);
