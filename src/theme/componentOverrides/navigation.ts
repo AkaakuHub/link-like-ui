@@ -33,7 +33,7 @@ export const navigationOverrides = {
 	},
 	MuiPagination: {
 		defaultProps: {
-			boundaryCount: 99,
+			boundaryCount: Number.MAX_SAFE_INTEGER,
 			hideNextButton: true,
 			hidePrevButton: true,
 			shape: "circular",

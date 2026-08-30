@@ -367,6 +367,9 @@ describe("5.1.0共通UIテーマ", () => {
 	});
 
 	it("CommonCarouselIndicatorをMUI Paginationへ割り当てる", () => {
+		expect(navigationOverrides.MuiPagination.defaultProps.boundaryCount).toBe(
+			Number.MAX_SAFE_INTEGER,
+		);
 		expectUnityLength(linkLikeTokens.carousel.size, 20);
 		expectUnityLength(linkLikeTokens.carousel.spacing, 20);
 		expectUnityLength(linkLikeTokens.carousel.smallSize, 16);
