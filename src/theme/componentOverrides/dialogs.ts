@@ -14,6 +14,7 @@ import { rhythmGameItemDescriptionTokens } from "../rhythmGameItemDescriptionTok
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
 import { rhythmGamePlayerRateTokens } from "../rhythmGamePlayerRateTokens";
+import { rhythmGameReceiveItemTokens } from "../rhythmGameReceiveItemTokens";
 import { rhythmGameStaminaListTokens } from "../rhythmGameStaminaListTokens";
 import { rhythmGameStaminaSiscaTokens } from "../rhythmGameStaminaSiscaTokens";
 import { rhythmGameTextPopupTokens } from "../rhythmGameTextPopupTokens";
@@ -497,6 +498,12 @@ export const dialogOverrides = {
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (ownerState.fullScreen && ownerState.maxWidth === "lg") {
+					return createRhythmGameStaminaPaperStyle(
+						ownerState.open,
+						rhythmGameReceiveItemTokens.popup.height,
+					);
+				}
 				if (ownerState.fullScreen && ownerState.maxWidth === "md") {
 					return createRhythmGameWebViewPaperStyle(ownerState.open);
 				}

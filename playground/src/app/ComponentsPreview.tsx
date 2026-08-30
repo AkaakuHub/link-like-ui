@@ -25,6 +25,7 @@ import { RhythmGameItemDescriptionPreview } from "./RhythmGameItemDescriptionPre
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
 import { RhythmGamePausePreview } from "./RhythmGamePausePreview";
 import { RhythmGamePlayerRatePreview } from "./RhythmGamePlayerRatePreview";
+import { RhythmGameReceiveItemPreview } from "./RhythmGameReceiveItemPreview";
 import { RhythmGameStaminaSiscaPreview } from "./RhythmGameStaminaSiscaPreview";
 import { RhythmGameTextPopupPreview } from "./RhythmGameTextPopupPreview";
 import { RhythmGameWebViewPreview } from "./RhythmGameWebViewPreview";
@@ -76,6 +77,7 @@ export function ComponentsPreview() {
 			<RhythmGameHintPreview />
 			<RhythmGameTextPopupPreview />
 			<RhythmGameWebViewPreview />
+			<RhythmGameReceiveItemPreview />
 					<RhythmGameGrandPrixSafetyPreview />
 					<RhythmGameGrandPrixResetPreview />
 					<RhythmGameGrandPrixCardUsagePreview />

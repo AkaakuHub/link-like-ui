@@ -18,6 +18,7 @@ import { rhythmGameItemDescriptionOverrides } from "./rhythmGameItemDescription"
 import { rhythmGameOptionComponentOverrides } from "./rhythmGameOption";
 import { rhythmGamePauseOverrides } from "./rhythmGamePause";
 import { rhythmGamePlayerRateOverrides } from "./rhythmGamePlayerRate";
+import { rhythmGameReceiveItemOverrides } from "./rhythmGameReceiveItem";
 import { rhythmGameStaminaListOverrides } from "./rhythmGameStaminaList";
 import { rhythmGameStaminaSiscaOverrides } from "./rhythmGameStaminaSisca";
 import { rhythmGameTextPopupOverrides } from "./rhythmGameTextPopup";
@@ -72,7 +73,7 @@ export const linkLikeComponentOverrides = deepmerge(
 				deepmerge(rhythmGamePlayerRateOverrides, rhythmGameHintOverrides),
 				rhythmGameTextPopupOverrides,
 			),
-			rhythmGameWebViewOverrides,
+			deepmerge(rhythmGameWebViewOverrides, rhythmGameReceiveItemOverrides),
 		),
 	),
 ) satisfies Components<Theme>;

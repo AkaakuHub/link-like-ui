@@ -11,6 +11,8 @@ const withinItemIcon = (style: CSSObject): CSSObject => ({
 const rootSize: CSSObject = {
 	boxSizing: "border-box",
 	position: "relative",
+	left: 0,
+	top: 0,
 	width: tokens.root.width,
 	height: tokens.root.height,
 	minWidth: tokens.root.width,
