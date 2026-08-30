@@ -17,6 +17,7 @@ import { rhythmGamePlayerRateTokens } from "../rhythmGamePlayerRateTokens";
 import { rhythmGameStaminaListTokens } from "../rhythmGameStaminaListTokens";
 import { rhythmGameStaminaSiscaTokens } from "../rhythmGameStaminaSiscaTokens";
 import { rhythmGameTextPopupTokens } from "../rhythmGameTextPopupTokens";
+import { rhythmGameWebViewTokens } from "../rhythmGameWebViewTokens";
 import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
 
@@ -318,6 +319,47 @@ function createRhythmGameTextPopupPaperStyle(open: boolean): CSSObject {
 	};
 }
 
+function createRhythmGameWebViewPaperStyle(open: boolean): CSSObject {
+	const tokens = rhythmGameWebViewTokens;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: `${tokens.popup.width}px !important`,
+		minWidth: tokens.popup.width,
+		height: `${tokens.popup.height}px !important`,
+		minHeight: tokens.popup.height,
+		maxWidth: "none !important",
+		maxHeight: "none !important",
+		margin: 0,
+		padding: 0,
+		border: 0,
+		borderRadius: 0,
+		background: "transparent",
+		boxShadow: "none",
+		overflow: "hidden",
+		zoom: `min(calc((100vw - 16px) / ${tokens.popup.width}px), calc((100vh - 16px) / ${tokens.popup.height}px), 1)`,
+		animation: `${open ? "rhythmGameOptionDialogOpen" : "rhythmGameOptionDialogClose"} ${
+			(open
+				? rhythmGameOptionTokens.popup.scaleOpenSeconds
+				: rhythmGameOptionTokens.popup.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmGameOptionDialogOpen": rhythmDialogOpenKeyframes,
+		"@keyframes rhythmGameOptionDialogClose": rhythmDialogCloseKeyframes,
+		"&::before": {
+			content: '""',
+			position: "absolute",
+			inset: 0,
+			boxSizing: "border-box",
+			borderStyle: "solid",
+			borderWidth: `${linkLikeTokens.popup.backgroundBorderTop} 0 ${linkLikeTokens.popup.backgroundBorderBottom}`,
+			borderImageSource: linkLikeTokens.popup.backgroundImage,
+			borderImageSlice: linkLikeTokens.popup.backgroundSlice,
+			borderImageRepeat: "stretch",
+			pointerEvents: "none",
+		},
+	};
+}
+
 function createRhythmGamePausePaperStyle(
 	open: boolean,
 	autoConfirmation: boolean,
@@ -455,6 +497,9 @@ export const dialogOverrides = {
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (ownerState.fullScreen && ownerState.maxWidth === "md") {
+					return createRhythmGameWebViewPaperStyle(ownerState.open);
+				}
 				if (
 					!ownerState.fullWidth &&
 					ownerState.maxWidth === "sm" &&
