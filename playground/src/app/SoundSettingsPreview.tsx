@@ -11,11 +11,9 @@ import {
 	Slider,
 	Tab,
 	Tabs,
-	ThemeProvider,
 	Typography,
 } from "@mui/material";
 import { useState } from "react";
-import { soundSettingsTheme } from "../../../src";
 
 const tabs = [
 	"システム",
@@ -38,7 +36,7 @@ function SoundRow({ dense = false, label }: SoundRowProps) {
 	const [value, setValue] = useState(50);
 
 	return (
-		<ListItem dense={dense}>
+		<ListItem dense={dense} disableGutters disablePadding>
 			<ListItemText primary={label} />
 			<Checkbox
 				checked={muted}
@@ -65,12 +63,12 @@ export function SoundSettingsPreview() {
 	const [tab, setTab] = useState(0);
 
 	return (
-		<ThemeProvider theme={soundSettingsTheme}>
+		<>
 			<Button onClick={() => setOpen(true)}>サウンド設定を開く</Button>
-			<Dialog onClose={() => setOpen(false)} open={open}>
+			<Dialog maxWidth="sm" onClose={() => setOpen(false)} open={open}>
 				<DialogTitle>サウンド設定</DialogTitle>
 				<DialogContent>
-					<List dense>
+					<List dense disablePadding>
 						<SoundRow dense label="マスター" />
 					</List>
 					<Tabs
@@ -82,7 +80,7 @@ export function SoundSettingsPreview() {
 							<Tab key={label} label={label} />
 						))}
 					</Tabs>
-					<List>
+					<List disablePadding>
 						{soundRows.map((label) => (
 							<SoundRow key={label} label={label} />
 						))}
@@ -95,6 +93,6 @@ export function SoundSettingsPreview() {
 					<Button onClick={() => setOpen(false)}>OK</Button>
 				</DialogActions>
 			</Dialog>
-		</ThemeProvider>
+		</>
 	);
 }

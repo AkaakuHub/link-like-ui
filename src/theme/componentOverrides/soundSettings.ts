@@ -1,29 +1,34 @@
-import type { Components, Theme } from "@mui/material/styles";
+import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
+import { createDialogPaperStyle } from "./dialogs";
 
-export const soundSettingsOverrides = {
+const withinSoundDialog = (style: CSSObject): CSSObject => ({
+	".MuiDialog-paperWidthSm &": style,
+});
+
+export const soundSettingsOverrides: Components<Theme> = {
 	MuiDialog: {
-		defaultProps: {
-			maxWidth: false,
-			slotProps: {
-				paper: {
-					sx: {
-						width: soundSettingsTokens.dialog.width,
-						height: soundSettingsTokens.dialog.height,
-						maxWidth: "none",
-						maxHeight: "none",
-						paddingTop: 0,
-						rowGap: 0,
-						overflow: "visible",
-					},
-				},
-			},
+		styleOverrides: {
+			paper: ({ ownerState }) => ({
+				...createDialogPaperStyle(ownerState.open),
+				...(ownerState.maxWidth === "sm"
+					? {
+							width: soundSettingsTokens.dialog.width,
+							height: soundSettingsTokens.dialog.height,
+							maxWidth: "none",
+							maxHeight: "none",
+							paddingTop: 0,
+							rowGap: 0,
+							overflow: "visible",
+						}
+					: {}),
+			}),
 		},
 	},
 	MuiDialogTitle: {
 		styleOverrides: {
-			root: {
+			root: withinSoundDialog({
 				position: "absolute",
 				zIndex: 1,
 				top: soundSettingsTokens.title.top,
@@ -33,12 +38,12 @@ export const soundSettingsOverrides = {
 				margin: 0,
 				color: linkLikeTokens.color.manualText,
 				fontSize: soundSettingsTokens.title.fontSize,
-			},
+			}),
 		},
 	},
 	MuiDialogContent: {
 		styleOverrides: {
-			root: {
+			root: withinSoundDialog({
 				position: "absolute",
 				inset: 0,
 				width: "100%",
@@ -92,21 +97,12 @@ export const soundSettingsOverrides = {
 						fontSize: soundSettingsTokens.tabs.withMeetsFontSize,
 					},
 				},
-			},
-		},
-	},
-	MuiList: {
-		defaultProps: {
-			disablePadding: true,
+			}),
 		},
 	},
 	MuiListItem: {
-		defaultProps: {
-			disableGutters: true,
-			disablePadding: true,
-		},
 		styleOverrides: {
-			root: {
+			root: withinSoundDialog({
 				position: "relative",
 				width: soundSettingsTokens.settings.rowWidth,
 				height: soundSettingsTokens.settings.rowHeight,
@@ -154,19 +150,19 @@ export const soundSettingsOverrides = {
 					fontSize: soundSettingsTokens.row.valueFontSize,
 					lineHeight: linkLikeTokens.typography.poppinsLineHeight,
 				},
-			},
+			}),
 		},
 	},
 	MuiListItemText: {
 		styleOverrides: {
-			root: {
+			root: withinSoundDialog({
 				position: "absolute",
 				left: soundSettingsTokens.row.titleLeft,
 				width: soundSettingsTokens.row.titleWidth,
 				height: soundSettingsTokens.row.titleHeight,
 				margin: 0,
-			},
-			primary: {
+			}),
+			primary: withinSoundDialog({
 				display: "flex",
 				alignItems: "center",
 				width: "100%",
@@ -175,12 +171,12 @@ export const soundSettingsOverrides = {
 				fontSize: soundSettingsTokens.row.titleFontSize,
 				fontWeight: 500,
 				lineHeight: linkLikeTokens.typography.notoSansLineHeight,
-			},
+			}),
 		},
 	},
 	MuiDialogActions: {
 		styleOverrides: {
-			root: {
+			root: withinSoundDialog({
 				position: "absolute",
 				zIndex: 1,
 				left: soundSettingsTokens.footer.left,
@@ -192,7 +188,7 @@ export const soundSettingsOverrides = {
 				alignItems: "center",
 				justifyContent: "center",
 				gap: soundSettingsTokens.footer.buttonGap,
-			},
+			}),
 		},
 	},
-} satisfies Components<Theme>;
+};

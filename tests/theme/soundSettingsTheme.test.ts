@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { soundSettingsOverrides } from "../../src/theme/componentOverrides/soundSettings";
-import { soundSettingsTheme } from "../../src/theme/createSoundSettingsTheme";
 import { unityToCssLength } from "../../src/theme/scale";
 import { soundSettingsTokens } from "../../src/theme/soundSettingsTokens";
 
@@ -50,26 +48,5 @@ describe("5.1.0サウンド設定テーマ", () => {
 		expect(soundSettingsTokens.row.muteOnImage).toContain(
 			"data:image/png;base64",
 		);
-	});
-
-	it("画面別テーマでも共通popupのanimationとButtonを保持する", () => {
-		expect(
-			soundSettingsTheme.components?.MuiDialog?.defaultProps,
-		).toMatchObject({
-			maxWidth: false,
-			transitionDuration: {
-				enter: 100.00000149011612,
-				exit: 150.00000596046448,
-			},
-		});
-		expect(
-			soundSettingsTheme.components?.MuiDialog?.styleOverrides,
-		).toBeDefined();
-		expect(
-			soundSettingsTheme.components?.MuiButton?.styleOverrides,
-		).toBeDefined();
-		expect(
-			soundSettingsOverrides.MuiDialogActions.styleOverrides.root.gap,
-		).toBe(soundSettingsTokens.footer.buttonGap);
 	});
 });

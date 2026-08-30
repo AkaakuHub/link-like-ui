@@ -1,12 +1,14 @@
 import type { Components, Theme } from "@mui/material/styles";
+import deepmerge from "@mui/utils/deepmerge";
 import { actionOverrides } from "./actions";
 import { dialogOverrides } from "./dialogs";
 import { feedbackOverrides } from "./feedback";
 import { formOverrides } from "./forms";
 import { foundationOverrides } from "./foundation";
 import { navigationOverrides } from "./navigation";
+import { soundSettingsOverrides } from "./soundSettings";
 
-export const linkLikeComponentOverrides = {
+const commonComponentOverrides = {
 	...foundationOverrides,
 	...actionOverrides,
 	...dialogOverrides,
@@ -14,3 +16,8 @@ export const linkLikeComponentOverrides = {
 	...navigationOverrides,
 	...feedbackOverrides,
 } satisfies Components<Theme>;
+
+export const linkLikeComponentOverrides = deepmerge(
+	commonComponentOverrides,
+	soundSettingsOverrides,
+) satisfies Components<Theme>;
