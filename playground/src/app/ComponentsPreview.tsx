@@ -16,6 +16,7 @@ import { PreviewSection } from "./PreviewSection";
 import { QuestLiveMenuPreview } from "./QuestLiveMenuPreview";
 import { RhythmGameAutoConfigPreview } from "./RhythmGameAutoConfigPreview";
 import { RhythmGameConsumePointPreview } from "./RhythmGameConsumePointPreview";
+import { RhythmGameGrandPrixCardUsagePreview } from "./RhythmGameGrandPrixCardUsagePreview";
 import { RhythmGameItemDescriptionPreview } from "./RhythmGameItemDescriptionPreview";
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
 import { RhythmGamePausePreview } from "./RhythmGamePausePreview";
@@ -63,6 +64,7 @@ export function ComponentsPreview() {
 					<SchoolIdolStagePreview />
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
+					<RhythmGameGrandPrixCardUsagePreview />
 					<RhythmGameAutoConfigPreview />
 					<RhythmGameConsumePointPreview />
 					<RhythmGameItemDescriptionPreview />

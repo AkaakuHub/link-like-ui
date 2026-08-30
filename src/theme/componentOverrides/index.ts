@@ -9,6 +9,7 @@ import { navigationOverrides } from "./navigation";
 import { questLiveMenuOverrides } from "./questLiveMenu";
 import { rhythmGameAutoConfigOverrides } from "./rhythmGameAutoConfig";
 import { rhythmGameConsumePointOverrides } from "./rhythmGameConsumePoint";
+import { rhythmGameGrandPrixCardUsageOverrides } from "./rhythmGameGrandPrixCardUsage";
 import { rhythmGameItemDescriptionOverrides } from "./rhythmGameItemDescription";
 import { rhythmGameOptionComponentOverrides } from "./rhythmGameOption";
 import { rhythmGamePauseOverrides } from "./rhythmGamePause";
@@ -45,5 +46,5 @@ export const linkLikeComponentOverrides = deepmerge(
 		),
 		deepmerge(rhythmGameOptionComponentOverrides, rhythmGamePauseOverrides),
 	),
-	questLiveMenuOverrides,
+	deepmerge(questLiveMenuOverrides, rhythmGameGrandPrixCardUsageOverrides),
 ) satisfies Components<Theme>;

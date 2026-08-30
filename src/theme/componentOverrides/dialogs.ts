@@ -6,6 +6,7 @@ import {
 import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { rhythmGameAutoConfigTokens } from "../rhythmGameAutoConfigTokens";
 import { rhythmGameConsumePointTokens } from "../rhythmGameConsumePointTokens";
+import { rhythmGameGrandPrixCardUsageTokens } from "../rhythmGameGrandPrixCardUsageTokens";
 import { rhythmGameItemDescriptionTokens } from "../rhythmGameItemDescriptionTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
@@ -195,6 +196,38 @@ function createRhythmGameOptionPaperStyle(open: boolean): CSSObject {
 	};
 }
 
+function createRhythmGameGrandPrixCardUsagePaperStyle(
+	open: boolean,
+): CSSObject {
+	const tokens = rhythmGameGrandPrixCardUsageTokens;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: `${tokens.popup.width}px !important`,
+		minWidth: tokens.popup.width,
+		height: `${tokens.popup.height}px`,
+		aspectRatio: "auto",
+		maxWidth: "none !important",
+		maxHeight: "none !important",
+		margin: 0,
+		padding: 0,
+		rowGap: 0,
+		borderRadius: tokens.popup.borderRadius,
+		background: tokens.popup.background,
+		boxShadow: tokens.popup.shadow,
+		overflow: "hidden",
+		scale: `min(calc((100vw - 64px) / ${tokens.popup.width}px), calc((100vh - 64px) / ${tokens.popup.height}px), 1)`,
+		animation: `${open ? "rhythmGameOptionDialogOpen" : "rhythmGameOptionDialogClose"} ${
+			(open
+				? rhythmGameOptionTokens.popup.scaleOpenSeconds
+				: rhythmGameOptionTokens.popup.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmGameOptionDialogOpen": rhythmDialogOpenKeyframes,
+		"@keyframes rhythmGameOptionDialogClose": rhythmDialogCloseKeyframes,
+		"&::before": { display: "none" },
+	};
+}
+
 function createRhythmGamePausePaperStyle(
 	open: boolean,
 	autoConfirmation: boolean,
@@ -329,6 +362,9 @@ export const dialogOverrides = {
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (ownerState.fullWidth && ownerState.maxWidth === "xl") {
+					return createRhythmGameGrandPrixCardUsagePaperStyle(ownerState.open);
+				}
 				if (
 					ownerState.fullWidth &&
 					ownerState.maxWidth === "lg" &&

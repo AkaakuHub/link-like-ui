@@ -7,7 +7,7 @@ import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 
 const tokens = rhythmGameOptionTokens;
 const withinRhythmDialog = (style: CSSObject): CSSObject => ({
-	".MuiDialog-paperWidthXl &": style,
+	".MuiDialog-paperWidthXl:not(.MuiDialog-paperFullWidth) &": style,
 });
 
 export const rhythmGameOptionComponentOverrides: Components<Theme> = {
