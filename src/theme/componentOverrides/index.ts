@@ -11,6 +11,7 @@ import { musicSelectFilterOverrides } from "./musicSelectFilter";
 import { musicSelectLearningMusicOverrides } from "./musicSelectLearningMusic";
 import { musicSelectMasteryDescriptionOverrides } from "./musicSelectMasteryDescription";
 import { musicSelectMissionOverrides } from "./musicSelectMission";
+import { musicSelectMissionRewardListOverrides } from "./musicSelectMissionRewardList";
 import { navigationOverrides } from "./navigation";
 import { questLiveMenuOverrides } from "./questLiveMenu";
 import { rhythmGameAutoConfigOverrides } from "./rhythmGameAutoConfig";
@@ -87,7 +88,10 @@ export const linkLikeComponentOverrides = deepmerge(
 							musicSelectLearningMusicOverrides,
 							deepmerge(
 								musicSelectMasteryDescriptionOverrides,
-								musicSelectMissionOverrides,
+								deepmerge(
+									musicSelectMissionOverrides,
+									musicSelectMissionRewardListOverrides,
+								),
 							),
 						),
 					),
