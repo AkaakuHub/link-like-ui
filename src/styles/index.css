@@ -15,6 +15,14 @@
 }
 
 @font-face {
+	font-family: "Rodin Pro B";
+	src: url("../assets/fonts/RodinPro-B.ttf") format("truetype");
+	font-style: normal;
+	font-weight: 700;
+	font-display: block;
+}
+
+@font-face {
 	font-family: "Rodin Pro EB";
 	src: url("../assets/fonts/RodinPro-EB.ttf") format("truetype");
 	font-style: normal;

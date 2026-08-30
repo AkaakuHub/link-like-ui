@@ -4,6 +4,7 @@ import {
 	createDialogScaleKeyframes,
 } from "../dialogAnimation";
 import { questLiveMenuTokens } from "../questLiveMenuTokens";
+import { rhythmGameAutoConfigTokens } from "../rhythmGameAutoConfigTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
 import { soundSettingsTokens } from "../soundSettingsTokens";
@@ -64,6 +65,16 @@ const rhythmPauseDialogCloseKeyframes = createDialogScaleKeyframes(
 	"close",
 	rhythmGamePauseTokens.animation.scaleCloseSeconds,
 	rhythmGamePauseTokens.animation.initialScale,
+);
+const rhythmAutoConfigDialogOpenKeyframes = createDialogScaleKeyframes(
+	"open",
+	rhythmGameAutoConfigTokens.animation.scaleOpenSeconds,
+	rhythmGameAutoConfigTokens.animation.initialScale,
+);
+const rhythmAutoConfigDialogCloseKeyframes = createDialogScaleKeyframes(
+	"close",
+	rhythmGameAutoConfigTokens.animation.scaleCloseSeconds,
+	rhythmGameAutoConfigTokens.animation.initialScale,
 );
 
 type DialogPaperBackground = {
@@ -209,6 +220,36 @@ function createRhythmGamePausePaperStyle(
 	};
 }
 
+function createRhythmGameAutoConfigPaperStyle(open: boolean): CSSObject {
+	const tokens = rhythmGameAutoConfigTokens;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: `min(${tokens.popup.width}px, 100vw, calc(100vh * ${tokens.popup.width} / ${tokens.popup.height}))`,
+		height: "auto",
+		aspectRatio: `${tokens.popup.width} / ${tokens.popup.height}`,
+		maxWidth: "none",
+		maxHeight: "none",
+		margin: 0,
+		padding: 0,
+		rowGap: 0,
+		borderRadius: tokens.popup.borderRadius,
+		background: tokens.popup.background,
+		boxShadow: tokens.popup.shadow,
+		overflow: "hidden",
+		animation: `${open ? "rhythmAutoConfigDialogOpen" : "rhythmAutoConfigDialogClose"} ${
+			(open
+				? tokens.animation.scaleOpenSeconds
+				: tokens.animation.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmAutoConfigDialogOpen":
+			rhythmAutoConfigDialogOpenKeyframes,
+		"@keyframes rhythmAutoConfigDialogClose":
+			rhythmAutoConfigDialogCloseKeyframes,
+		"&::before": { display: "none" },
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -233,10 +274,15 @@ export const dialogOverrides = {
 		},
 		styleOverrides: {
 			container: ({ ownerState }) =>
-				ownerState.maxWidth === "xl" || ownerState.maxWidth === "xs"
+				ownerState.fullScreen ||
+				ownerState.maxWidth === "xl" ||
+				ownerState.maxWidth === "xs"
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (ownerState.fullScreen) {
+					return createRhythmGameAutoConfigPaperStyle(ownerState.open);
+				}
 				if (ownerState.maxWidth === "xs") {
 					return createRhythmGamePausePaperStyle(
 						ownerState.open,
