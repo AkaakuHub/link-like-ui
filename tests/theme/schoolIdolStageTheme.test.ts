@@ -20,6 +20,8 @@ describe("5.1.0スクステUIテーマ", () => {
 				width: unityToCssLength(528),
 				height: unityToCssLength(122),
 				fontSize: unityToCssLength(40),
+				fontFamily: '"Rodin Pro EB", sans-serif',
+				fontWeight: 800,
 				padding: `0 0 ${unityToCssLength(18)}`,
 			}),
 		);

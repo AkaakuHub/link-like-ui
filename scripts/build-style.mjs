@@ -1,7 +1,11 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative } from "node:path";
 
-const assetFiles = ["NotoSansJP-Medium.ttf", "Poppins-Regular.ttf"];
+const assetFiles = [
+	"NotoSansJP-Medium.ttf",
+	"Poppins-Regular.ttf",
+	"RodinPro-EB.ttf",
+];
 const entryFiles = ["dist/index.js", "dist/theme/index.js"];
 const cssImportTarget = "dist/styles/index.css";
 

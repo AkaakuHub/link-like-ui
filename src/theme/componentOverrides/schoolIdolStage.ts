@@ -23,9 +23,9 @@ export const schoolIdolStageComponentOverrides = {
 				background: "transparent",
 				boxShadow: "none",
 				color: linkLikeTokens.color.white,
-				fontFamily: '"Noto Sans JP", sans-serif',
+				fontFamily: schoolIdolStageTokens.button.fontFamily,
 				fontSize: schoolIdolStageTokens.button.fontSize,
-				fontWeight: 500,
+				fontWeight: schoolIdolStageTokens.button.fontWeight,
 				lineHeight: linkLikeTokens.typography.notoSansLineHeight,
 				"&::before": {
 					content: '""',

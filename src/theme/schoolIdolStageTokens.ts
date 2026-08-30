@@ -11,6 +11,8 @@ export const schoolIdolStageTokens = {
 		width: unityToCssLength(528),
 		height: unityToCssLength(122),
 		fontSize: unityToCssLength(40),
+		fontFamily: '"Rodin Pro EB", sans-serif',
+		fontWeight: 800,
 		labelBottomPadding: unityToCssLength(18),
 		compactWidth: unityToCssLength(380),
 		borderWidth: `${unityToCssLength(28)} ${unityToCssLength(28)} ${unityToCssLength(40)} ${unityToCssLength(28)}`,

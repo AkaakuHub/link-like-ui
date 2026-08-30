@@ -1,5 +1,6 @@
 import type { Components, Theme } from "@mui/material/styles";
 import { questLiveMenuTokens } from "../questLiveMenuTokens";
+import { schoolIdolStageTokens } from "../schoolIdolStageTokens";
 import { linkLikeTokens } from "../tokens";
 
 export const questLiveMenuOverrides = {
@@ -42,7 +43,8 @@ export const questLiveMenuOverrides = {
 				height: questLiveMenuTokens.title.height,
 				margin: 0,
 				fontSize: questLiveMenuTokens.title.fontSize,
-				fontWeight: 800,
+				fontFamily: schoolIdolStageTokens.button.fontFamily,
+				fontWeight: schoolIdolStageTokens.button.fontWeight,
 			},
 		},
 	},
@@ -102,7 +104,8 @@ export const questLiveMenuOverrides = {
 					height: questLiveMenuTokens.tryCount.height,
 					color: linkLikeTokens.color.white,
 					fontSize: questLiveMenuTokens.tryCount.fontSize,
-					fontWeight: 800,
+					fontFamily: schoolIdolStageTokens.button.fontFamily,
+					fontWeight: schoolIdolStageTokens.button.fontWeight,
 				},
 			},
 		},
