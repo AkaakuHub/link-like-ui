@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { actionOverrides } from "../../src/theme/componentOverrides/actions";
+import { dialogOverrides } from "../../src/theme/componentOverrides/dialogs";
 import { formOverrides } from "../../src/theme/componentOverrides/forms";
 import { foundationOverrides } from "../../src/theme/componentOverrides/foundation";
 import { navigationOverrides } from "../../src/theme/componentOverrides/navigation";
@@ -61,6 +62,9 @@ describe("5.1.0共通UIテーマ", () => {
 		expect(linkLikeTokens.popup.scaleCloseSeconds).toBe(0.15000000596046448);
 		expectUnityLength(linkLikeTokens.popup.titleWidth, 896);
 		expectUnityLength(linkLikeTokens.popup.footerWidth, 1080);
+		expect(dialogOverrides.MuiDialogActions.defaultProps.disableSpacing).toBe(
+			true,
+		);
 		expectUnityLength(linkLikeTokens.scrollbar.size, 8);
 		expectUnityLength(linkLikeTokens.scrollbar.border, 8);
 		expect(linkLikeTokens.scrollbar.image).toContain("data:image/png;base64");

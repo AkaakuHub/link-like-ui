@@ -138,6 +138,9 @@ export const dialogOverrides = {
 		},
 	},
 	MuiDialogActions: {
+		defaultProps: {
+			disableSpacing: true,
+		},
 		styleOverrides: {
 			root: {
 				position: "relative",
