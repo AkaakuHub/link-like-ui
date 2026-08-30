@@ -17,6 +17,7 @@ import { QuestLiveMenuPreview } from "./QuestLiveMenuPreview";
 import { RhythmGameAutoConfigPreview } from "./RhythmGameAutoConfigPreview";
 import { RhythmGameOptionPreview } from "./RhythmGameOptionPreview";
 import { RhythmGamePausePreview } from "./RhythmGamePausePreview";
+import { RhythmGameStaminaSiscaPreview } from "./RhythmGameStaminaSiscaPreview";
 import { SchoolIdolStagePreview } from "./SchoolIdolStagePreview";
 import { SoundSettingsPreview } from "./SoundSettingsPreview";
 
@@ -58,6 +59,7 @@ export function ComponentsPreview() {
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
 					<RhythmGameAutoConfigPreview />
+					<RhythmGameStaminaSiscaPreview />
 					<RhythmGamePausePreview />
 					<RhythmGameOptionPreview />
 				</PreviewSection>

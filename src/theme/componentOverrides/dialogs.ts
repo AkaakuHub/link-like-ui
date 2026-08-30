@@ -7,6 +7,7 @@ import { questLiveMenuTokens } from "../questLiveMenuTokens";
 import { rhythmGameAutoConfigTokens } from "../rhythmGameAutoConfigTokens";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
+import { rhythmGameStaminaSiscaTokens } from "../rhythmGameStaminaSiscaTokens";
 import { soundSettingsTokens } from "../soundSettingsTokens";
 import { linkLikeTokens } from "../tokens";
 
@@ -75,6 +76,16 @@ const rhythmAutoConfigDialogCloseKeyframes = createDialogScaleKeyframes(
 	"close",
 	rhythmGameAutoConfigTokens.animation.scaleCloseSeconds,
 	rhythmGameAutoConfigTokens.animation.initialScale,
+);
+const rhythmStaminaSiscaDialogOpenKeyframes = createDialogScaleKeyframes(
+	"open",
+	rhythmGameStaminaSiscaTokens.animation.scaleOpenSeconds,
+	rhythmGameStaminaSiscaTokens.animation.initialScale,
+);
+const rhythmStaminaSiscaDialogCloseKeyframes = createDialogScaleKeyframes(
+	"close",
+	rhythmGameStaminaSiscaTokens.animation.scaleCloseSeconds,
+	rhythmGameStaminaSiscaTokens.animation.initialScale,
 );
 
 type DialogPaperBackground = {
@@ -250,6 +261,36 @@ function createRhythmGameAutoConfigPaperStyle(open: boolean): CSSObject {
 	};
 }
 
+function createRhythmGameStaminaSiscaPaperStyle(open: boolean): CSSObject {
+	const tokens = rhythmGameStaminaSiscaTokens;
+	return {
+		isolation: "isolate",
+		position: "relative",
+		width: `min(${tokens.popup.width}px, calc(100vw - 16px), calc((100vh - 16px) * ${tokens.popup.width} / ${tokens.popup.height}))`,
+		height: "auto",
+		aspectRatio: `${tokens.popup.width} / ${tokens.popup.height}`,
+		maxWidth: "none",
+		maxHeight: "none",
+		margin: 0,
+		padding: 0,
+		rowGap: 0,
+		borderRadius: tokens.popup.borderRadius,
+		background: tokens.popup.background,
+		boxShadow: tokens.popup.shadow,
+		overflow: "hidden",
+		animation: `${open ? "rhythmStaminaSiscaDialogOpen" : "rhythmStaminaSiscaDialogClose"} ${
+			(open
+				? tokens.animation.scaleOpenSeconds
+				: tokens.animation.scaleCloseSeconds) * 1000
+		}ms linear both`,
+		"@keyframes rhythmStaminaSiscaDialogOpen":
+			rhythmStaminaSiscaDialogOpenKeyframes,
+		"@keyframes rhythmStaminaSiscaDialogClose":
+			rhythmStaminaSiscaDialogCloseKeyframes,
+		"&::before": { display: "none" },
+	};
+}
+
 export const dialogOverrides = {
 	MuiBackdrop: {
 		styleOverrides: {
@@ -274,12 +315,16 @@ export const dialogOverrides = {
 		},
 		styleOverrides: {
 			container: ({ ownerState }) =>
+				ownerState.fullWidth ||
 				ownerState.fullScreen ||
 				ownerState.maxWidth === "xl" ||
 				ownerState.maxWidth === "xs"
 					? createRhythmGameOptionContainerStyle(ownerState.open)
 					: createDialogContainerStyle(ownerState.open),
 			paper: ({ ownerState }) => {
+				if (ownerState.fullWidth && ownerState.maxWidth === "sm") {
+					return createRhythmGameStaminaSiscaPaperStyle(ownerState.open);
+				}
 				if (ownerState.fullScreen) {
 					return createRhythmGameAutoConfigPaperStyle(ownerState.open);
 				}
