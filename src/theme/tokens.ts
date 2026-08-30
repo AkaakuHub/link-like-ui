@@ -97,6 +97,7 @@ export const linkLikeTokens = {
 		contentSlice: "28 fill",
 		footerWidth: px(1080),
 		footerHeight: px(238),
+		buttonGap: px(22),
 		buttonWidth: px(428),
 		buttonHeight: px(158),
 		buttonPositiveImage: commonPositiveButtonImage,

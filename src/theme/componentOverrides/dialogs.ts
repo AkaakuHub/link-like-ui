@@ -149,7 +149,7 @@ export const dialogOverrides = {
 				height: linkLikeTokens.popup.footerHeight,
 				transform: "translateX(-50%)",
 				justifyContent: "center",
-				gap: 0,
+				gap: linkLikeTokens.popup.buttonGap,
 				padding: 0,
 				background: "transparent",
 			},
