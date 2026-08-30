@@ -34,7 +34,7 @@ export const actionOverrides = {
 				"&:hover": {
 					boxShadow: "none",
 				},
-				"&:hover::before, &.Mui-focusVisible::before": {
+				"&:hover::before, &:focus::before": {
 					filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
 				},
 				"&:active::before": {
@@ -92,6 +92,9 @@ export const actionOverrides = {
 				height: linkLikeTokens.slider.trackHeight,
 				padding: `${linkLikeTokens.slider.verticalPadding} 0`,
 				color: "transparent",
+				"&:not(.Mui-disabled):focus-within .MuiSlider-thumb": {
+					filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
+				},
 			},
 			rail: {
 				boxSizing: "border-box",
@@ -132,7 +135,7 @@ export const actionOverrides = {
 				"&:hover, &.Mui-focusVisible, &.Mui-active": {
 					boxShadow: "none",
 				},
-				"&:hover, &.Mui-focusVisible": {
+				"&:hover": {
 					filter: `brightness(${linkLikeTokens.interaction.highlightBrightness})`,
 				},
 				"&.Mui-active": {
