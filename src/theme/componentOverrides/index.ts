@@ -42,6 +42,7 @@ import { rhythmGameTextPopupOverrides } from "./rhythmGameTextPopup";
 import { rhythmGameTimeSliderOverrides } from "./rhythmGameTimeSlider";
 import { rhythmGameWebViewOverrides } from "./rhythmGameWebView";
 import { schoolIdolStageLearningFilterOverrides } from "./schoolIdolStageLearningFilter";
+import { schoolIdolStageLearningMasteryBonusOverrides } from "./schoolIdolStageLearningMasteryBonus";
 import { schoolIdolStageLearningSortOverrides } from "./schoolIdolStageLearningSort";
 import { schoolIdolStageLearningUnreleasedOverrides } from "./schoolIdolStageLearningUnreleased";
 import { soundSettingsOverrides } from "./soundSettings";
@@ -153,7 +154,10 @@ export const linkLikeComponentOverrides = deepmerge(
 								schoolIdolStageLearningUnreleasedOverrides,
 								schoolIdolStageLearningSortOverrides,
 							),
-							schoolIdolStageLearningFilterOverrides,
+							deepmerge(
+								schoolIdolStageLearningFilterOverrides,
+								schoolIdolStageLearningMasteryBonusOverrides,
+							),
 						),
 					),
 				),
