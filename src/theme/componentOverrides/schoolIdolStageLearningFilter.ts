@@ -92,7 +92,7 @@ export const schoolIdolStageLearningFilterOverrides: Components<Theme> = {
 							borderImageSlice: `${tokens.scroll.spriteBorderY} 0 fill`,
 							borderImageRepeat: "stretch",
 							borderImageWidth: 1,
-							transform: "translateX(-50%)",
+							transform: `translate(-50%, -${tokens.scroll.spriteBorderY}px)`,
 						},
 					},
 				},
