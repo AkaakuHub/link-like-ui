@@ -3,6 +3,7 @@ import { musicSelectMissionImages } from "../musicSelectMissionImages";
 import { musicSelectMissionRewardListImages as images } from "../musicSelectMissionRewardListImages";
 import { musicSelectMissionRewardListTokens as tokens } from "../musicSelectMissionRewardListTokens";
 import { rhythmGameOptionCancelButtonImage } from "../rhythmGameOptionImages";
+import { fitDialogToViewport } from "./dialogViewport";
 
 const paperSelector =
 	'.MuiDialog-paper:has(> .MuiDialogContent-root[aria-label="ミッション報酬一覧"])';
@@ -20,8 +21,10 @@ export const musicSelectMissionRewardListOverrides: Components<Theme> = {
 		styleOverrides: {
 			paper: {
 				[`&${paperSelector}`]: {
+					...fitDialogToViewport(tokens.popup.width, tokens.popup.height),
 					position: "relative",
 					width: tokens.popup.width,
+					minWidth: tokens.popup.width,
 					maxWidth: "none",
 					height: tokens.popup.height,
 					maxHeight: "none",

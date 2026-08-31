@@ -4,6 +4,7 @@ import {
 	rhythmGameOptionCancelButtonImage,
 	rhythmGameOptionOkButtonImage,
 } from "../rhythmGameOptionImages";
+import { fitDialogToViewport } from "./dialogViewport";
 
 const tokens = musicSelectLearningMusicTokens;
 const paperSelector =
@@ -24,8 +25,10 @@ export const musicSelectLearningMusicOverrides: Components<Theme> = {
 		styleOverrides: {
 			paper: {
 				[`&${paperSelector}`]: {
+					...fitDialogToViewport(tokens.popup.width, tokens.popup.height),
 					position: "relative",
 					width: tokens.popup.width,
+					minWidth: tokens.popup.width,
 					maxWidth: "none",
 					height: tokens.popup.height,
 					maxHeight: "none",

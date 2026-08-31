@@ -1,6 +1,7 @@
 import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import { musicSelectCampaignTokens } from "../musicSelectCampaignTokens";
 import { rhythmGameOptionCancelButtonImage } from "../rhythmGameOptionImages";
+import { fitDialogToViewport } from "./dialogViewport";
 
 const tokens = musicSelectCampaignTokens;
 const paperSelector =
@@ -14,8 +15,10 @@ export const musicSelectCampaignOverrides: Components<Theme> = {
 		styleOverrides: {
 			paper: {
 				[`&${paperSelector}`]: {
+					...fitDialogToViewport(tokens.popup.width, tokens.popup.height),
 					position: "relative",
 					width: tokens.popup.width,
+					minWidth: tokens.popup.width,
 					maxWidth: "none",
 					height: tokens.popup.height,
 					maxHeight: "none",

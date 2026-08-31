@@ -6,6 +6,7 @@ import {
 } from "../rhythmGameDeckDetailImages";
 import { rhythmGameDeckDetailTokens } from "../rhythmGameDeckDetailTokens";
 import { rhythmGameOptionCancelButtonImage } from "../rhythmGameOptionImages";
+import { fitDialogToViewport } from "./dialogViewport";
 
 const tokens = rhythmGameDeckDetailTokens;
 const paperSelector =
@@ -19,8 +20,10 @@ export const rhythmGameDeckDetailOverrides: Components<Theme> = {
 		styleOverrides: {
 			paper: {
 				[`&${paperSelector}`]: {
+					...fitDialogToViewport(tokens.popup.width, tokens.popup.height),
 					position: "relative",
 					width: tokens.popup.width,
+					minWidth: tokens.popup.width,
 					maxWidth: "none",
 					height: tokens.popup.height,
 					maxHeight: "none",
