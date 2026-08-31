@@ -1,5 +1,6 @@
 import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import { schoolIdolStageLearningFilterTokens as tokens } from "../schoolIdolStageLearningFilterTokens";
+import { fitDialogToViewport } from "./dialogViewport";
 
 const paperSelector =
 	'.MuiDialog-paper:has(> .MuiDialogContent-root[aria-label="ラーニング表示絞り込み"])';
@@ -43,6 +44,7 @@ export const schoolIdolStageLearningFilterOverrides: Components<Theme> = {
 		styleOverrides: {
 			paper: {
 				[`&${paperSelector}`]: {
+					...fitDialogToViewport(tokens.popup.width, tokens.popup.height),
 					position: "relative",
 					boxSizing: "border-box",
 					width: tokens.popup.width,

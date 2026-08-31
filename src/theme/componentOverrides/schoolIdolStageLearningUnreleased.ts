@@ -1,6 +1,7 @@
 import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import { schoolIdolStageLearningLiveUnopenedTokens as liveUnopenedTokens } from "../schoolIdolStageLearningLiveUnopenedTokens";
 import { schoolIdolStageLearningUnreleasedTokens as tokens } from "../schoolIdolStageLearningUnreleasedTokens";
+import { fitDialogToViewport } from "./dialogViewport";
 
 const unreleasedCondition =
 	':has(> .MuiDialogContent-root[aria-label="未解放難易度"])';
@@ -31,6 +32,7 @@ export const schoolIdolStageLearningUnreleasedOverrides: Components<Theme> = {
 		styleOverrides: {
 			paper: {
 				[`&${paperSelector}`]: {
+					...fitDialogToViewport(tokens.popup.width, tokens.popup.height),
 					position: "relative",
 					width: tokens.popup.width,
 					minWidth: tokens.popup.width,
@@ -59,6 +61,10 @@ export const schoolIdolStageLearningUnreleasedOverrides: Components<Theme> = {
 					},
 				},
 				[`&${liveUnopenedPaperSelector}`]: {
+					...fitDialogToViewport(
+						liveUnopenedTokens.popup.width,
+						liveUnopenedTokens.popup.height,
+					),
 					height: liveUnopenedTokens.popup.height,
 				},
 			},
