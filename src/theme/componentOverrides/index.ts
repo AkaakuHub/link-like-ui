@@ -56,7 +56,7 @@ const commonComponentOverrides = {
 	...feedbackOverrides,
 } satisfies Components<Theme>;
 
-export const linkLikeComponentOverrides = deepmerge(
+const mergedComponentOverrides = deepmerge(
 	deepmerge(
 		deepmerge(
 			deepmerge(
@@ -165,3 +165,19 @@ export const linkLikeComponentOverrides = deepmerge(
 		),
 	),
 ) satisfies Components<Theme>;
+
+const baseDialogPaperOverride =
+	dialogOverrides.MuiDialog?.styleOverrides?.paper;
+const mergedDialogPaperOverride =
+	mergedComponentOverrides.MuiDialog?.styleOverrides?.paper;
+
+export const linkLikeComponentOverrides = {
+	...mergedComponentOverrides,
+	MuiDialog: {
+		...mergedComponentOverrides.MuiDialog,
+		styleOverrides: {
+			...mergedComponentOverrides.MuiDialog?.styleOverrides,
+			paper: [baseDialogPaperOverride, mergedDialogPaperOverride],
+		},
+	},
+} satisfies Components<Theme>;
