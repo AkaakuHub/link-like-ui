@@ -10,6 +10,7 @@ interface TapEffectItem {
 	dx: number;
 	dy: number;
 	travelMs: number;
+	driftX: number;
 }
 
 export interface TapEffectProps
@@ -36,13 +37,17 @@ function PointerEffects({
 
 		function emit(event: PointerEvent) {
 			const previous = last ?? event;
+			const dx = event.clientX - previous.clientX;
+			const dy = event.clientY - previous.clientY;
+			const distance = Math.hypot(dx, dy);
 			const item: TapEffectItem = {
 				id: nextId.current++,
 				kind: last ? "trail" : "initial",
 				x: event.clientX,
 				y: event.clientY,
-				dx: previous.clientX - event.clientX,
-				dy: previous.clientY - event.clientY,
+				dx: -dx,
+				dy: -dy,
+				driftX: distance ? (dx / distance) * 0.2 : 0,
 				travelMs: Math.min(32, event.timeStamp - previous.timeStamp),
 			};
 			last = event;
@@ -99,8 +104,8 @@ function PointerEffects({
 	}, [intervalMs]);
 
 	return (
-		<TapEffectLayer aria-hidden="true">
-			{effects.map(({ id, x, y, kind, dx, dy, travelMs }) => (
+		<TapEffectLayer aria-hidden="true" className="mix-blend-plus-lighter">
+			{effects.map(({ id, x, y, kind, dx, dy, travelMs, driftX }) => (
 				<TapEffectRing
 					key={id}
 					className={kind === "initial" ? "ll-tap-burst" : "ll-tap-trail"}
@@ -110,6 +115,7 @@ function PointerEffects({
 							left: x,
 							top: y,
 							translate: "-50% -50%",
+							"--ll-drift-x": `${driftX * size}px`,
 							"--ll-travel-from": `translate(${dx}px,${dy}px)`,
 							animationDuration:
 								kind === "initial"

@@ -1,6 +1,7 @@
 .ll-tap-burst,
 .ll-tap-trail {
 	background: currentColor;
+	mix-blend-mode: plus-lighter;
 	mask-image: radial-gradient(
 		closest-side,
 		transparent 50%,
@@ -34,9 +35,11 @@
 
 @keyframes ll-tap-shrink {
 	from {
+		translate: -50% -50%;
 		scale: 1;
 	}
 	to {
+		translate: calc(-50% + var(--ll-drift-x)) -50%;
 		scale: 0;
 	}
 }

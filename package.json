@@ -1,7 +1,7 @@
 {
 	"name": "link-like-ui",
 	"type": "module",
-	"version": "0.0.6",
+	"version": "0.0.7",
 	"description": "A certain UI library that looks like Link-Like-OS.",
 	"license": "MIT",
 	"exports": {
