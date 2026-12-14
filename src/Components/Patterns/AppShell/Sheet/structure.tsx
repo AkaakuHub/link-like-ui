@@ -44,7 +44,7 @@ export function LayoutSheet({
 	return (
 		<LayoutPanelBase
 			className={cn(
-				"ll-glass-surface ll-shadow-float absolute bottom-[calc(var(--ll-home-dock-height)+var(--ll-home-sheet-gap))] left-1/2 z-20 max-h-[calc(100dvh-var(--ll-home-sheet-top-safe)-var(--ll-home-dock-height)-var(--ll-home-sheet-gap))] w-[calc(100%-4rem)] max-w-100 overflow-hidden rounded-[1.45rem] transition-[opacity,transform] duration-200 ease-out",
+				"ll-glass-surface ll-shadow-float absolute bottom-[calc(var(--ll-home-dock-height)+var(--ll-home-sheet-gap))] left-1/2 z-20 max-h-[calc(100dvh-var(--ll-home-sheet-top-safe)-var(--ll-home-dock-height)-var(--ll-home-sheet-gap))] w-[calc(100%-1.5rem)] max-w-100 sm:w-[calc(100%-4rem)] overflow-hidden rounded-[1.45rem] transition-[opacity,transform] duration-200 ease-out",
 				className,
 			)}
 			{...props}

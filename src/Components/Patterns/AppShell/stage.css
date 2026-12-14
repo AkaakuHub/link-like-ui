@@ -1,0 +1,39 @@
+.ll-home-actions {
+	position: absolute;
+	inset: auto 0 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(0.65rem, 2vw, 2rem);
+	padding: clamp(2rem, 8dvh, 6rem) 0.75rem clamp(1.25rem, 4dvh, 3.5rem);
+	background: linear-gradient(to top, var(--color-ll-white), transparent);
+}
+
+.ll-home-actions > * {
+	width: min(15rem, 44vw);
+	min-height: clamp(3rem, 6.5dvh, 4rem);
+	padding-inline: 0.25rem;
+	font-size: clamp(0.81rem, 3.5vw, 1.18rem);
+}
+
+.ll-home-actions svg {
+	width: 1.16em;
+	height: 1.16em;
+}
+
+@media (max-height: 500px) {
+	.ll-home-actions {
+		padding-block: 1rem 0.75rem;
+	}
+}
+
+@media (max-width: 480px) and (min-height: 600px) {
+	.ll-home-actions {
+		flex-direction: column;
+		padding-bottom: 7dvh;
+	}
+
+	.ll-home-actions > * {
+		width: min(16rem, 78vw);
+	}
+}

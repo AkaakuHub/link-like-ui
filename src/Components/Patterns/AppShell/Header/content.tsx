@@ -1,15 +1,15 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { tv } from "tailwind-variants";
 import { cn } from "../../../../utils";
 import { LayoutBatteryIndicator } from "./battery";
-import type { LayoutClockState } from "./helpers";
+import { formatLocalClock, type LayoutClockState } from "./helpers";
 import {
 	LayoutClock,
 	LayoutHeader,
 	LayoutHeaderCluster,
 	LayoutHeaderMeta,
 } from "./structure";
-import type { LayoutBatteryState } from "./useBatteryState";
+import { useBatteryState } from "./useBatteryState";
 
 interface ClockDigitRowProps {
 	value: string;
@@ -87,20 +87,28 @@ function ClockTimeLabel({
 }
 
 interface HomeLayoutHeaderProps {
-	battery: LayoutBatteryState;
 	centerContent?: ReactNode;
-	clock: LayoutClockState;
 	rightContent?: ReactNode;
 	showClock?: boolean;
 }
 
 export function HomeLayoutHeader({
-	battery,
 	centerContent,
-	clock,
 	rightContent,
 	showClock = true,
 }: HomeLayoutHeaderProps) {
+	const [clock, setClock] = useState(() => formatLocalClock(new Date()));
+	const battery = useBatteryState();
+	useEffect(() => {
+		const timerId = globalThis.setInterval(() => {
+			setClock(formatLocalClock(new Date()));
+		}, 1000);
+
+		return () => {
+			globalThis.clearInterval(timerId);
+		};
+	}, []);
+
 	return (
 		<>
 			<LayoutHeader>

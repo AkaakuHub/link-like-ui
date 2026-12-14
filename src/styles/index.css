@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @import "simplebar/dist/simplebar.css";
+@import "../Components/Patterns/AppShell/stage.css";
 
 @source "../**/*.{ts,tsx}";
 

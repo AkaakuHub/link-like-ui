@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { HomeScreen } from "../../../src/Components/Patterns/AppShell";
+import { Button } from "../../../src/Components/System/Button";
 import { LoadingOverlay } from "../../../src/Components/System/Loading";
 import { FilterModalPreview } from "./FilterModalPreview";
 import { FormModalPreview } from "./FormModalPreview";
@@ -13,6 +15,20 @@ import { TextModalPreview } from "./TextModalPreview";
 export function ComponentsPreview() {
 	const [isLoadingVisible, setIsLoadingVisible] = useState<boolean>(false);
 
+	if (globalThis.location.search === "?stage") {
+		return (
+			<HomeScreen
+				banners={[]}
+				menuItems={[{ label: "Example", onClick: () => globalThis.history.back() }]}
+				stage={{
+					header: <header>Home</header>,
+					scene: <div />,
+					actions: <Button onClick={() => globalThis.history.back()}>Back</Button>,
+				}}
+			/>
+		);
+	}
+
 	return (
 		<main className="grid min-h-screen place-items-center bg-ll-white p-6">
 			<PreviewToolbar
@@ -21,6 +37,7 @@ export function ComponentsPreview() {
 					setIsLoadingVisible((previous) => !previous);
 				}}
 			/>
+			<a href="?stage">Home stage</a>
 			<PanelModalPreview />
 			<SoundModalPreview />
 			<InfoModalPreview />

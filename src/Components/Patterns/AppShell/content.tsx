@@ -16,8 +16,6 @@ import {
 } from "./animation";
 import { HomeLayoutDock } from "./Dock/content";
 import { HomeLayoutHeader } from "./Header/content";
-import { formatLocalClock } from "./Header/helpers";
-import { useBatteryState } from "./Header/useBatteryState";
 import {
 	HomeLayoutSheet,
 	type LayoutBannerDefinition,
@@ -32,6 +30,7 @@ import {
 	AppShellSubmenuModalContent,
 	AppShellSubmenuModalTitle,
 } from "./SubmenuModal";
+import { HomeStage, type HomeStageProps } from "./stage";
 import {
 	LayoutBackground,
 	LayoutRoot,
@@ -94,6 +93,7 @@ export interface LayoutPageDefinition {
 }
 
 export interface LayoutProps {
+	stage?: HomeStageProps;
 	actions?: LayoutAction[];
 	backAction?: LayoutAction;
 	canGoBackToPage?: boolean;
@@ -179,6 +179,7 @@ function toLayoutTileDefinitions(
 }
 
 function HomeLayout({
+	stage,
 	backAction,
 	canGoBackToPage = false,
 	centerContent,
@@ -205,22 +206,10 @@ function HomeLayout({
 		toggleMenu,
 	} = useHomeLayoutState(defaultMenuOpen);
 	const [isMenuVisible, setIsMenuVisible] = useState<boolean>(defaultMenuOpen);
-	const [clock, setClock] = useState(() => formatLocalClock(new Date()));
-	const battery = useBatteryState();
 	const layoutRootStyle = {
 		[homeMenuOpenAnimationDurationCssVar]: `${homeMenuOpenAnimationDurationMs}ms`,
 		[homeMenuCloseAnimationDurationCssVar]: `${homeMenuCloseAnimationDurationMs}ms`,
 	} as CSSProperties;
-
-	useEffect(() => {
-		const timerId = globalThis.setInterval(() => {
-			setClock(formatLocalClock(new Date()));
-		}, 1000);
-
-		return () => {
-			globalThis.clearInterval(timerId);
-		};
-	}, []);
 
 	useEffect(() => {
 		if (isMenuOpen) {
@@ -259,13 +248,15 @@ function HomeLayout({
 			<LayoutScenery aria-hidden="true">
 				<div className="absolute inset-0 bg-linear-to-b from-ll-system-left/10 via-ll-white/6 to-ll-orange/18" />
 			</LayoutScenery>
-			<HomeLayoutHeader
-				battery={battery}
-				centerContent={headerCenterContent}
-				clock={clock}
-				rightContent={headerRightContent}
-				showClock={showClock}
-			/>
+			{stage && currentPageId === "home" ? (
+				<HomeStage {...stage} />
+			) : (
+				<HomeLayoutHeader
+					centerContent={headerCenterContent}
+					rightContent={headerRightContent}
+					showClock={showClock}
+				/>
+			)}
 			{activePageDefinition?.content ?? null}
 			{isMenuVisible ? (
 				<LayoutScrim
