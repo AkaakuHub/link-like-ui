@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export interface HomeStageProps {
 	header: ReactNode;
 	scene: ReactNode;
-	actions: ReactNode;
+	actions?: ReactNode;
 }
 
 export function HomeStage({ header, scene, actions }: HomeStageProps) {
@@ -12,7 +12,7 @@ export function HomeStage({ header, scene, actions }: HomeStageProps) {
 			{header}
 			<div className="relative isolate overflow-hidden">
 				{scene}
-				<div className="ll-home-actions">{actions}</div>
+				{actions && <div className="ll-home-actions">{actions}</div>}
 			</div>
 		</div>
 	);

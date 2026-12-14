@@ -66,6 +66,7 @@ export interface LayoutTileClusterItemDefinition
 }
 
 export interface LayoutTileSubmenuItemDefinition {
+	pageId?: string;
 	disabledState?: LayoutTileDisabledState | undefined;
 	icon: GradientIconDefinition;
 	id: string;
@@ -244,13 +245,18 @@ function HomeLayout({
 	const showClock = activePageDefinition?.showClock ?? currentPageId === "home";
 	const canGoBackInLayout = canGoBack || canGoBackToPage;
 
+	function goToPage(pageId: string) {
+		closeMenu();
+		onNavigate?.(pageId);
+	}
+
 	return (
 		<LayoutRoot style={layoutRootStyle}>
 			<LayoutBackground />
 			<LayoutScenery aria-hidden="true">
 				<div className="absolute inset-0 bg-linear-to-b from-ll-system-left/10 via-ll-white/6 to-ll-orange/18" />
 			</LayoutScenery>
-			{stage && currentPageId === "home" ? (
+			{stage && !activePageDefinition ? (
 				<HomeStage {...stage} />
 			) : (
 				<HomeLayoutHeader
@@ -277,14 +283,9 @@ function HomeLayout({
 				featuredLinks={featuredLinks}
 				isMenuOpen={isMenuOpen}
 				isMenuVisible={isMenuVisible}
-				onBannerClick={() => {
-					closeMenu();
-				}}
+				onBannerClick={closeMenu}
 				menuTiles={menuTiles}
-				onGoToPage={(pageId) => {
-					closeMenu();
-					onNavigate?.(pageId);
-				}}
+				onGoToPage={goToPage}
 				onOpenSubmenu={(tileId) => {
 					openSubmenu(tileId);
 				}}
@@ -319,7 +320,10 @@ function HomeLayout({
 											kind: "single",
 										}}
 										label={item.label}
-										onClick={item.onClick}
+										onClick={(event) => {
+											if (item.pageId) goToPage(item.pageId);
+											else item.onClick?.(event);
+										}}
 									/>
 								))}
 							</LayoutGrid>

@@ -69,6 +69,17 @@ export function HomeLayoutSheet({
 	return (
 		<LayoutSheet
 			role="dialog"
+			onClickCapture={(event) => {
+				if (
+					event.target instanceof Element &&
+					event.target.closest("a[href]") &&
+					!event.metaKey &&
+					!event.ctrlKey &&
+					!event.shiftKey &&
+					!event.altKey
+				)
+					onBannerClick();
+			}}
 			inert={!isMenuOpen}
 			data-featured={featuredLinks ? "" : undefined}
 			aria-modal="true"
