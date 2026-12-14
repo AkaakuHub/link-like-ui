@@ -17,7 +17,7 @@ export function LayoutRoot({
 	return (
 		<LayoutRootBase
 			className={cn(
-				"relative isolate h-dvh w-full overflow-hidden [--ll-home-dock-height:calc(4rem+env(safe-area-inset-bottom))] [--ll-home-sheet-gap:1.5rem] [--ll-home-sheet-top-safe:2rem] bg-linear-to-b from-ll-white via-ll-system-left/14 to-ll-orange/18",
+				"relative isolate h-dvh w-full overflow-hidden [--ll-home-dock-height:calc(4rem+env(safe-area-inset-bottom))] [--ll-home-sheet-gap:clamp(0.75rem,4.4vw,1.25rem)] [--ll-home-sheet-top-safe:2rem] bg-linear-to-b from-ll-white via-ll-system-left/14 to-ll-orange/18",
 				className,
 			)}
 			{...props}
@@ -58,7 +58,10 @@ export function LayoutScrim({
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
 	return (
 		<LayoutButtonBase
-			className={cn("absolute inset-0 z-15 bg-ll-gray/14", className)}
+			className={cn(
+				"absolute inset-x-0 bottom-0 top-(--ll-home-header-height,0px) z-15 bg-ll-black/15",
+				className,
+			)}
 			{...props}
 		/>
 	);

@@ -157,46 +157,6 @@
 	}
 }
 
-@keyframes llHomeMenuEnter {
-	from {
-		opacity: 0;
-		transform: translateX(-50%) translateY(100dvh) scale(0.8);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(-50%) translateY(0) scale(1);
-	}
-}
-
-@keyframes llHomeMenuExit {
-	from {
-		opacity: 1;
-		transform: translateX(-50%) translateY(0) scale(1);
-	}
-	to {
-		opacity: 0;
-		transform: translateX(-50%) translateY(100dvh) scale(0.8);
-	}
-}
-
-@keyframes llHomeMenuScrimIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
-@keyframes llHomeMenuScrimOut {
-	from {
-		opacity: 1;
-	}
-	to {
-		opacity: 0;
-	}
-}
-
 .ll-system-modal-scrollbar .simplebar-track.simplebar-horizontal {
 	display: none;
 }

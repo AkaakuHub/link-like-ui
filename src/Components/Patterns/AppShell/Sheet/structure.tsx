@@ -44,7 +44,7 @@ export function LayoutSheet({
 	return (
 		<LayoutPanelBase
 			className={cn(
-				"ll-glass-surface ll-shadow-float absolute bottom-[calc(var(--ll-home-dock-height)+var(--ll-home-sheet-gap))] left-1/2 z-20 max-h-[calc(100dvh-var(--ll-home-sheet-top-safe)-var(--ll-home-dock-height)-var(--ll-home-sheet-gap))] w-[calc(100%-1.5rem)] max-w-100 sm:w-[calc(100%-4rem)] overflow-hidden rounded-[1.45rem] transition-[opacity,transform] duration-200 ease-out",
+				"bg-ll-white/30 ll-shadow-float absolute bottom-[calc(var(--ll-home-dock-height)+var(--ll-home-sheet-gap))] left-1/2 z-20 max-h-[calc(100dvh-var(--ll-home-sheet-top-safe)-var(--ll-home-dock-height)-var(--ll-home-sheet-gap))] w-[85%] max-w-100 overflow-hidden rounded-[1.45rem]",
 				className,
 			)}
 			{...props}
@@ -53,7 +53,7 @@ export function LayoutSheet({
 				autoHide={false}
 				className="ll-system-modal-scrollbar max-h-[calc(100dvh-var(--ll-home-sheet-top-safe)-var(--ll-home-dock-height)-var(--ll-home-sheet-gap))]"
 			>
-				<div className="p-4">{children}</div>
+				<div className="p-[4.4%]">{children}</div>
 			</SimpleBar>
 		</LayoutPanelBase>
 	);
@@ -164,7 +164,7 @@ export function LayoutTile({
 			className={cn(
 				"ll-interactive-filter relative overflow-visible rounded-[0.92rem] border text-left focus-visible:outline-3 focus-visible:outline-ll-label",
 				disabledState === "none"
-					? "border-ll-white/62 bg-ll-white/92 shadow-[0_6px_14px_color-mix(in_srgb,var(--color-ll-gray)_13%,transparent)]"
+					? "border-ll-white/62 bg-ll-white shadow-[0_6px_14px_color-mix(in_srgb,var(--color-ll-gray)_13%,transparent)]"
 					: "border-transparent bg-transparent shadow-none",
 				layoutTileColumnClassMap[colSpan],
 				layoutTileRowClassMap[rowSpan],
