@@ -1,0 +1,93 @@
+.ll-tap-burst,
+.ll-tap-trail {
+	background: currentColor;
+	mask-image: radial-gradient(
+		closest-side,
+		transparent 50%,
+		color-mix(in srgb, var(--color-ll-black) 6%, transparent) 65%,
+		color-mix(in srgb, var(--color-ll-black) 31%, transparent) 80%,
+		color-mix(in srgb, var(--color-ll-black) 78%, transparent) 93%,
+		transparent
+	);
+	animation-fill-mode: both;
+}
+
+.ll-tap-burst {
+	animation-name: ll-tap-grow, ll-tap-flash;
+	animation-timing-function: cubic-bezier(0.33333, 0.76427, 0.66667, 1), linear;
+}
+
+.ll-tap-trail {
+	animation-name: ll-tap-shrink, ll-tap-afterglow;
+	animation-timing-function: cubic-bezier(0.33333, 0.66667, 0.66667, 1), linear;
+}
+
+@keyframes ll-tap-grow {
+	from {
+		scale: 0.425;
+	}
+	to {
+		scale: 1;
+	}
+}
+
+@keyframes ll-tap-shrink {
+	from {
+		scale: 1;
+	}
+	to {
+		scale: 0;
+	}
+}
+
+@keyframes ll-tap-flash {
+	0%,
+	9.71% {
+		color: var(--color-ll-true-white);
+	}
+	25.3% {
+		opacity: 1;
+	}
+	29.41% {
+		color: var(--color-ll-tap-yellow);
+	}
+	52.06% {
+		color: var(--color-ll-tap-peach);
+	}
+	59.12% {
+		opacity: 0.294;
+	}
+	75.59% {
+		color: var(--color-ll-tap-pink);
+	}
+	100% {
+		color: var(--color-ll-tap-red);
+		opacity: 0;
+	}
+}
+
+@keyframes ll-tap-afterglow {
+	0% {
+		color: var(--color-ll-true-white);
+		opacity: 1;
+	}
+	17.35% {
+		color: var(--color-ll-tap-yellow);
+	}
+	38.82% {
+		color: var(--color-ll-tap-peach);
+	}
+	64.71% {
+		color: var(--color-ll-tap-pink);
+	}
+	79.7% {
+		opacity: 0.588;
+	}
+	84.41% {
+		color: var(--color-ll-tap-red);
+	}
+	100% {
+		color: var(--color-ll-tap-red);
+		opacity: 0;
+	}
+}

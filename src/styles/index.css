@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "simplebar/dist/simplebar.css";
 @import "../Components/Patterns/AppShell/stage.css";
+@import "../Components/System/TapEffect/effect.css";
 
 @source "../**/*.{ts,tsx}";
 
@@ -32,6 +33,10 @@
 	--color-ll-badge-orange: #fc9060;
 	--color-ll-badge-red: #fa575e;
 	--color-ll-true-white: #ffffff;
+	--color-ll-tap-yellow: #fffe7e;
+	--color-ll-tap-peach: #ffb795;
+	--color-ll-tap-pink: #ff7cc8;
+	--color-ll-tap-red: #ff4269;
 	--color-ll-black: #000000;
 }
 
@@ -149,31 +154,6 @@
 	}
 	100% {
 		opacity: 0.2;
-	}
-}
-
-@keyframes ll-tap-effect {
-	0% {
-		scale: 1;
-		opacity: 1;
-	}
-	20% {
-		opacity: 1;
-	}
-	100% {
-		scale: 0;
-		opacity: 0;
-	}
-}
-
-@keyframes ll-tap-effect-burst {
-	0% {
-		scale: 1;
-		opacity: 1;
-	}
-	100% {
-		scale: 2.2;
-		opacity: 0;
 	}
 }
 
