@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Dropdown } from "../../../src/Components/System/Dropdown";
 import { Button } from "../../../src/Components/System/Button";
 import {
 	FormInputField,
@@ -27,6 +28,7 @@ const destinationOptions = [
 ];
 
 export function FormModalPreview() {
+	const [category, setCategory] = useState("option-01");
 	const [destination, setDestination] = useState<string>("");
 	const [nickname, setNickname] = useState<string>("");
 	const [formMessage, setFormMessage] = useState<string>("");
@@ -44,6 +46,12 @@ export function FormModalPreview() {
 				</SystemModalHeader>
 				<SystemModalBody padding="default">
 					<FormStack>
+						<Dropdown
+							label="項目"
+							options={destinationOptions}
+							value={category}
+							onValueChange={setCategory}
+						/>
 						<FormSelectField
 							label="項目A"
 							required
