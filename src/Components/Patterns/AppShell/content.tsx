@@ -94,6 +94,7 @@ export interface LayoutPageDefinition {
 
 export interface LayoutProps {
 	stage?: HomeStageProps;
+	featuredLinks?: ReactNode;
 	actions?: LayoutAction[];
 	backAction?: LayoutAction;
 	canGoBackToPage?: boolean;
@@ -179,6 +180,7 @@ function toLayoutTileDefinitions(
 }
 
 function HomeLayout({
+	featuredLinks,
 	stage,
 	backAction,
 	canGoBackToPage = false,
@@ -272,6 +274,7 @@ function HomeLayout({
 				/>
 			) : null}
 			<HomeLayoutSheet
+				featuredLinks={featuredLinks}
 				isMenuOpen={isMenuOpen}
 				isMenuVisible={isMenuVisible}
 				onBannerClick={() => {

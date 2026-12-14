@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 import {
 	homeMenuEnterAnimationClass,
 	homeMenuExitAnimationClass,
@@ -42,6 +42,7 @@ export interface LayoutTileDefinition {
 }
 
 interface HomeLayoutSheetProps {
+	featuredLinks?: ReactNode;
 	isMenuOpen: boolean;
 	isMenuVisible: boolean;
 	onBannerClick: () => void;
@@ -52,6 +53,7 @@ interface HomeLayoutSheetProps {
 }
 
 export function HomeLayoutSheet({
+	featuredLinks,
 	isMenuOpen,
 	isMenuVisible,
 	onBannerClick,
@@ -67,6 +69,8 @@ export function HomeLayoutSheet({
 	return (
 		<LayoutSheet
 			role="dialog"
+			inert={!isMenuOpen}
+			data-featured={featuredLinks ? "" : undefined}
 			aria-modal="true"
 			aria-hidden={!isMenuOpen}
 			className={
@@ -75,7 +79,10 @@ export function HomeLayoutSheet({
 					: `pointer-events-none ${homeMenuExitAnimationClass}`
 			}
 		>
-			<LayoutSheetStack>
+			<LayoutSheetStack className={featuredLinks ? "ll-home-columns" : ""}>
+				{featuredLinks && (
+					<div className="ll-home-features">{featuredLinks}</div>
+				)}
 				{topBanners.map((banner) => (
 					<LayoutImageBanner
 						key={banner.id}

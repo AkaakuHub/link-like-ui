@@ -19,6 +19,7 @@ export function ComponentsPreview() {
 		return (
 			<HomeScreen
 				banners={[]}
+				featuredLinks={<a href="/">Example</a>}
 				menuItems={[{ label: "Example", onClick: () => globalThis.history.back() }]}
 				stage={{
 					header: <header>Home</header>,

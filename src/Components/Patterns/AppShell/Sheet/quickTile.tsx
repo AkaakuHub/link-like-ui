@@ -182,6 +182,7 @@ export function LayoutQuickTile({
 }: LayoutQuickTileProps) {
 	return (
 		<LayoutTile
+			aria-label={label}
 			className={cn(
 				"aspect-square min-h-0 w-[calc(100%-0.08rem)] justify-self-center self-center p-1 text-center",
 				className,

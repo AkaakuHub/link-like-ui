@@ -6,7 +6,11 @@
 	justify-content: center;
 	gap: clamp(0.65rem, 2vw, 2rem);
 	padding: clamp(2rem, 8dvh, 6rem) 0.75rem clamp(1.25rem, 4dvh, 3.5rem);
-	background: linear-gradient(to top, var(--color-ll-white), transparent);
+	background: linear-gradient(
+		to top,
+		color-mix(in srgb, var(--color-ll-black) 35%, transparent),
+		transparent
+	);
 }
 
 .ll-home-actions > * {
@@ -30,10 +34,88 @@
 @media (max-width: 480px) and (min-height: 600px) {
 	.ll-home-actions {
 		flex-direction: column;
-		padding-bottom: 7dvh;
+		padding-bottom: 6dvh;
 	}
 
 	.ll-home-actions > * {
 		width: min(16rem, 78vw);
+	}
+}
+
+.ll-home-features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(0.6rem, 1.8dvh, 1.25rem) 0.5rem;
+}
+
+.ll-home-features > * {
+	--accent: var(--color-ll-system-right);
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	overflow: hidden;
+	min-height: clamp(3.75rem, 9dvh, 5.75rem);
+	padding-inline: 5%;
+	color: var(--color-ll-white);
+	font-weight: 700;
+	font-size: clamp(0.85rem, 4vw, 1.1rem);
+	text-align: right;
+	text-shadow: 0 1px 4px
+		color-mix(in srgb, var(--color-ll-gray) 55%, transparent);
+	border-radius: 1rem;
+	background:
+		linear-gradient(120deg, transparent 25%, var(--color-ll-white) 210%),
+		linear-gradient(115deg, var(--color-ll-system-left), var(--accent) 72%);
+	box-shadow: 0 4px 10px
+		color-mix(in srgb, var(--color-ll-gray) 16%, transparent);
+}
+
+.ll-home-features > :nth-child(-n + 3) {
+	grid-column: span 2;
+	font-size: clamp(1.12rem, 5vw, 1.5rem);
+}
+
+.ll-home-features > :nth-child(2) {
+	--accent: var(--color-ll-pink);
+}
+
+.ll-home-features > :nth-child(3) {
+	--accent: var(--color-ll-orange);
+}
+
+.ll-home-features > :nth-child(4) {
+	--accent: var(--color-ll-label);
+}
+
+.ll-home-features svg {
+	position: absolute;
+	inset-inline-start: 6%;
+	z-index: -1;
+	height: 116%;
+	width: auto;
+	opacity: 0.48;
+	transform: rotate(-12deg);
+}
+
+.ll-home-features > :is(:hover, :focus-visible) {
+	filter: brightness(1.1);
+}
+
+@media (min-width: 760px) and (max-height: 760px) {
+	[data-featured][role="dialog"] {
+		max-width: 45rem;
+	}
+
+	.ll-home-columns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.25rem;
+		align-items: center;
+	}
+
+	.ll-home-features {
+		margin-bottom: 0;
 	}
 }
