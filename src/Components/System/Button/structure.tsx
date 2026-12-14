@@ -8,7 +8,7 @@ type ButtonSize = "sm" | "md" | "lg" | "modal";
 type ButtonRadius = "default" | "dialog";
 type ButtonWidth = "auto" | "dialog";
 
-const buttonVariants = tv({
+export const buttonVariants = tv({
 	base: "inline-flex items-center justify-center gap-[0.4rem] border border-none font-semibold leading-none tracking-[0.01em] transition-[filter,transform,background-color,color,border-color] duration-150 ease-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ll-label disabled:cursor-not-allowed disabled:bg-ll-disabled hover:brightness-80 disabled:hover:brightness-100",
 	variants: {
 		variant: {

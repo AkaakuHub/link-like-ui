@@ -1,1 +1,1 @@
-export { Button, type ButtonProps } from "./structure";
+export { Button, type ButtonProps, buttonVariants } from "./structure";
