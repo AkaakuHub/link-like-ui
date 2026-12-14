@@ -4,12 +4,12 @@ import { defineConfig } from "tsdown";
 
 function collectEntryFiles(): Record<string, string> {
 	const entryFiles: Record<string, string> = {};
-	const families = readdirSync("src", { withFileTypes: true }).filter((entry) =>
-		entry.isDirectory(),
-	);
+	const families = readdirSync("src/Components", {
+		withFileTypes: true,
+	}).filter((entry) => entry.isDirectory());
 
 	for (const family of families) {
-		const familyPath = `src/${family.name}`;
+		const familyPath = `src/Components/${family.name}`;
 		const components = readdirSync(familyPath, { withFileTypes: true }).filter(
 			(entry) => entry.isDirectory(),
 		);

@@ -5,6 +5,7 @@
 	"description": "A certain UI library that looks like Link-Like-OS.",
 	"license": "MIT",
 	"exports": {
+		"./styles.css": "./dist/styles/index.css",
 		"./*": {
 			"types": "./dist/*/index.d.ts",
 			"import": "./dist/*/index.js"
@@ -18,7 +19,7 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "pnpm run build:js && pnpm run build:css && node ./scripts/build-style.mjs",
+		"build": "pnpm run build:js && pnpm run build:css",
 		"build:css": "tailwindcss -i ./src/styles/index.css -o ./dist/styles/index.css --minify",
 		"build:js": "tsdown",
 		"play": "vite",
