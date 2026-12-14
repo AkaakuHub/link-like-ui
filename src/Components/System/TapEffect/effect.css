@@ -18,8 +18,9 @@
 }
 
 .ll-tap-trail {
-	animation-name: ll-tap-shrink, ll-tap-afterglow;
-	animation-timing-function: cubic-bezier(0.33333, 0.66667, 0.66667, 1), linear;
+	animation-name: ll-tap-shrink, ll-tap-afterglow, ll-tap-travel;
+	animation-timing-function:
+		cubic-bezier(0.33333, 0.66667, 0.66667, 1), linear, linear;
 }
 
 @keyframes ll-tap-grow {
@@ -89,5 +90,14 @@
 	100% {
 		color: var(--color-ll-tap-red);
 		opacity: 0;
+	}
+}
+
+@keyframes ll-tap-travel {
+	from {
+		transform: var(--ll-travel-from);
+	}
+	to {
+		transform: translate(0, 0);
 	}
 }

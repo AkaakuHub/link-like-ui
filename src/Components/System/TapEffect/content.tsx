@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { TapEffectLayer, TapEffectRing, TapEffectRoot } from "./structure";
 
@@ -7,6 +7,9 @@ interface TapEffectItem {
 	kind: "initial" | "trail";
 	x: number;
 	y: number;
+	dx: number;
+	dy: number;
+	travelMs: number;
 }
 
 export interface TapEffectProps
@@ -27,38 +30,60 @@ function PointerEffects({
 	const nextId = useRef(0);
 
 	useEffect(() => {
-		let pointer: number | null = null;
-		let nextTrail = 0;
-		function emit(event: PointerEvent, kind: TapEffectItem["kind"]) {
-			const item = {
+		let last: PointerEvent | null = null;
+		let pending: PointerEvent | null = null;
+		let frame = 0;
+
+		function emit(event: PointerEvent) {
+			const previous = last ?? event;
+			const item: TapEffectItem = {
 				id: nextId.current++,
-				kind,
+				kind: last ? "trail" : "initial",
 				x: event.clientX,
 				y: event.clientY,
+				dx: previous.clientX - event.clientX,
+				dy: previous.clientY - event.clientY,
+				travelMs: Math.min(32, event.timeStamp - previous.timeStamp),
 			};
-			setEffects((current) => [...current, item]);
+			last = event;
+			setEffects((current) => [...current.slice(-99), item]);
 		}
 
 		function down(event: PointerEvent) {
 			if (!event.isPrimary || event.button !== 0) return;
-			pointer = event.pointerId;
-			nextTrail = 0;
-			emit(event, "initial");
+			last = null;
+			pending = null;
+			emit(event);
+		}
+
+		function flush() {
+			frame = 0;
+			if (
+				pending &&
+				last &&
+				(pending.clientX !== last.clientX || pending.clientY !== last.clientY)
+			)
+				emit(pending);
+			pending = null;
 		}
 
 		function move(event: PointerEvent) {
 			if (
-				event.pointerId !== pointer ||
+				!last ||
+				event.pointerId !== last.pointerId ||
 				!(event.buttons & 1) ||
-				event.timeStamp < nextTrail
+				event.timeStamp - last.timeStamp < intervalMs
 			)
 				return;
-			nextTrail = event.timeStamp + intervalMs;
-			emit(event, "trail");
+			pending = event;
+			if (!frame) frame = requestAnimationFrame(flush);
 		}
 
 		function release(event: PointerEvent) {
-			if (event.pointerId === pointer) pointer = null;
+			if (event.pointerId !== last?.pointerId) return;
+			cancelAnimationFrame(frame);
+			flush();
+			last = null;
 		}
 
 		const controller = new AbortController();
@@ -67,22 +92,31 @@ function PointerEffects({
 		window.addEventListener("pointermove", move, options);
 		window.addEventListener("pointerup", release, options);
 		window.addEventListener("pointercancel", release, options);
-		return () => controller.abort();
+		return () => {
+			controller.abort();
+			cancelAnimationFrame(frame);
+		};
 	}, [intervalMs]);
 
 	return (
 		<TapEffectLayer aria-hidden="true">
-			{effects.map(({ id, x, y, kind }) => (
+			{effects.map(({ id, x, y, kind, dx, dy, travelMs }) => (
 				<TapEffectRing
 					key={id}
 					className={kind === "initial" ? "ll-tap-burst" : "ll-tap-trail"}
 					size={kind === "initial" ? size * 2 : size}
-					style={{
-						left: x,
-						top: y,
-						translate: "-50% -50%",
-						animationDuration: `${kind === "initial" ? durationMs : durationMs * 4}ms`,
-					}}
+					style={
+						{
+							left: x,
+							top: y,
+							translate: "-50% -50%",
+							"--ll-travel-from": `translate(${dx}px,${dy}px)`,
+							animationDuration:
+								kind === "initial"
+									? `${durationMs}ms`
+									: `${durationMs * 4}ms, ${durationMs * 4}ms, ${travelMs}ms`,
+						} as CSSProperties
+					}
 					onAnimationEnd={(event) => {
 						if (
 							event.animationName === "ll-tap-grow" ||
@@ -103,7 +137,7 @@ export function TapEffect({
 	children,
 	disabled,
 	durationMs = 250,
-	intervalMs = 20,
+	intervalMs = 0,
 	size = 50,
 	...props
 }: TapEffectProps) {
