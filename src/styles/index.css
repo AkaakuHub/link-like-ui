@@ -3,6 +3,12 @@
 @import "../Components/Patterns/AppShell/stage.css";
 @import "../Components/System/TapEffect/effect.css";
 
+@import "./live/common.css";
+@import "./live/jacket.css";
+@import "./live/stage.css";
+@import "./liveShow.css";
+@import "./live/button.css";
+@import "./liveDialogs.css";
 @source "../**/*.{ts,tsx}";
 
 @theme {
@@ -181,4 +187,25 @@
 
 .ll-system-modal-scrollbar .simplebar-scrollbar.simplebar-visible::before {
 	opacity: 1;
+}
+
+@font-face {
+	font-family: "Noto Sans JP";
+	font-weight: 500;
+	src: url("../assets/fonts/NotoSansJP-Medium.ttf") format("truetype");
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Rodin Pro B";
+	font-weight: 700;
+	src: url("../assets/fonts/RodinPro-B.ttf") format("truetype");
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Rodin Pro EB";
+	font-weight: 800;
+	src: url("../assets/fonts/RodinPro-EB.ttf") format("truetype");
+	font-display: block;
 }

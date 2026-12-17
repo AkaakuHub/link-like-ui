@@ -1,0 +1,95 @@
+[data-song-flow] [data-screen] button[data-rhythm-game] {
+	--rim: linear-gradient(#736e70 86px, #736d70db 86px 87px, #74707040 87px);
+	clip-path: path(
+		"M15 0H276Q286 0 289 10L307 70Q311 88 293 88H31Q20 88 17 77L1 19Q-3 0 15 0Z"
+	);
+	width: 308px;
+	min-width: 308px;
+	height: 88px;
+	font-size: 30px;
+	font-family: "Rodin Pro B", sans-serif;
+	font-weight: 700;
+	justify-content: center;
+	align-items: center;
+	padding: 0;
+	text-align: center;
+	line-height: 1;
+	transition: transform 0.10000000149011612s linear;
+	display: inline-flex;
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	&::before {
+		background-image: linear-gradient(
+			#ffffff 82px,
+			#ebebeb 82px 83px,
+			#969294 83px
+		);
+		clip-path: path(
+			"M15 4H276Q283 4 285 11L303 71Q305 84 293 84H31Q24 84 22 76L5.5 18Q2 4 15 4Z"
+		);
+	}
+	&::after {
+		clip-path: path(
+			"M15 9H276Q280 9 281 13L298.5 72Q300 79 294 79H31Q27 79 26 75L10 17Q8 9 15 9Z"
+		);
+		background:
+			linear-gradient(transparent 77px, #3eccb3 77px 78px, #c7f0e9 78px),
+			radial-gradient(
+				ellipse 164px 54px at 154px -8.3px,
+				#6dd9c6 99%,
+				#1ec4a7 101%
+			);
+	}
+	&,
+	&:hover,
+	&:disabled {
+		background: var(--rim);
+		color: #ffffff;
+		box-shadow: none;
+	}
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border: 0;
+		border-image: none;
+		background-color: #ffffff;
+		filter: none;
+	}
+	&[data-cancel] {
+		--rim: linear-gradient(#736e70 87px, #746d704b 87px);
+		clip-path: path(
+			"M15 0H270Q281 0 285 11L306 69Q312 88 292 88H36Q24 88 21 78L1 19Q-4 0 15 0Z"
+		);
+		&::before {
+			background-image: linear-gradient(#ffffff 83px, #9c999a 83px);
+			clip-path: path(
+				"M15 4H270Q278 4 281 13L302 71Q306 84 293 84H36Q28 84 25 76L6 18Q1 4 15 4Z"
+			);
+		}
+		&::after {
+			clip-path: path(
+				"M15 9H270Q275 9 276 14L297 72Q299 79 293 79H36Q31 79 30 74L11 17Q8 9 15 9Z"
+			);
+			background:
+				linear-gradient(transparent 78px, #f9f6f4 78px),
+				radial-gradient(
+					ellipse 164px 54px at 154px -8.3px,
+					#f3ebe6 99%,
+					#ece1d8 101%
+				);
+		}
+	}
+	&:active {
+		transform: scale(0.8999999761581421);
+	}
+	&:focus-visible {
+		background: #7bb3fd;
+	}
+	&:disabled {
+		filter: brightness(0.7019607722759247);
+	}
+}

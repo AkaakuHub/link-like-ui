@@ -1,0 +1,1615 @@
+[data-song-flow] [data-screen="show"] {
+	background-position: center;
+	background-size: cover;
+	font-family: "Rodin Pro EB", sans-serif;
+	font-weight: 800;
+	font-synthesis: none;
+	&[data-level="normal"] {
+		--level: #36d6e0;
+		background-image: url("/song-flow/out_game_bg_image_101.png");
+	}
+	&[data-level="hard"] {
+		--level: #ffb32f;
+		background-image: url("/song-flow/out_game_bg_image_102.png");
+	}
+	&[data-level="expert"] {
+		--level: #fd5b91;
+		background-image: url("/song-flow/out_game_bg_image_103.png");
+	}
+	&[data-level="master"] {
+		--level: #9370d5;
+		background-image: url("/song-flow/out_game_bg_image_104.png");
+	}
+	& [data-toolbar] {
+		position: absolute;
+		inset: 0 0 auto;
+		height: 0;
+		& [data-rank] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 80px;
+			background-color: #696365;
+			color: #ffffff;
+			font-size: 18px;
+			position: absolute;
+			left: 36.4px;
+			top: 26.2px;
+			width: 150px;
+			height: 150px;
+			box-shadow: inset 0 0 0 4px #68dafd;
+			flex-direction: column;
+			border: 5px solid #ffffff;
+			background-image: linear-gradient(90deg, #68dafd, #928cff);
+			z-index: 1;
+			& b {
+				font-size: 56px;
+			}
+		}
+		& [data-user] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 80px;
+			background-color: #696365;
+			color: #ffffff;
+			font-size: 26px;
+			position: absolute;
+			left: 137.6px;
+			top: 59.51px;
+			width: 358.75px;
+			height: 60.58px;
+			& i {
+				position: absolute;
+				left: 48px;
+				top: 6px;
+				width: 48px;
+				height: 48px;
+				background:
+					url("/song-flow/ui_sc2_ic_user.png") center / contain no-repeat;
+			}
+		}
+		& button[data-filter] {
+			position: absolute;
+			left: calc(100% - 1407px);
+			top: 65px;
+			width: 52px;
+			height: 52px;
+			border-radius: 50%;
+			background:
+				url("/song-flow/ui_sc2_ic_filter.png") center / contain no-repeat;
+			background-color: #ece1d8;
+		}
+		& [data-screen] select {
+			position: absolute;
+			left: calc(100% - 1336.5px);
+			top: 64px;
+			width: 195px;
+			height: 52px;
+			background-color: #ece1d8;
+			color: #696365;
+			border-radius: 50px;
+			font-size: 25px;
+			text-align: center;
+		}
+		& [data-rating] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 80px;
+			background-color: #696365;
+			color: #ffffff;
+			font-size: 26px;
+			position: absolute;
+			left: calc(100% - 1117.7px);
+			top: 64.89px;
+			width: 200px;
+			height: 49.8px;
+			& i {
+				position: absolute;
+				left: -16px;
+				top: -6px;
+				width: 60px;
+				height: 60px;
+				background:
+					url("/song-flow/ui_sc2_ic_rate.png") center / contain no-repeat;
+			}
+		}
+		& [data-pp] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 80px;
+			background-color: #696365;
+			color: #ffffff;
+			font-size: 26px;
+			position: absolute;
+			left: calc(100% - 872.5999999999999px);
+			top: 64.89px;
+			width: 348.77px;
+			height: 49.8px;
+			& i {
+				position: absolute;
+				left: -16px;
+				top: -6px;
+				width: 60px;
+				height: 60px;
+				background:
+					url("/song-flow/ui_sc2_ic_play_pt.png") center / contain no-repeat;
+			}
+		}
+		& [data-jewels] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 80px;
+			background-color: #696365;
+			color: #ffffff;
+			font-size: 26px;
+			position: absolute;
+			left: calc(100% - 468.23px);
+			top: 65.3px;
+			width: 257.53px;
+			height: 50px;
+		}
+		& button[data-home] {
+			position: absolute;
+			left: auto;
+			top: 30px;
+			width: 120px;
+			height: 120px;
+			right: 40px;
+			border-radius: 50%;
+			border: 4px solid #696365;
+			background-color: #ece1d8;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			& i {
+				width: 46px;
+				height: 66px;
+				background:
+					url("/song-flow/ui_sc2_ic_home.png") center / contain no-repeat;
+			}
+		}
+	}
+	& [data-side] {
+		position: absolute;
+		right: 13px;
+		top: 185px;
+		display: grid;
+		gap: 20px;
+		& button {
+			position: relative;
+			width: 170px;
+			height: 170px;
+			isolation: isolate;
+			color: #696365;
+			font-size: 26px;
+			font-weight: 800;
+			letter-spacing: -1px;
+			&::before {
+				content: "";
+				position: absolute;
+				left: 24px;
+				top: 29px;
+				width: 120px;
+				height: 120px;
+				border-radius: 50%;
+				border: 4px solid #696365;
+				box-shadow:
+					inset 0 0 0 5px #ffffff,
+					0 3px 1px #69636555;
+				background:
+					radial-gradient(
+						ellipse 145px 46px at 52% 10%,
+						#ffffff80 99%,
+						transparent
+					),
+					radial-gradient(circle, #ffffff80 0 3px, transparent 3.5px) 0 0 / 12px
+					12px,
+					radial-gradient(circle, #ffffff80 0 3px, transparent 3.5px) 6px 6px /
+					12px 12px,
+					#ece1d8;
+				z-index: -1;
+			}
+			& span {
+				position: absolute;
+				left: 0;
+				top: 94px;
+				width: 170px;
+				height: 34px;
+				-webkit-text-stroke: 7px #ffffff;
+				paint-order: stroke fill;
+				z-index: 1;
+			}
+			& [data-box] {
+				position: absolute;
+				left: 47px;
+				top: 20px;
+				width: 74px;
+				height: 66px;
+				background: #714932;
+				clip-path: polygon(0 16%, 49% 0, 100% 16%, 91% 79%, 50% 100%, 9% 79%);
+				&::before {
+					content: "";
+					position: absolute;
+					inset: 4px;
+					clip-path: inherit;
+					background:
+						linear-gradient(
+							102deg,
+							transparent 28%,
+							#ff92d8 29% 41%,
+							transparent 42% 61%,
+							#ff92d8 62% 74%,
+							transparent 75%
+						),
+						linear-gradient(90deg, #fff7e6 50%, #eadabf 50%);
+				}
+			}
+			& [data-ribbon] {
+				position: absolute;
+				left: 56px;
+				top: 16px;
+				width: 55px;
+				height: 27px;
+				background: linear-gradient(135deg, #ff92d8, #ffcbe9, #ff92d8);
+				border-radius: 45% 60%;
+				rotate: -10deg;
+				clip-path: polygon(
+					0 6%,
+					24% 0,
+					50% 47%,
+					80% 6%,
+					100% 25%,
+					80% 96%,
+					47% 71%,
+					10% 100%
+				);
+			}
+		}
+	}
+	& [data-footer] {
+		position: absolute;
+		left: calc(50% - 259px);
+		top: calc(100% - 160px);
+		width: 758px;
+		height: 180px;
+		& button {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: absolute;
+			color: #696365;
+			font-size: 19.17px;
+			top: 74.375px;
+			width: 244.17px;
+			height: 83.65px;
+			& > span {
+				position: relative;
+				z-index: 1;
+			}
+			& [data-shell] {
+				position: absolute;
+				inset: 0;
+				filter: drop-shadow(3.09px 3.4px 0 rgb(0 0 0 / 24%));
+				&::before {
+					content: "";
+					position: absolute;
+					inset: 0;
+					clip-path: path(
+						"M29 0.5H231Q248 0.5 243 18L225 73Q222 84 213 84H13Q-4 84 1 66L18 10Q21 0.5 29 0.5Z"
+					);
+					background-color: #736e70;
+					pointer-events: none;
+				}
+				&::after {
+					content: "";
+					position: absolute;
+					inset: 4px;
+					clip-path: path(
+						"M26 0.5H226Q239 0.5 235 14L217 68Q215 76 207 76H10Q-2 76 1 63L18 8Q20 0.5 26 0.5Z"
+					);
+					background-color: #ffffff;
+					pointer-events: none;
+				}
+			}
+			& [data-gloss] {
+				position: absolute;
+				overflow: hidden;
+				pointer-events: none;
+				content: "";
+				inset: 9px;
+				clip-path: path(
+					"M23 0.5H220Q229 0.5 226 9L208 60Q206 66 201 66H6Q-1 66 1 58L17 6Q19 0.5 23 0.5Z"
+				);
+				background-color: #ece1d8;
+				&::before {
+					content: "";
+					position: absolute;
+					left: -6.81px;
+					top: -41.35px;
+					width: 251.99px;
+					height: 74.9px;
+					border-radius: 50%;
+					background-color: #ffffff;
+					opacity: 0.34901960784313724;
+				}
+				&::after {
+					content: "";
+					position: absolute;
+					left: 74.62px;
+					top: -98.39px;
+					width: 178.7px;
+					height: 178.7px;
+					background:
+						url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+					opacity: 0.2980392156862745;
+				}
+			}
+			&::before {
+				content: "";
+				position: absolute;
+				left: 92.085px;
+				top: -44.675px;
+				width: 60px;
+				height: 60px;
+				z-index: 1;
+			}
+			& span {
+				padding-top: 14px;
+			}
+		}
+		& button[data-link="event"] {
+			left: 12.405px;
+			&::before {
+				background:
+					url("/song-flow/ui_sc2_ic_footer_button_event.png") center / contain
+					no-repeat;
+			}
+		}
+		& button[data-link="training"] {
+			left: 256.815px;
+			&::before {
+				background:
+					url("/song-flow/ui_sc2_ic_footer_button_training.png") center /
+					contain no-repeat;
+			}
+		}
+		& button[data-link="formation"] {
+			left: 507.915px;
+			&::before {
+				background:
+					url("/song-flow/ui_sc2_ic_footer_button_formation.png") center /
+					contain no-repeat;
+			}
+		}
+	}
+	& button[data-ok] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: absolute;
+		color: #696365;
+		font-size: 50.2px;
+		left: calc(50% + 506.72px);
+		top: calc(100% - 141.5px);
+		width: 393px;
+		height: 143px;
+		& > span {
+			position: relative;
+			z-index: 1;
+		}
+		& [data-shell] {
+			position: absolute;
+			inset: 0;
+			filter: drop-shadow(8.1px 5.7px 0 rgb(0 0 0 / 24%));
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				clip-path: path(
+					"M57 0H368A25 25 0 0 1 391.5 33L360 126A25 25 0 0 1 336 143H25A25 25 0 0 1 1.5 110L33 17A25 25 0 0 1 57 0Z"
+				);
+				background-color: #736e70;
+				pointer-events: none;
+			}
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 5px;
+				clip-path: path(
+					"M51 1H364A19 19 0 0 1 382 26L350 119A19 19 0 0 1 332 132H19A19 19 0 0 1 1 107L33 14A19 19 0 0 1 51 1Z"
+				);
+				background-color: #ffffff;
+				pointer-events: none;
+			}
+		}
+		& [data-gloss] {
+			position: absolute;
+			overflow: hidden;
+			pointer-events: none;
+			content: "";
+			inset: 10px;
+			clip-path: path(
+				"M46 1H359A14 14 0 0 1 372 20L340 113A14 14 0 0 1 327 122H14A14 14 0 0 1 1 103L33 10A14 14 0 0 1 46 1Z"
+			);
+			background-color: #1ec4a7;
+			&::before {
+				content: "";
+				position: absolute;
+				left: -9.945px;
+				top: -50.49px;
+				width: 392.89px;
+				height: 116.78px;
+				border-radius: 50%;
+				background-color: #ffffff;
+				opacity: 0.34901960784313724;
+			}
+			&::after {
+				content: "";
+				position: absolute;
+				left: 167.835px;
+				top: -108.465px;
+				width: 246.13px;
+				height: 246.13px;
+				background:
+					url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+				opacity: 0.2980392156862745;
+			}
+		}
+		& span {
+			-webkit-text-stroke: 8px #ffffff;
+			paint-order: stroke fill;
+			padding-right: 28.22px;
+		}
+		&::after {
+			content: "";
+			position: absolute;
+			left: 252.045px;
+			top: 11.845px;
+			width: 119.31px;
+			height: 119.31px;
+			z-index: 1;
+			background:
+				url("/song-flow/ui_sc2_ic_footer_button_live.png") center / contain
+				no-repeat;
+		}
+	}
+	&[data-prepare] {
+		& [data-prepare-status] {
+			position: absolute;
+			width: 1920px;
+			height: 198px;
+			left: calc(50% - 960px);
+			bottom: 0;
+			font-family: "Rodin Pro B", sans-serif;
+			font-weight: 700;
+			font-size: 22px;
+			color: #ffffff;
+			& [data-no-center] {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				height: 100%;
+				font-size: 26px;
+				font-weight: inherit;
+			}
+			& article {
+				position: absolute;
+				left: 123px;
+				top: 0;
+				width: 680px;
+				height: 198px;
+				background: #342d2fe6;
+				border-radius: 24px;
+				overflow: hidden;
+				& img {
+					position: absolute;
+					left: 27.5px;
+					top: 21px;
+					width: 113px;
+					height: 156px;
+				}
+				& small {
+					position: absolute;
+					left: 37.5px;
+					top: 163px;
+					width: 93px;
+					height: 24px;
+					background: #696365;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					font-size: 16px;
+					border-radius: 12px;
+				}
+				& div {
+					position: absolute;
+					left: 163px;
+					top: 0.5px;
+					width: 517px;
+					height: 199px;
+					overflow-y: auto;
+					padding: 16px;
+				}
+				& span {
+					font-size: 18px;
+					margin-right: 20px;
+				}
+				& p {
+					font-size: 18px;
+					line-height: 1.45;
+				}
+			}
+			& section {
+				position: absolute;
+				left: 810px;
+				top: 0;
+				width: 300px;
+				height: 198px;
+				background: #342d2f;
+				border-radius: 24px;
+			}
+			& [data-parameter] {
+				position: absolute;
+				left: 7.7px;
+				top: 0;
+				width: 280px;
+				height: 24px;
+				display: flex;
+				align-items: center;
+				padding-left: 50px;
+				background-repeat: no-repeat;
+				background-position: left center;
+				background-size: 24px;
+				& span {
+					margin-left: 0;
+				}
+			}
+			& [data-parameter="mental"] {
+				top: 8.8px;
+				color: #86ffcc;
+				background-image: url("../assets/rhythmGameDeckDetail/icon_mental.png");
+				& span {
+					position: absolute;
+					left: 148.9px;
+				}
+			}
+			& [data-parameter="smile"] {
+				top: 42.9px;
+				color: #ff6e7f;
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_smile.png");
+			}
+			& [data-parameter="pure"] {
+				top: 80.2px;
+				color: #94d88a;
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_pure.png");
+			}
+			& [data-parameter="cool"] {
+				top: 119.5px;
+				color: #8dc1e5;
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_cool.png");
+			}
+			& [data-total] {
+				position: absolute;
+				left: 15px;
+				top: 152.6px;
+				width: 270px;
+				height: 45.4px;
+				border-top: 2px solid #696365;
+				display: flex;
+				align-items: center;
+				justify-content: flex-start;
+				padding-left: 5.3px;
+				& span {
+					color: #ffd64e;
+					position: absolute;
+					left: 161.04px;
+					width: 103.95px;
+					text-align: center;
+				}
+			}
+		}
+		& button[data-return] {
+			position: absolute;
+			left: 40px;
+			top: 30px;
+			width: 120px;
+			height: 120px;
+			border-radius: 50%;
+			border: 4px solid #696365;
+			box-shadow: inset 0 0 0 4px #ffffff;
+			background: #ece1d8;
+			& [data-gloss] {
+				position: absolute;
+				overflow: hidden;
+				pointer-events: none;
+				inset: 4px;
+				border-radius: 50%;
+				&::before {
+					content: "";
+					position: absolute;
+					left: -37.725px;
+					top: -2.89px;
+					width: 184.65px;
+					height: 54.89px;
+					border-radius: 50%;
+					background-color: #ffffff;
+					opacity: 0.34901960784313724;
+				}
+				&::after {
+					content: "";
+					position: absolute;
+					left: -26.81px;
+					top: -35.21px;
+					width: 157.62px;
+					height: 157.62px;
+					background:
+						url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+					opacity: 0.2980392156862745;
+				}
+			}
+			&::after {
+				content: "";
+				position: absolute;
+				left: 34px;
+				top: 37px;
+				width: 46px;
+				height: 40px;
+				background:
+					url("../assets/rhythmPrepare/ui_sc2_ic_back.png") center / contain
+					no-repeat;
+			}
+		}
+		& [data-lineup]::before {
+			content: "";
+			position: absolute;
+			left: 77px;
+			top: 0;
+			width: 1766px;
+			height: 590px;
+			border-image:
+				url("../assets/rhythmPrepare/ui_sc2_formation_frame.png") 56 fill / 56px;
+			pointer-events: none;
+		}
+		& button[data-prev] {
+			width: 76.4px;
+			height: 101.6px;
+			position: absolute;
+			top: 244.2px;
+			background-size: contain;
+			background-repeat: no-repeat;
+			left: 38.2px;
+			background-image: url("../assets/rhythmPrepare/ui_sc2_prev_a.png");
+		}
+		& button[data-next] {
+			width: 76.4px;
+			height: 101.6px;
+			position: absolute;
+			top: 244.2px;
+			background-size: contain;
+			background-repeat: no-repeat;
+			right: 38.2px;
+			background-image: url("../assets/rhythmPrepare/ui_sc2_next_a.png");
+		}
+		& [data-lineup-cards] button[data-empty="true"] {
+			border-image:
+				url("../assets/rhythmGameDeckDetail/ui_sc2_card_none.png") 64 fill /
+				64px;
+			&::after {
+				content: "";
+				position: absolute;
+				left: 100px;
+				top: 150.625px;
+				width: 70px;
+				height: 70px;
+				background:
+					url("../assets/rhythmGameDeckDetail/ui_sc2_card_none_plus.png") center
+					/ contain no-repeat;
+			}
+		}
+		& button[data-options] {
+			position: absolute;
+			width: 80px;
+			height: 80px;
+			right: 691px;
+			bottom: 0;
+			border-radius: 50%;
+			border: 4px solid #696365;
+			box-shadow: inset 0 0 0 4px #ffffff;
+			background: #ece1d8;
+			& [data-gloss] {
+				position: absolute;
+				overflow: hidden;
+				pointer-events: none;
+				inset: 4px;
+				border-radius: 50%;
+				&::before {
+					content: "";
+					position: absolute;
+					left: -57.325px;
+					top: -20.5px;
+					width: 184.65px;
+					height: 54.89px;
+					border-radius: 50%;
+					background-color: #ffffff;
+					opacity: 0.2980392156862745;
+				}
+				&::after {
+					content: "";
+					position: absolute;
+					left: -66.81px;
+					top: -75.21px;
+					width: 157.62px;
+					height: 157.62px;
+					background:
+						url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+					opacity: 0.2980392156862745;
+				}
+			}
+			&::after {
+				content: "";
+				position: absolute;
+				left: 16px;
+				top: 16px;
+				width: 40px;
+				height: 40px;
+				background:
+					url("../assets/rhythmPrepare/ic_sc2_setting.png") center / contain
+					no-repeat;
+			}
+		}
+		& button[data-deck-action] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: absolute;
+			width: 232.82px;
+			height: 76.2px;
+			font-size: 24px;
+			color: #696365;
+			top: 41px;
+			& [data-shell] {
+				position: absolute;
+				inset: 0 12.37944042647373px;
+				border-radius: 14px;
+				transform: skewX(-18deg);
+				background: #ece1d8;
+				border: 4px solid #736e70;
+				box-shadow: inset 0 0 0 5px #ffffff;
+				overflow: hidden;
+			}
+			& [data-gloss] {
+				position: absolute;
+				overflow: hidden;
+				pointer-events: none;
+				inset: 5px;
+				border-radius: 6px;
+				&::before {
+					content: "";
+					position: absolute;
+					left: -89.035px;
+					top: -83.18px;
+					width: 392.89px;
+					height: 116.78px;
+					border-radius: 50%;
+					background-color: #ffffff;
+					opacity: 0.34901960784313724;
+				}
+				&::after {
+					content: "";
+					position: absolute;
+					left: 9.655000000000001px;
+					top: -173.265px;
+					width: 246.13px;
+					height: 246.13px;
+					background:
+						url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+					opacity: 0.2980392156862745;
+				}
+			}
+			& span {
+				position: relative;
+			}
+			&[data-deck-action="detail"] {
+				left: 1100.75px;
+			}
+			&[data-deck-action="align"] {
+				left: 1329.57px;
+			}
+			&[data-deck-action="auto"] {
+				left: 1558.39px;
+			}
+		}
+		& [data-swap-note] {
+			position: absolute;
+			left: 856.07px;
+			top: 34.6px;
+			width: 435px;
+			height: 89px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 26px;
+			text-align: center;
+			white-space: pre-line;
+			font-family: "Rodin Pro B", sans-serif;
+			font-weight: 700;
+		}
+		& button[data-consume] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: absolute;
+			width: 230px;
+			height: 143px;
+			font-size: 24px;
+			color: #696365;
+			right: 435px;
+			bottom: 0;
+			& [data-shell] {
+				position: absolute;
+				inset: 0 23.231758280652798px;
+				border-radius: 14px;
+				transform: skewX(-18deg);
+				background: #ece1d8;
+				border: 5px solid #736e70;
+				box-shadow: inset 0 0 0 5px #ffffff;
+				overflow: hidden;
+			}
+			& [data-gloss] {
+				position: absolute;
+				overflow: hidden;
+				pointer-events: none;
+				inset: 5px;
+				border-radius: 6px;
+				&::before {
+					content: "";
+					position: absolute;
+					left: -91.445px;
+					top: -18.379999999999995px;
+					width: 392.89px;
+					height: 116.78px;
+					border-radius: 50%;
+					background-color: #ffffff;
+					opacity: 0.34901960784313724;
+				}
+				&::after {
+					content: "";
+					position: absolute;
+					left: 4.835000000000008px;
+					top: -108.465px;
+					width: 246.13px;
+					height: 246.13px;
+					background:
+						url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+					opacity: 0.2980392156862745;
+				}
+			}
+			& span {
+				position: absolute;
+				left: 23.44px;
+				top: 22px;
+				width: 203.86px;
+				height: 50px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			& b {
+				position: absolute;
+				left: 23.44px;
+				top: 72px;
+				width: 150px;
+				height: 50px;
+				transform: skewX(-18deg);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background: #696365;
+				color: #ffffff;
+				border-radius: 6px;
+				font-family: "Rodin Pro B", sans-serif;
+				font-weight: 700;
+				font-size: 30px;
+			}
+		}
+		& [data-lineup-cards][data-slide] {
+			animation: deckEnter 200ms cubic-bezier(0.333333, 0.666667, 0.666667, 1)
+				both;
+			pointer-events: none;
+		}
+		& [data-slide="left"] {
+			--deck-offset: -2200px;
+		}
+		& [data-slide="right"] {
+			--deck-offset: 2200px;
+		}
+		& [data-lineup-cards][data-exit] {
+			animation-name: deckExit;
+		}
+		& [data-card-change] {
+			position: absolute;
+			inset: 176px 88px 21.85px 89px;
+			font-family: "Rodin Pro B", sans-serif;
+			font-weight: 700;
+			font-size: 24px;
+			& article {
+				background-color: rgb(255 255 255 / 60%);
+				border-radius: 24px;
+				position: absolute;
+				inset: 0 auto 0 0;
+				width: 628px;
+			}
+			& [data-before] {
+				position: absolute;
+				left: 75px;
+				top: 41px;
+				width: 190px;
+				height: 261.25px;
+			}
+			& [data-after] {
+				position: absolute;
+				left: 363px;
+				top: 41px;
+				width: 190px;
+				height: 261.25px;
+			}
+			& img,
+			& [data-slot-empty] {
+				display: block;
+				width: 100%;
+				height: 100%;
+			}
+			& [data-slot-empty] {
+				border-image:
+					url("../assets/rhythmGameDeckDetail/ui_sc2_card_none.png") 64 fill /
+					64px;
+			}
+			& [data-attributes] {
+				position: absolute;
+				left: 30px;
+				top: 364px;
+				width: 568px;
+				height: 108.55px;
+				display: grid;
+				grid-template-columns: 280px 280px;
+				gap: 8px;
+			}
+			& [data-attribute] {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background-repeat: no-repeat;
+				background-size: 32px;
+				background-position: left center;
+			}
+			& [data-attribute="smile"] {
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_smile.png");
+			}
+			& [data-attribute="pure"] {
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_pure.png");
+			}
+			& [data-attribute="cool"] {
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_cool.png");
+			}
+			& [data-attribute="mental"] {
+				background-image: url("../assets/rhythmGameDeckDetail/icon_mental.png");
+			}
+			& [data-center-skill] {
+				position: absolute;
+				inset: 494px 30px 0;
+				overflow-y: auto;
+			}
+			& [data-candidates] {
+				background-color: rgb(255 255 255 / 60%);
+				border-radius: 24px;
+				position: absolute;
+				inset: 0 0 0 650px;
+			}
+			& button[data-detach] {
+				position: absolute;
+				right: 710.575px;
+				top: -141px;
+				width: 143px;
+				height: 50px;
+				background: #ece1d8;
+				border-radius: 25px;
+				font-size: 26px;
+				&:disabled {
+					opacity: 0.5;
+				}
+			}
+			& [data-scroll] {
+				position: absolute;
+				inset: 15px 20px 140px;
+				display: grid;
+				grid-template-columns: repeat(4, 180px);
+				grid-auto-rows: 247.5px;
+				gap: 14px 16px;
+				justify-content: center;
+				padding-top: 10px;
+				& button {
+					width: 180px;
+					height: 247.5px;
+					&:disabled {
+						opacity: 0.5;
+					}
+					&[aria-pressed="true"] {
+						outline: 6px solid #1ec4a7;
+					}
+				}
+			}
+			& button[data-apply] {
+				position: absolute;
+				bottom: 25px;
+				right: 21px;
+				width: 310px;
+				height: 88px;
+				font-size: 28px;
+				border-radius: 16px;
+				background: #1ec4a7;
+				color: #696365;
+				box-shadow:
+					inset 0 0 0 4px #696365,
+					inset 0 0 0 9px #ffffff;
+			}
+		}
+		& [data-track] {
+			position: absolute;
+			left: 180px;
+			top: 58px;
+			width: 580px;
+			height: 65px;
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;
+			font-family: "Rodin Pro B", sans-serif;
+			font-weight: 700;
+			background: #342d2fe6;
+			border-radius: 40px;
+			color: #ffffff;
+			padding-left: 215px;
+			overflow: hidden;
+			white-space: nowrap;
+			& span {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: 150px;
+				height: 65px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 20px;
+				border-radius: 40px;
+				background: var(--level);
+			}
+		}
+		& [data-lineup] {
+			position: absolute;
+			width: 1920px;
+			height: 590px;
+			left: calc(50% - 960px);
+			top: calc(50% - 360px);
+		}
+		& [data-deck-name] {
+			position: absolute;
+			left: 125.2px;
+			top: 43px;
+			width: 680px;
+			height: 65px;
+			padding-left: 25px;
+			text-align: left;
+			border: 0;
+			color: #696365;
+			font-family: "Rodin Pro B", sans-serif;
+			font-weight: 700;
+			font-size: 26px;
+			background: #e3e1e8;
+			border-radius: 32.5px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		& [data-friend-title] {
+			position: absolute;
+			left: 216.5px;
+			top: -38.5px;
+			width: 544px;
+			height: 77px;
+			font-family: "Rodin Pro B", sans-serif;
+			font-weight: 700;
+			font-size: 26px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: #ffffff;
+			background: #696365;
+			border-radius: 40px;
+		}
+		& [data-lineup-cards] {
+			position: absolute;
+			left: 125px;
+			top: 100px;
+			width: 1670px;
+			height: 460px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			& button {
+				width: 270px;
+				height: 371.25px;
+				position: relative;
+				font-family: "Rodin Pro B", sans-serif;
+				font-weight: 700;
+				font-size: 18px;
+				color: #ffffff;
+			}
+			& img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			& [aria-pressed="true"] {
+				outline: 6px solid #1ec4a7;
+			}
+		}
+		& [data-deck-tabs] {
+			position: absolute;
+			left: 524.2px;
+			top: 551.05px;
+			width: 877.4px;
+			height: 80px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8.6px;
+			& button {
+				position: relative;
+				width: 80px;
+				height: 80px;
+				background: #696365;
+				border-radius: 40px;
+				font-size: 24px;
+				&::before {
+					content: "";
+					position: absolute;
+					inset: 4px;
+					border-radius: 36px;
+					background: #ffffff;
+				}
+			}
+			& [data-gloss] {
+				position: absolute;
+				overflow: hidden;
+				pointer-events: none;
+				inset: 8px;
+				border-radius: 32px;
+				background: #ecd9d8;
+				&::before {
+					content: "";
+					position: absolute;
+					left: -57.325px;
+					top: -20.5px;
+					width: 184.65px;
+					height: 54.89px;
+					border-radius: 50%;
+					background-color: #ffffff;
+					opacity: 0.2980392156862745;
+				}
+				&::after {
+					content: "";
+					position: absolute;
+					left: -66.81px;
+					top: -75.21px;
+					width: 157.62px;
+					height: 157.62px;
+					background:
+						url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+					opacity: 0.2980392156862745;
+				}
+			}
+			& [aria-pressed="true"] [data-gloss] {
+				background: #1ec4a7;
+			}
+			& span {
+				position: relative;
+				color: #696365;
+			}
+		}
+		& button[data-ok] {
+			left: auto;
+			right: 67px;
+			bottom: 0;
+			top: auto;
+			width: 379px;
+			font-family: "Rodin Pro EB", sans-serif;
+			font-weight: 800;
+			font-size: 50px;
+			color: #696365;
+			& [data-shell],
+			& [data-gloss] {
+				width: 393px;
+				transform-origin: left;
+				transform: scaleX(0.96437659);
+			}
+			& [data-gloss] {
+				width: 373px;
+			}
+			& span {
+				-webkit-text-stroke: 8px white;
+			}
+			&::after {
+				position: absolute;
+				left: 233.9px;
+				top: 11.5px;
+				width: 120px;
+				height: 120px;
+			}
+		}
+	}
+	& [data-toolbar] select,
+	& [data-generation],
+	& [data-mastery],
+	& button[data-difficulty],
+	& [data-rank],
+	& button[data-filter],
+	& [data-footer],
+	& button[data-ok],
+	& [data-jewels] {
+		font-family: "Rodin Pro B", sans-serif;
+		font-weight: 700;
+		& b {
+			font-weight: inherit;
+		}
+	}
+	& [data-safe] {
+		position: absolute;
+		inset: calc(env(safe-area-inset-top) / var(--show-scale))
+			calc(env(safe-area-inset-right) / var(--show-scale))
+			calc(env(safe-area-inset-bottom) / var(--show-scale))
+			calc(env(safe-area-inset-left) / var(--show-scale));
+	}
+	& [data-list] {
+		position: absolute;
+		left: 0;
+		top: calc(50% - 1010px);
+		width: 1070px;
+		height: 2020px;
+		touch-action: none;
+		user-select: none;
+		overflow: hidden;
+	}
+	& button[data-song] {
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 920px;
+		height: 210px;
+		background-color: #ece1d8;
+		border-radius: 22px;
+		overflow: hidden;
+		text-align: left;
+		& [data-gloss] {
+			position: absolute;
+			overflow: hidden;
+			pointer-events: none;
+			inset: 0;
+			border-radius: 22px;
+			&::before {
+				content: "";
+				position: absolute;
+				left: -0.465px;
+				top: -165.16px;
+				width: 963.35px;
+				height: 286.34px;
+				border-radius: 50%;
+				background-color: #ffffff;
+				opacity: 0.34901960784313724;
+			}
+			&::after {
+				content: "";
+				position: absolute;
+				left: 688.065px;
+				top: -69.935px;
+				width: 295.87px;
+				height: 295.87px;
+				background:
+					url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+				opacity: 0.2980392156862745;
+			}
+		}
+		&[aria-pressed="true"] {
+			background-color: var(--level);
+			color: #ffffff;
+		}
+		&[aria-pressed="true"] [data-caption] {
+			background-color: #ffffff;
+			color: var(--level);
+		}
+		& [data-jacket] {
+			position: absolute;
+			left: -1.165px;
+			top: -6.72px;
+			width: 227.96px;
+			height: 227.96px;
+		}
+		& [data-music-type] {
+			position: absolute;
+			left: 320px;
+			top: 29px;
+			width: 40px;
+			height: 40px;
+			background-position: center;
+			background-size: contain;
+			background-repeat: no-repeat;
+			&[data-music-type="スマイル"] {
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_smile.png");
+			}
+			&[data-music-type="ピュア"] {
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_pure.png");
+			}
+			&[data-music-type="クール"] {
+				background-image: url("../assets/rhythmGameDeckDetail/ui_sukusute_icon_cool.png");
+			}
+		}
+		&::before {
+			content: "";
+			position: absolute;
+			left: 271.5px;
+			top: 79.3px;
+			width: 25px;
+			height: 25px;
+			background:
+				url("/song-flow/ui_sc2_music_select_mic.png") center / contain no-repeat;
+		}
+		& [data-title] {
+			position: absolute;
+			left: 369.27px;
+			top: 23px;
+			width: 485px;
+			height: 50px;
+			font-size: 40px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		& [data-singer] {
+			position: absolute;
+			left: 304.8px;
+			top: 79.3px;
+			width: 552.2px;
+			height: 25px;
+			white-space: nowrap;
+			overflow: hidden;
+			font-size: 25px;
+		}
+		& [data-caption="level"] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 50px;
+			background-color: var(--level);
+			width: 140px;
+			height: 30px;
+			color: #ffffff;
+			font-size: 20px;
+			position: absolute;
+			left: 267.7px;
+			top: 121.6px;
+		}
+		& [data-caption="score"] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 50px;
+			background-color: var(--level);
+			width: 140px;
+			height: 30px;
+			color: #ffffff;
+			font-size: 20px;
+			position: absolute;
+			left: 267.7px;
+			top: 159.5px;
+		}
+		& [data-number="level"] {
+			position: absolute;
+			left: 416.7px;
+			top: 124.1px;
+			width: 440px;
+			height: 25px;
+			font-size: 25px;
+		}
+		& [data-number="score"] {
+			position: absolute;
+			left: 418px;
+			top: 162px;
+			width: 319.33px;
+			height: 25px;
+			font-size: 25px;
+		}
+		& [data-generation] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 50px;
+			background-color: #ece1d8;
+			position: absolute;
+			left: 0;
+			top: 22.27px;
+			width: 100px;
+			height: 29.68px;
+			font-size: 18px;
+			color: #696365;
+		}
+		& [data-clear] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: absolute;
+			left: 745.5px;
+			top: 156.67px;
+			width: 152.63px;
+			height: 31.1px;
+			gap: 8px;
+			& i {
+				width: 30px;
+				height: 30px;
+				background:
+					url("/song-flow/ui_sc2_ic_note_none.png") center / contain no-repeat;
+				&[data-cleared="true"] {
+					background:
+						url("/song-flow/ui_sc2_ic_note_01.png") center / contain no-repeat;
+				}
+			}
+		}
+	}
+	& [data-selected] {
+		position: absolute;
+		left: calc(50% + 149px);
+		top: calc(50% - 321.5px);
+		width: 683px;
+		height: 683px;
+		& [data-jacket] {
+			position: absolute;
+			left: 52px;
+			top: 28.5px;
+			width: 480px;
+			height: 480px;
+			font-size: 60px;
+			border-width: 15px;
+		}
+	}
+	& [data-mastery] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50px;
+		background-color: var(--level);
+		position: absolute;
+		left: 138px;
+		top: -34.5px;
+		width: 308px;
+		height: 50px;
+		font-size: 24px;
+		color: #ffffff;
+	}
+	& [data-difficulties] {
+		display: grid;
+		align-items: center;
+		justify-content: center;
+		position: absolute;
+		left: 31.86px;
+		top: 454.86px;
+		width: 557.28px;
+		height: 128.14px;
+		padding-left: 9px;
+		gap: 13px;
+		grid-template-columns: repeat(4, 1fr);
+		justify-items: center;
+	}
+	& button[data-difficulty] {
+		color: #696365;
+		-webkit-text-stroke: 3px white;
+		paint-order: stroke fill;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50px;
+		background-color: #ece1d8;
+		width: 120px;
+		height: 120px;
+		border: 4px solid #696365;
+		position: relative;
+		box-shadow: inset 0 0 0 4px #ffffff;
+		flex-direction: column;
+		font-size: 36px;
+		& [data-gloss] {
+			position: absolute;
+			overflow: hidden;
+			pointer-events: none;
+			inset: 4px;
+			border-radius: 50%;
+			&::before {
+				content: "";
+				position: absolute;
+				left: -37.725px;
+				top: -2.89px;
+				width: 184.65px;
+				height: 54.89px;
+				border-radius: 50%;
+				background-color: #ffffff;
+				opacity: 0.34901960784313724;
+			}
+			&::after {
+				content: "";
+				position: absolute;
+				left: -26.81px;
+				top: -35.21px;
+				width: 157.62px;
+				height: 157.62px;
+				background:
+					url("/song-flow/ui_sc2_button_dot.png") center / 100% 100% no-repeat;
+				opacity: 0.2980392156862745;
+			}
+		}
+		&[aria-pressed="true"] {
+			background-color: var(--level);
+		}
+		& small {
+			font-size: 18.5px;
+			position: absolute;
+			top: 68.87px;
+		}
+		& b {
+			position: absolute;
+			top: 27.885px;
+		}
+	}
+	& [data-rate] {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-radius: 50px;
+		background-color: #483f41;
+		position: absolute;
+		left: calc(50% + 130px);
+		top: calc(50% + 270px);
+		width: 650px;
+		height: 60px;
+		color: #ffffff;
+		padding-left: 24px;
+		font-size: 22px;
+		& span {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 0 100px 100px 80px;
+			background-color: #ece1d8;
+			width: 228px;
+			height: 60px;
+			background-image: linear-gradient(90deg, #fd5b91, #9370d5, #68dafd);
+		}
+	}
+}
+@keyframes deckEnter {
+	from {
+		transform: translateX(var(--deck-offset));
+	}
+	to {
+		transform: translateX(0);
+	}
+}
+@keyframes deckExit {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(calc(-1 * var(--deck-offset)));
+	}
+}
