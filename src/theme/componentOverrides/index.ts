@@ -1,5 +1,8 @@
 import type { Components, Theme } from "@mui/material/styles";
 import deepmerge from "@mui/utils/deepmerge";
+import { flowStyles } from "../songFlow/common";
+import { show } from "../songFlow/show";
+import { stage } from "../songFlow/stage";
 import { actionOverrides } from "./actions";
 import { dialogOverrides } from "./dialogs";
 import { feedbackOverrides } from "./feedback";
@@ -171,8 +174,16 @@ const baseDialogPaperOverride =
 const mergedDialogPaperOverride =
 	mergedComponentOverrides.MuiDialog?.styleOverrides?.paper;
 
-export const linkLikeComponentOverrides = {
+export const linkLikeComponentOverrides: Components<Theme> = {
 	...mergedComponentOverrides,
+	MuiCssBaseline: {
+		styleOverrides: {
+			...foundationOverrides.MuiCssBaseline.styleOverrides,
+			...flowStyles,
+			...show,
+			...stage,
+		},
+	},
 	MuiDialog: {
 		...mergedComponentOverrides.MuiDialog,
 		styleOverrides: {

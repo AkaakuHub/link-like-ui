@@ -4,6 +4,7 @@ import { dirname, relative } from "node:path";
 const assetFiles = [
 	"NotoSansJP-Medium.ttf",
 	"Poppins-Regular.ttf",
+	"RodinPro-B.ttf",
 	"RodinPro-EB.ttf",
 ];
 const imageAssetFiles = ["cancel.png", "ok.png"];

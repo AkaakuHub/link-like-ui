@@ -1,3 +1,4 @@
+import { SongFlowPreview } from "./songFlow";
 import {
 	AppBar,
 	BottomNavigation,
@@ -60,11 +61,9 @@ import { SchoolIdolStageLearningUnreleasedPreview } from "./SchoolIdolStageLearn
 import { SchoolIdolStageLearningLiveUnopenedPreview } from "./SchoolIdolStageLearningLiveUnopenedPreview";
 import { SchoolIdolStageLearningSortPreview } from "./SchoolIdolStageLearningSortPreview";
 import { SoundSettingsPreview } from "./SoundSettingsPreview";
-
 export function ComponentsPreview() {
 	const [footerAction, setFooterAction] = useState(1);
 	const [snackbarOpen, setSnackbarOpen] = useState(false);
-
 	return (
 		<Box
 			component="main"
@@ -87,6 +86,7 @@ export function ComponentsPreview() {
 				<Typography component="h1" variant="h6">
 					トップデモ一覧
 				</Typography>
+				<SongFlowPreview />
 				<CommonControlsPreview />
 				<PreviewSection title="Common Popup">
 					<CommonDialogPreview />
@@ -103,9 +103,13 @@ export function ComponentsPreview() {
 					<SchoolIdolStagePreview />
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
-					<Button data-rhythm-game color="inherit">戻る</Button>
+					<Button data-rhythm-game color="inherit">
+						戻る
+					</Button>
 					<Button data-rhythm-game>決定</Button>
-					<Button data-rhythm-game disabled>決定</Button>
+					<Button data-rhythm-game disabled>
+						決定
+					</Button>
 					<MusicSelectCampaignPreview />
 					<MusicSelectEventListPreview />
 					<MusicSelectFilterPreview />
@@ -145,7 +149,6 @@ export function ComponentsPreview() {
 					<RhythmGameOptionPreview />
 				</PreviewSection>
 			</Stack>
-
 			<Snackbar
 				message="フォロー数が上限に達しています"
 				onClose={() => setSnackbarOpen(false)}
