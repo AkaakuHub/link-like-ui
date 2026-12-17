@@ -209,3 +209,10 @@
 	src: url("../assets/fonts/RodinPro-EB.ttf") format("truetype");
 	font-display: block;
 }
+
+@font-face {
+	font-family: "Poppins";
+	font-weight: 400;
+	src: url("../assets/fonts/Poppins-Regular.ttf") format("truetype");
+	font-display: block;
+}
