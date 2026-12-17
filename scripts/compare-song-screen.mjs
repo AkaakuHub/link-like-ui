@@ -8,6 +8,8 @@ import { compareInsets } from "./screenInsets.mjs";
 const [mode, source, setting] = process.argv.slice(2);
 const levels = ["normal", "hard", "expert", "master"];
 const modes = [
+	"prepare",
+	"show-friend",
 	"stage",
 	"disabled",
 	"learning",
@@ -45,17 +47,20 @@ try {
 	}, reference);
 	await page.setViewportSize(size);
 	await page.goto("http://localhost/index.html");
-	const launch = levels.includes(mode)
-		? "スクショウ楽曲選択"
-		: mode === "disabled"
-			? "スクステ工事中・ロック"
-			: "スクステLIVE選択";
+	const launch =
+		levels.includes(mode) || mode === "prepare" || mode === "show-friend"
+			? "スクショウ楽曲選択"
+			: mode === "disabled"
+				? "スクステ工事中・ロック"
+				: "スクステLIVE選択";
 	await page.getByRole("button", { name: launch, exact: true }).click();
 	const dialog = page.locator("dialog[open]");
 	const press = (name) =>
 		dialog.getByRole("button", { name, exact: true }).click();
 	if (levels.includes(mode))
 		await dialog.locator("[data-difficulty]").nth(levels.indexOf(mode)).click();
+	if (mode === "prepare" || mode === "show-friend") await press("決定");
+	if (mode === "show-friend") await press("LIVE開始");
 	if (mode === "learning") await press("Learning Live");
 	if (["quest", "map", "info", "deck", "friend"].includes(mode))
 		await press("Quest Live");

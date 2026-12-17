@@ -1,4 +1,4 @@
-const names = new Map([
+export const names = new Map([
 	[1031, "日野下花帆"],
 	[1032, "村野さやか"],
 	[1033, "大沢瑠璃乃"],

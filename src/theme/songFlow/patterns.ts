@@ -2,7 +2,7 @@ import type { CSSObject } from "@mui/material/styles";
 import { accent, cream, frame, white } from "./common";
 
 type Rect = readonly [number, number, number, number];
-function patterns(shine: Rect, dots: Rect): CSSObject {
+export function patterns(shine: Rect, dots: Rect, shineAlpha = 89): CSSObject {
 	return {
 		position: "absolute",
 		overflow: "hidden",
@@ -12,7 +12,7 @@ function patterns(shine: Rect, dots: Rect): CSSObject {
 			...frame(...shine),
 			borderRadius: "50%",
 			backgroundColor: white,
-			opacity: 89 / 255,
+			opacity: shineAlpha / 255,
 		},
 		"&::after": {
 			content: '""',

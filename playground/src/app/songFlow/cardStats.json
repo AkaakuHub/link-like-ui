@@ -1,0 +1,110 @@
+[
+  {
+    "card": 1031301,
+    "skill": "スコアアップ",
+    "description": "【ライブ終了時に発動】合計アピール値の55.8%のスコアを獲得",
+    "mental": 54,
+    "smile": 27,
+    "pure": 30,
+    "cool": 24
+  },
+  {
+    "card": 1031302,
+    "skill": "スコアアップ",
+    "description": "【ライブ終了時に発動】合計アピール値の55.8%のスコアを獲得",
+    "mental": 58,
+    "smile": 29,
+    "pure": 27,
+    "cool": 23
+  },
+  {
+    "card": 1032301,
+    "skill": "ボルテージゲイン",
+    "description": "【ライブ開始時に発動】ボルテージPt.を46pt獲得",
+    "mental": 54,
+    "smile": 27,
+    "pure": 25,
+    "cool": 29
+  },
+  {
+    "card": 1032302,
+    "skill": "ボルテージゲイン",
+    "description": "【ライブ開始時に発動】ボルテージPt.を46pt獲得",
+    "mental": 50,
+    "smile": 29,
+    "pure": 23,
+    "cool": 31
+  },
+  {
+    "card": 1033301,
+    "skill": "APゲイン",
+    "description": "【ライブ開始時に発動】APを1回復",
+    "mental": 60,
+    "smile": 30,
+    "pure": 26,
+    "cool": 22
+  },
+  {
+    "card": 1033302,
+    "skill": "APゲイン",
+    "description": "【ライブ開始時に発動】APを1回復",
+    "mental": 62,
+    "smile": 31,
+    "pure": 25,
+    "cool": 21
+  },
+  {
+    "card": 1021301,
+    "skill": "APゲイン",
+    "description": "【FEVER開始時に発動】APを1回復",
+    "mental": 54,
+    "smile": 30,
+    "pure": 27,
+    "cool": 24
+  },
+  {
+    "card": 1021302,
+    "skill": "APゲイン",
+    "description": "【FEVER開始時に発動】APを1回復",
+    "mental": 54,
+    "smile": 27,
+    "pure": 31,
+    "cool": 23
+  },
+  {
+    "card": 1022301,
+    "skill": "ボルテージゲイン",
+    "description": "【FEVER開始時に発動】ボルテージPt.を46pt獲得",
+    "mental": 54,
+    "smile": 27,
+    "pure": 24,
+    "cool": 30
+  },
+  {
+    "card": 1022302,
+    "skill": "ボルテージゲイン",
+    "description": "【FEVER開始時に発動】ボルテージPt.を46pt獲得",
+    "mental": 54,
+    "smile": 26,
+    "pure": 22,
+    "cool": 33
+  },
+  {
+    "card": 1023301,
+    "skill": "スコアアップ",
+    "description": "【FEVER開始時に発動】合計アピール値の55.8%のスコアを獲得",
+    "mental": 56,
+    "smile": 26,
+    "pure": 30,
+    "cool": 24
+  },
+  {
+    "card": 1023302,
+    "skill": "スコアアップ",
+    "description": "【FEVER開始時に発動】合計アピール値の55.8%のスコアを獲得",
+    "mental": 54,
+    "smile": 27,
+    "pure": 28,
+    "cool": 26
+  }
+]

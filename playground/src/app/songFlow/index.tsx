@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { RhythmSelect } from "./RhythmSelect";
 import { StageFlow } from "./StageFlow";
 import type { Mode, Availability, Request } from "./modes";
-import type { Difficulty, Song } from "./songs";
+import type { LiveSelection } from "./RhythmPrepare";
 const available: Record<Mode["id"], Availability> = {
 	quest: "open",
 	daily: "open",
@@ -26,8 +26,8 @@ export function SongFlowPreview() {
 		setSelection(name);
 		close();
 	}
-	function select(song: Song, level: Difficulty) {
-		setSelection(song.title + "　" + level.toUpperCase());
+	function select({ song, level, deck }: LiveSelection) {
+		setSelection(song.title + "　" + level.toUpperCase() + "　デッキ" + deck);
 		close();
 	}
 	function start(request: Request) {

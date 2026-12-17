@@ -3,6 +3,7 @@ import { musicSelectMissionTokens } from "../musicSelectMissionTokens";
 import { rhythmGameDeckDetailParamImages } from "../rhythmGameDeckDetailImages";
 import { cream, frame, ink, row, white } from "./common";
 import { levelPatterns, songPatterns } from "./patterns";
+import { prepare } from "./prepare";
 import { icon, showChrome } from "./showChrome";
 
 const colors = musicSelectMissionTokens.colors;
@@ -29,6 +30,7 @@ const showStyles: CSSObject = {
 		]),
 	),
 	...showChrome,
+	...prepare,
 	backgroundPosition: "center",
 	backgroundSize: "cover",
 	fontFamily: '"Rodin Pro EB", sans-serif',
@@ -153,6 +155,9 @@ const showStyles: CSSObject = {
 	},
 	"& button[data-difficulty]": {
 		...levelPatterns,
+		color: ink,
+		WebkitTextStroke: "3px white",
+		paintOrder: "stroke fill",
 		...pill,
 		width: 120,
 		height: 120,
@@ -161,7 +166,7 @@ const showStyles: CSSObject = {
 		boxShadow: `inset 0 0 0 4px ${white}`,
 		flexDirection: "column",
 		fontSize: 36,
-		...selected,
+		"&[aria-pressed=true]": { backgroundColor: "var(--level)" },
 		"& small": { fontSize: 18.5, position: "absolute", top: 68.87 },
 		"& b": { position: "absolute", top: 27.885 },
 	},

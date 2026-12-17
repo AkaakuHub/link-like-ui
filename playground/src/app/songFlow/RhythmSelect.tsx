@@ -1,6 +1,7 @@
+import { RhythmPrepare, type LiveSelection } from "./RhythmPrepare";
 import { Button } from "@mui/material";
 import { useMemo, useState } from "react";
-import { difficulties, songs, type Difficulty, type Song } from "./songs";
+import { difficulties, songs, type Difficulty } from "./songs";
 import { Jacket } from "./Jacket";
 import { SongList } from "./SongList";
 const orders = [
@@ -17,9 +18,10 @@ export function RhythmSelect({
 	onNavigate,
 }: {
 	close: () => void;
-	onConfirm: (song: Song, level: Difficulty) => void;
+	onConfirm: (selection: LiveSelection) => void;
 	onNavigate: (name: string) => void;
 }) {
+	const [preparing, prepare] = useState(false);
 	const [level, setLevel] = useState<Difficulty>("normal");
 	const [picked, pick] = useState(songs[0]);
 	const [order, setOrder] = useState(0);
@@ -49,6 +51,20 @@ export function RhythmSelect({
 	);
 	const song = picked && tracks.includes(picked) ? picked : tracks[0];
 	if (!song) throw new Error("選択対象の楽曲がありません");
+	function goToPrepare() {
+		setPanel(null);
+		prepare(true);
+	}
+	if (preparing)
+		return (
+			<RhythmPrepare
+				song={song}
+				level={level}
+				back={() => prepare(false)}
+				home={close}
+				start={onConfirm}
+			/>
+		);
 	return (
 		<div data-screen="show" data-level={level}>
 			<div data-safe="" inert={panel !== null}>
@@ -145,7 +161,7 @@ export function RhythmSelect({
 					type="button"
 					data-ok=""
 					onClick={() =>
-						level === "master" ? setPanel("confirm") : onConfirm(song, level)
+						level === "master" ? setPanel("confirm") : goToPrepare()
 					}
 				>
 					<i data-shell="" />
@@ -204,7 +220,7 @@ export function RhythmSelect({
 								{panel === "confirm" ? "キャンセル" : "閉じる"}
 							</Button>
 							{panel === "confirm" && (
-								<Button data-rhythm-game onClick={() => onConfirm(song, level)}>
+								<Button data-rhythm-game onClick={() => goToPrepare()}>
 									OK
 								</Button>
 							)}

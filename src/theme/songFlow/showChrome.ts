@@ -126,9 +126,9 @@ export const showChrome: CSSObject = {
 		left: "calc(50% + 506.72px)",
 		top: "calc(100% - 141.5px)",
 		fontSize: 50.2,
-		color: white,
+		color: ink,
 		"& span": {
-			WebkitTextStroke: `8px ${ink}`,
+			WebkitTextStroke: `8px ${white}`,
 			paintOrder: "stroke fill",
 			paddingRight: 28.22,
 		},
