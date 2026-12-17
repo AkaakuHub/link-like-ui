@@ -7,6 +7,25 @@
 @source "../**/*.{ts,tsx}";
 
 @theme {
+	--color-ll-button-label: #5e6c75;
+	--color-ll-button-muted: #9cacb4;
+	--color-ll-button-muted-text: #d7dbde;
+	--color-ll-popup-panel: #f7f8f8;
+	--background-image-ll-positive: linear-gradient(
+		90deg,
+		#6bd4fc,
+		#6dcdfd 10%,
+		#70c7fd 20%,
+		#74c0fc 30%,
+		#77bbfd 40%,
+		#7ab1fc 50%,
+		#80adfe 60%,
+		#82a6fe 70%,
+		#869ffe 80%,
+		#8898fd 90%,
+		#8c94fe
+	);
+
 	--color-ll-system-left: #65defc;
 	--color-ll-system-right: #938aff;
 	--color-ll-label: #73a1ff;
@@ -189,4 +208,27 @@
 	font-weight: 400;
 	src: url("../assets/fonts/Poppins-Regular.ttf") format("truetype");
 	font-display: block;
+}
+
+.ll-positive-button,
+.ll-negative-button {
+	font-synthesis: none;
+	box-shadow: 0 0 0.5em 0.03em
+		color-mix(in srgb, var(--color-ll-black) 10%, transparent);
+}
+.ll-positive-button:enabled {
+	background-image: var(--background-image-ll-positive);
+}
+.ll-positive-button:disabled,
+.ll-negative-button:disabled {
+	color: var(--color-ll-button-muted-text);
+	background: var(--color-ll-button-muted);
+}
+.ll-popup-button {
+	width: 390px;
+	height: 120px;
+	padding: 0;
+	border-radius: 24px;
+	font-size: 36px;
+	flex: none;
 }

@@ -4,26 +4,27 @@ import { cn } from "../../../utils";
 import { ButtonBase } from "./primitives";
 
 type ButtonVariant = "primary" | "secondary";
-type ButtonSize = "sm" | "md" | "lg" | "modal";
+type ButtonSize = "sm" | "md" | "lg" | "modal" | "popup";
 type ButtonRadius = "default" | "dialog";
 type ButtonWidth = "auto" | "dialog";
 
 export const buttonVariants = tv({
-	base: "inline-flex items-center justify-center gap-[0.4rem] border border-none font-semibold leading-none tracking-[0.01em] transition-[filter,transform,background-color,color,border-color] duration-150 ease-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ll-label disabled:cursor-not-allowed disabled:bg-ll-disabled hover:brightness-80 disabled:hover:brightness-100",
+	base: "inline-flex items-center justify-center gap-[0.4rem] border border-none ll-font-ja font-medium leading-none tracking-normal transition-[filter,transform,background-color,color,border-color] duration-150 ease-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ll-label disabled:cursor-not-allowed disabled:bg-ll-disabled",
 	variants: {
 		variant: {
-			primary: "ll-bg-system-gradient text-ll-white disabled:bg-none",
-			secondary: "ll-shadow-control bg-white text-ll-gray",
+			primary: "ll-positive-button text-ll-true-white disabled:bg-none",
+			secondary: "ll-negative-button bg-white text-ll-button-label",
 		},
 		size: {
 			sm: "h-8 px-3 text-[0.85rem]",
 			md: "h-10 px-4 text-[0.95rem]",
 			lg: "h-12 px-5 text-[1rem]",
-			modal: "h-11 px-4 text-[1rem]",
+			modal: "h-11 px-4 text-[0.825rem]",
+			popup: "ll-popup-button",
 		},
 		radius: {
 			default: "rounded-xl",
-			dialog: "rounded-[13px]",
+			dialog: "rounded-[9px]",
 		},
 		width: {
 			auto: "",
