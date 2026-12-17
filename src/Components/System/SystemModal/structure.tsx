@@ -4,9 +4,9 @@ import {
 	forwardRef,
 	type HTMLAttributes,
 } from "react";
-import SimpleBar from "simplebar-react";
 import { tv } from "tailwind-variants";
 import { cn } from "../../../utils";
+import { ScrollArea } from "../ScrollArea";
 import {
 	SystemModalContentPrimitive,
 	SystemModalDescriptionPrimitive,
@@ -144,9 +144,8 @@ export function SystemModalBody({
 	tone?: SystemModalBodyTone;
 }) {
 	return (
-		<SimpleBar
-			autoHide={false}
-			className="ll-system-modal-scrollbar ll-font-ja text-[0.94rem] leading-[1.7] text-ll-gray"
+		<ScrollArea
+			className="ll-font-ja text-[0.94rem] leading-[1.7] text-ll-gray"
 			style={{ maxHeight: "min(58dvh, 33rem)", ...style }}
 			{...props}
 		>
@@ -159,7 +158,7 @@ export function SystemModalBody({
 			>
 				{children}
 			</div>
-		</SimpleBar>
+		</ScrollArea>
 	);
 }
 

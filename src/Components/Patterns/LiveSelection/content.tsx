@@ -1,3 +1,4 @@
+import { ScrollArea } from "../../System/ScrollArea";
 import { LiveDialog } from "./structure";
 export type DetailCard = {
 	empty: boolean;
@@ -17,27 +18,29 @@ export function DeckDetailDialog({
 }) {
 	return (
 		<LiveDialog label="デッキ詳細" close={close}>
-			<ol data-skill-list="">
-				{cards.map((card, i) => (
-					<li key={card.image ?? `empty-${i + 1}`}>
-						<b>{i + 1}</b>
-						{card.image ? (
-							<img src={card.image} alt="" />
-						) : (
-							<i data-empty-card="" />
-						)}
-						<div>
-							<strong>スキル</strong>
-							{(["smile", "pure", "cool", "mental"] as const).map((k) => (
-								<span key={k} data-attribute={k}>
-									{card[k]}
-								</span>
-							))}
-							<p>{card.description}</p>
-						</div>
-					</li>
-				))}
-			</ol>
+			<ScrollArea data-skill-list="">
+				<ol>
+					{cards.map((card, i) => (
+						<li key={card.image ?? `empty-${i + 1}`}>
+							<b>{i + 1}</b>
+							{card.image ? (
+								<img src={card.image} alt="" />
+							) : (
+								<i data-empty-card="" />
+							)}
+							<div>
+								<strong>スキル</strong>
+								{(["smile", "pure", "cool", "mental"] as const).map((k) => (
+									<span key={k} data-attribute={k}>
+										{card[k]}
+									</span>
+								))}
+								<p>{card.description}</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</ScrollArea>
 			<button
 				type="button"
 				data-rhythm-game=""
