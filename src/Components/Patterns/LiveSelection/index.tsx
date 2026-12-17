@@ -6,6 +6,7 @@ export {
 } from "../../../theme/songFlow/musicScroll";
 
 export { HomeLayoutDock } from "../AppShell/Dock";
+export { AreaTicket } from "./AreaTicket";
 export {
 	ConsumePointDialog,
 	DeckDetailDialog,
@@ -13,4 +14,3 @@ export {
 } from "./content";
 export { LiveLayout, RhythmAction, StageAction } from "./primitives";
 export { LiveDialog } from "./structure";
-export { WinterTicket } from "./WinterTicket";
