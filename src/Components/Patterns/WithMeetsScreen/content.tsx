@@ -25,7 +25,7 @@ import {
 	LuTrophy,
 	LuX,
 } from "react-icons/lu";
-import SimpleBar from "simplebar-react";
+import { ScrollArea } from "../../System/ScrollArea";
 import {
 	WithMeetsControlRow,
 	WithMeetsFrame,
@@ -257,9 +257,8 @@ function WithMeetsVirtualTimeline({
 
 	return (
 		<div className="relative h-full min-h-0 overflow-hidden">
-			<SimpleBar
-				autoHide={false}
-				className="ll-system-modal-scrollbar h-full min-h-0"
+			<ScrollArea
+				className="h-full min-h-0"
 				style={{ height: "100%" }}
 				scrollableNodeProps={{
 					onScroll: (event: UIEvent<HTMLDivElement>) => {
@@ -274,7 +273,7 @@ function WithMeetsVirtualTimeline({
 						}
 					},
 					ref: scrollContainerRef,
-					style: { height: "100%", overscrollBehavior: "contain" },
+					style: { height: "100%" },
 				}}
 			>
 				<div className="px-[1em]">
@@ -304,7 +303,7 @@ function WithMeetsVirtualTimeline({
 						})}
 					</div>
 				</div>
-			</SimpleBar>
+			</ScrollArea>
 			{isFollowingLatest ? null : (
 				<button
 					type="button"
