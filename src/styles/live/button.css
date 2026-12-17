@@ -1,7 +1,7 @@
 [data-song-flow] [data-screen] button[data-rhythm-game] {
 	--rim: linear-gradient(#736e70 86px, #736d70db 86px 87px, #74707040 87px);
 	clip-path: path(
-		"M15 0H276Q286 0 289 10L307 70Q311 88 293 88H31Q20 88 17 77L1 19Q-3 0 15 0Z"
+		"M15 0H276.5Q286.5 0 289.5 9.25L307.875 69Q309.75 88 291.5 88H30.25Q20.5 87.75 17.05 75.5L1 20.5Q-1.75 0.5 15.5 0Z"
 	);
 	width: 308px;
 	min-width: 308px;
@@ -26,12 +26,12 @@
 			#969294 83px
 		);
 		clip-path: path(
-			"M15 4H276Q283 4 285 11L303 71Q305 84 293 84H31Q24 84 22 76L5.5 18Q2 4 15 4Z"
+			"M15 4H276Q283 4 285 10.25L302.625 69Q304.75 84 291.125 84H30.875Q24 84 21 75L5.5 19Q3 4 14.75 4Z"
 		);
 	}
 	&::after {
 		clip-path: path(
-			"M15 9H276Q280 9 281 13L298.5 72Q300 79 294 79H31Q27 79 26 75L10 17Q8 9 15 9Z"
+			"M15 9H276Q280 9 281.5 13.25L298.5 69.25Q300 79 293.25 79H30.25Q27 79 26.2 75L9.8 17Q9 8.5 15 9Z"
 		);
 		background:
 			linear-gradient(transparent 77px, #3eccb3 77px 78px, #c7f0e9 78px),
@@ -62,17 +62,17 @@
 	&[data-cancel] {
 		--rim: linear-gradient(#736e70 87px, #746d704b 87px);
 		clip-path: path(
-			"M15 0H270Q281 0 285 11L306 69Q312 88 292 88H36Q24 88 21 78L1 19Q-4 0 15 0Z"
+			"M15.125 0H271.25Q282.125 0 285.125 9L306.5 68Q309.875 88 291 88H36Q24 88 20.5 75L1.25 18.25Q-2 1.25 16 0Z"
 		);
 		&::before {
 			background-image: linear-gradient(#ffffff 83px, #9c999a 83px);
 			clip-path: path(
-				"M15 4H270Q278 4 281 13L302 71Q306 84 293 84H36Q28 84 25 76L6 18Q1 4 15 4Z"
+				"M15.875 4H271.75Q278.875 4 282.375 13L303 70Q304.5 84 292 84H36Q28 84 25 75L5.5 17.25Q3 5 16 4Z"
 			);
 		}
 		&::after {
 			clip-path: path(
-				"M15 9H270Q275 9 276 14L297 72Q299 79 293 79H36Q31 79 30 74L11 17Q8 9 15 9Z"
+				"M15.875 9H270.75Q275.875 9 277 14L297.5 68.625Q299.5 79 293 79H36Q31 79.25 30 74.75L10.3 18Q8.5 8 16 9Z"
 			);
 			background:
 				linear-gradient(transparent 78px, #f9f6f4 78px),
