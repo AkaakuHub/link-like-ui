@@ -51,3 +51,15 @@ pnpm test
 pnpm typecheck
 pnpm build
 ```
+
+## 楽曲選択画面の比較
+
+抽出済みの背景・アイコンをplayground/public/song-flowに配置し、`pnpm exec vite build`の後に実行します。
+
+```sh
+pnpm run compare:screen normal normal.png fit
+pnpm run compare:screen hard hard.png 0,186,63,186
+pnpm run compare:screen stage stage.jpg
+```
+
+スクショウのfitは、PNG全体のRGB平均絶対差が小さくなる余白を段階的に探索します。上・右・下・左の順に画像上のピクセル数を指定すると、別の難易度でも同じ余白で比較できます。推定値は比較中のページだけに適用します。exactPercentは完全一致率、similarityPercentは乗算済みRGBAの平均絶対差から算出した類似度です。モック部分も集計に含みます。
