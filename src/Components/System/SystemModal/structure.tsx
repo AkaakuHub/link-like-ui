@@ -133,6 +133,7 @@ export function SystemModalHeader({
 }
 
 export function SystemModalBody({
+	scrollable = true,
 	className,
 	children,
 	padding = "default",
@@ -140,24 +141,35 @@ export function SystemModalBody({
 	style,
 	...props
 }: HTMLAttributes<HTMLDivElement> & {
+	scrollable?: boolean;
 	padding?: SystemModalBodyPadding;
 	tone?: SystemModalBodyTone;
 }) {
+	const content = (
+		<div
+			className={cn(
+				bodyToneClassMap[tone],
+				bodyPaddingClassMap[padding],
+				className,
+			)}
+		>
+			{children}
+		</div>
+	);
+	const typography = "ll-font-ja text-[0.94rem] leading-[1.7] text-ll-gray";
+	if (!scrollable)
+		return (
+			<div className={typography} style={style} {...props}>
+				{content}
+			</div>
+		);
 	return (
 		<ScrollArea
-			className="ll-font-ja text-[0.94rem] leading-[1.7] text-ll-gray"
+			className={typography}
 			style={{ maxHeight: "min(58dvh, 33rem)", ...style }}
 			{...props}
 		>
-			<div
-				className={cn(
-					bodyToneClassMap[tone],
-					bodyPaddingClassMap[padding],
-					className,
-				)}
-			>
-				{children}
-			</div>
+			{content}
 		</ScrollArea>
 	);
 }
