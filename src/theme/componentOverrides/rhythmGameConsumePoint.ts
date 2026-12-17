@@ -1,6 +1,5 @@
 import type { Components, CSSObject, Theme } from "@mui/material/styles";
 import {
-	rhythmGameConsumePointCloseButtonImage,
 	rhythmGameConsumePointCloseImage,
 	rhythmGameConsumePointMaxImage,
 	rhythmGameConsumePointMinImage,
@@ -65,6 +64,7 @@ export const rhythmGameConsumePointOverrides: Components<Theme> = {
 				lineHeight: 1,
 				textAlign: "center",
 				"&.MuiTypography-h6": {
+					color: tokens.colors.dark,
 					left: 0,
 					top: tokens.description.containerTop + tokens.description.lineTop[0],
 					width: "100%",
@@ -72,6 +72,7 @@ export const rhythmGameConsumePointOverrides: Components<Theme> = {
 					fontSize: tokens.description.fontSize[0],
 				},
 				"&.MuiTypography-subtitle1": {
+					color: tokens.colors.limit,
 					left: 0,
 					top: tokens.description.containerTop + tokens.description.lineTop[1],
 					width: "100%",
@@ -90,6 +91,7 @@ export const rhythmGameConsumePointOverrides: Components<Theme> = {
 					lineHeight: `${tokens.selection.pointHeight}px`,
 				},
 				"&.MuiTypography-caption": {
+					color: tokens.colors.caution,
 					left: 0,
 					top: tokens.reward.cautionTop,
 					width: "100%",
@@ -120,7 +122,7 @@ export const rhythmGameConsumePointOverrides: Components<Theme> = {
 				borderRadius: 42,
 				backgroundColor: tokens.colors.button,
 				boxShadow: "inset 0 0 0 4px #ffffff",
-				color: tokens.colors.text,
+				color: tokens.colors.adjust,
 				fontFamily: '"Rodin Pro EB", sans-serif',
 				fontSize: tokens.selection.buttonFontSize,
 				fontWeight: 800,
@@ -190,7 +192,7 @@ export const rhythmGameConsumePointOverrides: Components<Theme> = {
 					},
 				},
 				"&.Mui-disabled": {
-					color: tokens.colors.text,
+					color: tokens.colors.adjust,
 					backgroundColor: tokens.colors.button,
 					boxShadow: "inset 0 0 0 4px #ffffff",
 					filter: "brightness(0.6)",
@@ -248,13 +250,37 @@ export const rhythmGameConsumePointOverrides: Components<Theme> = {
 					height: tokens.actions.buttonHeight,
 					border: 0,
 					borderRadius: 0,
-					background: `${rhythmGameConsumePointCloseButtonImage} center / 100% 100% no-repeat`,
+					clipPath:
+						'path("M13 0H269Q281 0 285 11L309 70Q313 88 296 88H37Q26 88 22 78L1 18Q-4 0 13 0Z")',
+					background: tokens.colors.rim,
+					color: tokens.colors.dark,
+					paintOrder: "stroke fill",
+					"&::before, &::after": {
+						content: '""',
+						display: "block",
+						position: "absolute",
+						inset: 0,
+						zIndex: -1,
+						border: 0,
+						borderImage: "none",
+						filter: "none",
+					},
+					"&::before": {
+						clipPath:
+							'path("M13 5H269Q278 5 281 13L304 71Q307 83 296 83H37Q30 83 27 76L6 17Q3 5 13 5Z")',
+						background: tokens.colors.text,
+					},
+					"&::after": {
+						clipPath:
+							'path("M14 10H269Q274 10 276 15L299 72Q301 78 295 78H37Q33 78 31 74L11 16Q9 10 14 10Z")',
+						background: `radial-gradient(ellipse 164px 54px at 154px -6px,#f3ebe6 99%,${tokens.colors.button} 101%)`,
+					},
 					boxShadow: "none",
 					fontFamily: '"Rodin Pro EB", sans-serif',
 					fontSize: tokens.actions.fontSize,
 					fontWeight: 800,
 					WebkitTextStroke: `${tokens.actions.textStrokeWidth}px #ffffff`,
-					"&::before": { display: "none" },
+
 					"&:active": { transform: "scale(0.9)" },
 				},
 			}),

@@ -2,6 +2,7 @@ import type { CSSObject } from "@mui/material/styles";
 import { cardChange } from "./cardChange";
 import { accent, frame, ink, row, white } from "./common";
 import { patterns } from "./patterns";
+import { prepareActions } from "./prepareActions";
 import { prepareFrame } from "./prepareFrame";
 import { prepareStatus } from "./prepareStatus";
 
@@ -10,6 +11,7 @@ export const prepare: CSSObject = {
 	"&[data-prepare]": {
 		...prepareStatus,
 		...prepareFrame,
+		...prepareActions,
 		...cardChange,
 		"& [data-track]": {
 			...frame(180, 58, 580, 65),

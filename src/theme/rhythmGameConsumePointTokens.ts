@@ -65,6 +65,10 @@ export const rhythmGameConsumePointTokens = {
 	},
 	colors: {
 		text: "#ffffff",
+		limit: "#fd5b91",
+		caution: "#f977a1",
+		adjust: "#707070",
+		rim: "#736e70",
 		dark: "#696365",
 		button: "#ece1d8",
 		positive: "#1dc4a7",

@@ -65,20 +65,24 @@ const cards = [
 	},
 ] as const;
 
-function DeckDetailCell({
-	card,
-	order,
-}: {
-	card: (typeof cards)[number];
-	order: number;
-}) {
+export type DetailCard = {
+	smile: number;
+	pure: number;
+	cool: number;
+	mental: number;
+	description: string;
+	image?: string;
+	empty: boolean;
+};
+function DeckDetailCell({ card, order }: { card: DetailCard; order: number }) {
 	return (
 		<ListItem data-deck-detail-cell="true" disablePadding>
 			<Typography data-deck-card-order="true">{order}</Typography>
 			<Card data-deck-card-info="true">
 				<Box data-deck-card-view="true">
 					<CardMedia
-						data-card-empty={order === cards.length}
+						image={card.image}
+						data-card-empty={card.empty}
 						data-deck-card-image="true"
 					/>
 				</Box>
@@ -105,23 +109,42 @@ export function RhythmGameDeckDetailPreview() {
 	return (
 		<>
 			<Button onClick={() => setOpen(true)}>デッキ詳細を開く</Button>
-			<Dialog onClose={() => setOpen(false)} open={open}>
-				<DialogContent aria-label="デッキ詳細">
-					<List aria-label="デッキカード詳細">
-						{cards.map((card, index) => (
-							<DeckDetailCell card={card} key={index + 1} order={index + 1} />
-						))}
-					</List>
-				</DialogContent>
-				<DialogActions>
-					<Button
-						aria-label="デッキ詳細を閉じる"
-						onClick={() => setOpen(false)}
-					>
-						閉じる
-					</Button>
-				</DialogActions>
-			</Dialog>
+			<DeckDetailDialog
+				open={open}
+				close={() => setOpen(false)}
+				cards={cards.map((card, i) => ({
+					...card,
+					empty: i === cards.length - 1,
+				}))}
+			/>
 		</>
+	);
+}
+export function DeckDetailDialog({
+	open,
+	close,
+	cards,
+	container,
+}: {
+	open: boolean;
+	close: () => void;
+	cards: DetailCard[];
+	container?: HTMLElement;
+}) {
+	return (
+		<Dialog container={container} onClose={close} open={open}>
+			<DialogContent aria-label="デッキ詳細">
+				<List aria-label="デッキカード詳細">
+					{cards.map((card, index) => (
+						<DeckDetailCell card={card} key={index + 1} order={index + 1} />
+					))}
+				</List>
+			</DialogContent>
+			<DialogActions>
+				<Button color="inherit" aria-label="デッキ詳細を閉じる" onClick={close}>
+					閉じる
+				</Button>
+			</DialogActions>
+		</Dialog>
 	);
 }

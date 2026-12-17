@@ -5,8 +5,8 @@ import {
 	rhythmGameDeckDetailParamImages,
 } from "../rhythmGameDeckDetailImages";
 import { rhythmGameDeckDetailTokens } from "../rhythmGameDeckDetailTokens";
-import { rhythmGameOptionCancelButtonImage } from "../rhythmGameOptionImages";
 import { fitDialogToViewport } from "./dialogViewport";
+import { rhythmGameButtonStyle } from "./rhythmGameButton";
 
 const tokens = rhythmGameDeckDetailTokens;
 const paperSelector =
@@ -336,18 +336,9 @@ export const rhythmGameDeckDetailOverrides: Components<Theme> = {
 		styleOverrides: {
 			root: withinDialog({
 				'&[aria-label="デッキ詳細を閉じる"]': {
-					width: tokens.footer.buttonWidth,
-					minWidth: tokens.footer.buttonWidth,
-					height: tokens.footer.buttonHeight,
+					...rhythmGameButtonStyle,
 					padding: 0,
 					border: 0,
-					background: `${rhythmGameOptionCancelButtonImage} center / 100% 100% no-repeat`,
-					color: tokens.colors.text,
-					fontFamily: '"Rodin Pro B", sans-serif',
-					fontSize: 30,
-					fontWeight: 700,
-					boxShadow: "none",
-					"&::before, &::after": { display: "none" },
 				},
 			}),
 		},

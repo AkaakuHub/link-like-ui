@@ -6,7 +6,11 @@
     "mental": 54,
     "smile": 27,
     "pure": 30,
-    "cool": 24
+    "cool": 24,
+    "liveSkill": "合計アピール値の55.8%のスコアを獲得",
+    "member": 1031,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1031302,
@@ -15,7 +19,11 @@
     "mental": 58,
     "smile": 29,
     "pure": 27,
-    "cool": 23
+    "cool": 23,
+    "liveSkill": "合計アピール値の27.3%のスコアを獲得／FEVER中の時、合計アピール値の54.6%のスコアを獲得",
+    "member": 1031,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1032301,
@@ -24,7 +32,11 @@
     "mental": 54,
     "smile": 27,
     "pure": 25,
-    "cool": 29
+    "cool": 29,
+    "liveSkill": "ボルテージPt.を46pt獲得",
+    "member": 1032,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1032302,
@@ -33,7 +45,11 @@
     "mental": 50,
     "smile": 29,
     "pure": 23,
-    "cool": 31
+    "cool": 31,
+    "liveSkill": "ボルテージPt.を22pt獲得／FEVER中の時、ボルテージPt.を45pt獲得",
+    "member": 1032,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1033301,
@@ -42,7 +58,11 @@
     "mental": 60,
     "smile": 30,
     "pure": 26,
-    "cool": 22
+    "cool": 22,
+    "liveSkill": "スコア獲得効果スキルによるスコア獲得量が、1回の間52%上昇",
+    "member": 1033,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1033302,
@@ -51,7 +71,11 @@
     "mental": 62,
     "smile": 31,
     "pure": 25,
-    "cool": 21
+    "cool": 21,
+    "liveSkill": "ボルテージ獲得効果スキルによるボルテージ獲得量が、1回の間52%上昇",
+    "member": 1033,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1021301,
@@ -60,7 +84,11 @@
     "mental": 54,
     "smile": 30,
     "pure": 27,
-    "cool": 24
+    "cool": 24,
+    "liveSkill": "スコア獲得効果スキルによるスコア獲得量が、1回の間46.5%上昇",
+    "member": 1021,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1021302,
@@ -69,7 +97,11 @@
     "mental": 54,
     "smile": 27,
     "pure": 31,
-    "cool": 23
+    "cool": 23,
+    "liveSkill": "ボルテージ獲得効果スキルによるボルテージ獲得量が、1回の間46.5%上昇",
+    "member": 1021,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1022301,
@@ -78,7 +110,11 @@
     "mental": 54,
     "smile": 27,
     "pure": 24,
-    "cool": 30
+    "cool": 30,
+    "liveSkill": "ボルテージPt.を36pt獲得",
+    "member": 1022,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1022302,
@@ -87,7 +123,11 @@
     "mental": 54,
     "smile": 26,
     "pure": 22,
-    "cool": 33
+    "cool": 33,
+    "liveSkill": "ボルテージPt.を18pt獲得／FEVER中の時、ボルテージPt.を37pt獲得",
+    "member": 1022,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1023301,
@@ -96,7 +136,11 @@
     "mental": 56,
     "smile": 26,
     "pure": 30,
-    "cool": 24
+    "cool": 24,
+    "liveSkill": "合計アピール値の43.5%のスコアを獲得",
+    "member": 1023,
+    "rarity": 3,
+    "evolutions": 0
   },
   {
     "card": 1023302,
@@ -105,6 +149,10 @@
     "mental": 54,
     "smile": 27,
     "pure": 28,
-    "cool": 26
+    "cool": 26,
+    "liveSkill": "合計アピール値の22.5%のスコアを獲得／FEVER中の時、合計アピール値の45%のスコアを獲得",
+    "member": 1023,
+    "rarity": 3,
+    "evolutions": 0
   }
 ]
