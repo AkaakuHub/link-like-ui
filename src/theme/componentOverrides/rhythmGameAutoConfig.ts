@@ -5,10 +5,7 @@ import {
 	rhythmGameAutoConfigSectionImage,
 } from "../rhythmGameAutoConfigImages";
 import { rhythmGameAutoConfigTokens } from "../rhythmGameAutoConfigTokens";
-import {
-	rhythmGameOptionCancelButtonImage,
-	rhythmGameOptionOkButtonImage,
-} from "../rhythmGameOptionImages";
+import { rhythmGameButtonStyle } from "./rhythmGameButton";
 
 const tokens = rhythmGameAutoConfigTokens;
 const withinAutoConfigDialog = (style: CSSObject): CSSObject => ({
@@ -431,22 +428,10 @@ export const rhythmGameAutoConfigOverrides: Components<Theme> = {
 	MuiButton: {
 		styleOverrides: {
 			root: withinAutoConfigActions({
-				width: tokens.actions.buttonWidth,
-				minWidth: tokens.actions.buttonWidth,
-				height: tokens.actions.buttonHeight,
-				padding: 5,
-				border: 0,
-				borderRadius: 0,
-				background: `${rhythmGameOptionOkButtonImage} center / 100% 100% no-repeat`,
-				boxShadow: "none",
-				color: "#ffffff",
+				...rhythmGameButtonStyle,
 				fontFamily: '"Rodin Pro B", sans-serif',
 				fontSize: tokens.actions.fontSize,
 				fontWeight: 700,
-				"&::before": { display: "none" },
-				"&.MuiButton-colorInherit": {
-					background: `${rhythmGameOptionCancelButtonImage} center / 100% 100% no-repeat`,
-				},
 			}),
 		},
 	},

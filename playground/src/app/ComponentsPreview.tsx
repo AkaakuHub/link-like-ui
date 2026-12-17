@@ -103,6 +103,9 @@ export function ComponentsPreview() {
 					<SchoolIdolStagePreview />
 				</PreviewSection>
 				<PreviewSection title="School Idol Show">
+					<Button data-rhythm-game color="inherit">戻る</Button>
+					<Button data-rhythm-game>決定</Button>
+					<Button data-rhythm-game disabled>決定</Button>
 					<MusicSelectCampaignPreview />
 					<MusicSelectEventListPreview />
 					<MusicSelectFilterPreview />

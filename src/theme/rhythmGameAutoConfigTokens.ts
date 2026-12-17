@@ -102,8 +102,6 @@ export const rhythmGameAutoConfigTokens = {
 		height: 168,
 		buttonBottom: 40,
 		buttonLeft: [211.21682739257812, 560.4270477294922],
-		buttonWidth: 308,
-		buttonHeight: 88,
 		fontSize: 30,
 	},
 	animation: {

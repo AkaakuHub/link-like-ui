@@ -1,9 +1,6 @@
 import type { Components, CSSObject, Theme } from "@mui/material/styles";
-import {
-	rhythmGameOptionCancelButtonImage,
-	rhythmGameOptionOkButtonImage,
-} from "../rhythmGameOptionImages";
 import { rhythmGameOptionTokens } from "../rhythmGameOptionTokens";
+import { rhythmGameButtonStyle } from "./rhythmGameButton";
 
 const tokens = rhythmGameOptionTokens;
 const withinRhythmDialog = (style: CSSObject): CSSObject => ({
@@ -303,62 +300,7 @@ export const rhythmGameOptionComponentOverrides: Components<Theme> = {
 	},
 	MuiButton: {
 		styleOverrides: {
-			root: withinRhythmDialog({
-				width: tokens.button.width,
-				minWidth: tokens.button.width,
-				height: tokens.button.height,
-				padding: 5,
-				border: 0,
-				borderRadius: 0,
-				backgroundColor: "transparent",
-				backgroundImage: rhythmGameOptionOkButtonImage,
-				backgroundPosition: "center",
-				backgroundRepeat: "no-repeat",
-				backgroundSize: "100% 100%",
-				boxShadow: "none",
-				color: "#ffffff",
-				fontSize: tokens.button.fontSize,
-				lineHeight: 1,
-				transform: "scale(1)",
-				transition: `transform ${tokens.button.transitionDuration}s linear`,
-				"&::before": {
-					display: "none",
-				},
-				"& .MuiTouchRipple-root": {
-					display: "none",
-				},
-				"&:active": {
-					transform: `scale(${tokens.button.pressedScale})`,
-				},
-				"&:hover": {
-					backgroundColor: "transparent",
-					backgroundImage: rhythmGameOptionOkButtonImage,
-				},
-				"&.Mui-disabled": {
-					backgroundColor: "transparent",
-					backgroundImage: rhythmGameOptionOkButtonImage,
-					color: "#ffffff",
-					opacity: 1,
-				},
-				"&.MuiButton-colorPrimary": {
-					backgroundColor: "transparent",
-					backgroundImage: rhythmGameOptionOkButtonImage,
-				},
-				"&.MuiButton-colorInherit": {
-					backgroundColor: "transparent",
-					backgroundImage: rhythmGameOptionCancelButtonImage,
-					"&:hover": {
-						backgroundColor: "transparent",
-						backgroundImage: rhythmGameOptionCancelButtonImage,
-					},
-					"&.Mui-disabled": {
-						backgroundColor: "transparent",
-						backgroundImage: rhythmGameOptionCancelButtonImage,
-						color: "#ffffff",
-						opacity: 1,
-					},
-				},
-			}),
+			root: withinRhythmDialog(rhythmGameButtonStyle),
 		},
 	},
 };

@@ -1,9 +1,6 @@
 import type { Components, CSSObject, Theme } from "@mui/material/styles";
-import {
-	rhythmGameOptionCancelButtonImage,
-	rhythmGameOptionOkButtonImage,
-} from "../rhythmGameOptionImages";
 import { rhythmGamePauseTokens } from "../rhythmGamePauseTokens";
+import { rhythmGameButtonStyle } from "./rhythmGameButton";
 
 const tokens = rhythmGamePauseTokens;
 const withinRhythmPauseDialog = (style: CSSObject): CSSObject => ({
@@ -132,42 +129,7 @@ export const rhythmGamePauseOverrides: Components<Theme> = {
 	},
 	MuiButton: {
 		styleOverrides: {
-			root: withinRhythmPauseDialog({
-				width: tokens.button.width,
-				minWidth: tokens.button.width,
-				height: tokens.button.height,
-				padding: 5,
-				border: 0,
-				borderRadius: 0,
-				background: `${rhythmGameOptionOkButtonImage} center / 100% 100% no-repeat`,
-				boxShadow: "none",
-				color: "#ffffff",
-				fontSize: tokens.button.fontSize,
-				lineHeight: 1,
-				transform: "scale(1)",
-				transition: `transform ${tokens.button.transitionDuration}s linear`,
-				"&::before": {
-					display: "none",
-				},
-				"& .MuiTouchRipple-root": {
-					display: "none",
-				},
-				"&:hover, &.Mui-disabled": {
-					background: `${rhythmGameOptionOkButtonImage} center / 100% 100% no-repeat`,
-					boxShadow: "none",
-					color: "#ffffff",
-					opacity: 1,
-				},
-				"&:active": {
-					transform: `scale(${tokens.button.pressedScale})`,
-				},
-				"&.MuiButton-colorInherit": {
-					background: `${rhythmGameOptionCancelButtonImage} center / 100% 100% no-repeat`,
-					"&:hover, &.Mui-disabled": {
-						background: `${rhythmGameOptionCancelButtonImage} center / 100% 100% no-repeat`,
-					},
-				},
-			}),
+			root: withinRhythmPauseDialog(rhythmGameButtonStyle),
 		},
 	},
 };

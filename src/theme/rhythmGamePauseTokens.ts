@@ -45,13 +45,6 @@ export const rhythmGamePauseTokens = {
 		buttonBottom: 40,
 		buttonLeft: [81.21682739257812, 430.4270477294922],
 	},
-	button: {
-		width: 308,
-		height: 88,
-		fontSize: 30,
-		pressedScale: 0.8999999761581421,
-		transitionDuration: 0.10000000149011612,
-	},
 	animation: {
 		initialScale: 0.2,
 		fadeOpenSeconds: 0.10000000149011612,

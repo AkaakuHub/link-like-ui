@@ -1,6 +1,7 @@
 import type { Components, Theme } from "@mui/material/styles";
 import { schoolIdolStageTokens } from "../schoolIdolStageTokens";
 import { linkLikeTokens } from "../tokens";
+import { rhythmGameButtonStyle } from "./rhythmGameButton";
 
 const interactionTransition = `${linkLikeTokens.interaction.fadeDurationMs}ms linear`;
 
@@ -12,6 +13,7 @@ export const actionOverrides = {
 		},
 		styleOverrides: {
 			root: {
+				"&&&[data-rhythm-game]": rhythmGameButtonStyle,
 				isolation: "isolate",
 				position: "relative",
 				width: linkLikeTokens.popup.buttonWidth,
