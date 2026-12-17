@@ -11,7 +11,7 @@ const browser = await chromium.launch();
 try {
 	const page = await browser.newPage({ deviceScaleFactor: 1 });
 	const font = await readFile(
-		new URL("../src/assets/fonts/NotoSansJP-Medium.ttf", import.meta.url),
+		new URL("../src/assets/fonts/RodinPro-B.ttf", import.meta.url),
 	);
 	for (const [name, color] of [
 		["ok", "primary"],
@@ -25,7 +25,7 @@ try {
 			),
 		);
 		await page.setContent(
-			`<style>@font-face{font-family:"Noto Sans JP";font-weight:500;src:url(data:font/ttf;base64,${font.toString("base64")})}</style>${html}`,
+			`<style>@font-face{font-family:"Rodin Pro B";font-weight:700;src:url(data:font/ttf;base64,${font.toString("base64")})}</style>${html}`,
 		);
 		const button = page.locator("button");
 		const actual = await button.screenshot({
@@ -38,7 +38,7 @@ try {
 		const label = await button.evaluate(
 			async (element, text) => {
 				element.textContent = text;
-				await document.fonts.ready;
+				await document.fonts.load('700 30px "Rodin Pro B"', text);
 				const style = getComputedStyle(element);
 				const range = document.createRange();
 				range.selectNodeContents(element);
@@ -47,7 +47,7 @@ try {
 				return {
 					text,
 					color: style.color,
-					font: style.fontSize,
+					font: style.font,
 					centerX: rect.x + rect.width / 2 - box.x,
 					centerY: rect.y + rect.height / 2 - box.y,
 				};
