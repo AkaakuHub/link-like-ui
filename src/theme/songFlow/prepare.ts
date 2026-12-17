@@ -1,32 +1,14 @@
 import type { CSSObject } from "@mui/material/styles";
 import { accent, frame, ink, row, white } from "./common";
 import { patterns } from "./patterns";
+import { prepareFrame } from "./prepareFrame";
 import { prepareStatus } from "./prepareStatus";
 
 const bold = { fontFamily: '"Rodin Pro B", sans-serif', fontWeight: 700 };
-const arrow: CSSObject = {
-	width: 76.4,
-	height: 101.6,
-	position: "absolute",
-	top: 244.2,
-	background: white,
-	clipPath: "polygon(0 50%,100% 0,100% 100%)",
-};
 export const prepare: CSSObject = {
 	"&[data-prepare]": {
 		...prepareStatus,
-		"& button[data-return]": {
-			...frame(48, 38, 104, 104),
-			borderRadius: 52,
-			background: ink,
-			"&::after": {
-				content: '""',
-				...frame(40, 32, 40, 40),
-				borderLeft: "8px solid white",
-				borderBottom: "8px solid white",
-				transform: "rotate(45deg)",
-			},
-		},
+		...prepareFrame,
 		"& [data-track]": {
 			...frame(180, 58, 580, 65),
 			...row,
@@ -55,6 +37,10 @@ export const prepare: CSSObject = {
 		},
 		"& [data-deck-name]": {
 			...frame(125.2, 43, 680, 65),
+			paddingLeft: 25,
+			textAlign: "left",
+			border: 0,
+			color: ink,
 			...bold,
 			fontSize: 26,
 			background: "#e3e1e8",
@@ -69,12 +55,6 @@ export const prepare: CSSObject = {
 			color: white,
 			background: ink,
 			borderRadius: 40,
-		},
-		"& button[data-prev]": { ...arrow, left: 38.2 },
-		"& button[data-next]": {
-			...arrow,
-			right: 38.2,
-			transform: "rotate(180deg)",
 		},
 		"& [data-lineup-cards]": {
 			...frame(125, 100, 1670, 460),

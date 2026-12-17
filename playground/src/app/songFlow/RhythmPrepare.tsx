@@ -27,24 +27,37 @@ export function RhythmPrepare({
 }) {
 	const [deck, choose] = useState(0);
 	const [decks, setDecks] = useState(() =>
-		numbers.map(() => members.map((id) => id * 1000 + 301)),
+		numbers.map((_, index) =>
+			members.map((id) => (index === 0 ? id * 1000 + 301 : null)),
+		),
+	);
+	const [titles, setTitles] = useState(() =>
+		numbers.map((_, i) => `デッキ${i + 1}`),
 	);
 	const [friend, pick] = useState<number | null>(null);
 	const [phase, setPhase] = useState<"deck" | "friend" | "confirm">("deck");
 	const cards = decks[deck];
 	if (!cards) throw new Error("編成が存在しません");
-	function changeCard(slot: number) {
+	function changeCard(slot: number, member: number) {
 		setDecks((previous) =>
 			previous.map((group, i) =>
 				i === deck
 					? group.map((id, j) =>
-							j === slot ? (id % 10 === 1 ? id + 1 : id - 1) : id,
+							j !== slot
+								? id
+								: id === null
+									? member * 1000 + 301
+									: id % 10 === 1
+										? id + 1
+										: null,
 						)
 					: group,
 			),
 		);
 	}
 	const launch = () => {
+		if (!cards.every((card): card is number => card !== null))
+			throw new Error("編成に空きがあります");
 		start({ song, level, deck: deck + 1, cards, friend });
 	};
 	function advance() {
@@ -61,7 +74,9 @@ export function RhythmPrepare({
 						data-return=""
 						aria-label="戻る"
 						onClick={() => (phase === "deck" ? back() : setPhase("deck"))}
-					/>
+					>
+						<i data-gloss="" />
+					</button>
 					<div data-track="">
 						<span>{level.toUpperCase()}</span>
 						{song.title}
@@ -82,7 +97,18 @@ export function RhythmPrepare({
 				<section data-lineup="">
 					{phase === "deck" ? (
 						<>
-							<div data-deck-name="">デッキ{numbers[deck]}</div>
+							<input
+								data-deck-name=""
+								aria-label="デッキ名"
+								value={titles[deck]}
+								onChange={(event) =>
+									setTitles((old) =>
+										old.map((name, i) =>
+											i === deck ? event.target.value : name,
+										),
+									)
+								}
+							/>
 							<button
 								type="button"
 								data-prev=""
@@ -121,21 +147,32 @@ export function RhythmPrepare({
 								<button
 									type="button"
 									key={id}
+									data-empty={card === null}
+									aria-label={
+										card === null
+											? `カードを追加 ${i + 1}`
+											: names.get(Math.floor(card / 1000))
+									}
 									aria-pressed={phase !== "deck" && friend === card}
 									onClick={() =>
 										phase === "deck"
-											? changeCard(i)
+											? changeCard(i, id)
 											: pick(friend === card ? null : card)
 									}
 								>
-									<img src={cardImage(card)} alt={names.get(id)} />
+									{card !== null && <img src={cardImage(card)} alt="" />}
 								</button>
 							);
 						})}
 					</div>
 				</section>
 				<PrepareStatus cards={cards} />
-				<button type="button" data-ok="" onClick={advance}>
+				<button
+					type="button"
+					data-ok=""
+					disabled={cards.includes(null)}
+					onClick={advance}
+				>
 					<i data-shell="" />
 					<i data-gloss="" />
 					<span>LIVE開始</span>

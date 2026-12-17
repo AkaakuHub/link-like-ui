@@ -7,7 +7,8 @@ import { compareInsets } from "./screenInsets.mjs";
 
 const [mode, source, setting] = process.argv.slice(2);
 const levels = ["normal", "hard", "expert", "master"];
-const landscape = [...levels, "prepare", "show-friend"].includes(mode);
+const preparation = ["prepare", "prepare-empty", "show-friend"].includes(mode);
+const landscape = levels.includes(mode) || preparation;
 const modes = [
 	"stage",
 	"disabled",
@@ -57,7 +58,18 @@ try {
 		dialog.getByRole("button", { name, exact: true }).click();
 	if (levels.includes(mode))
 		await dialog.locator("[data-difficulty]").nth(levels.indexOf(mode)).click();
-	if (mode === "prepare" || mode === "show-friend") await press("決定");
+	if (preparation) {
+		if (mode === "prepare-empty")
+			await dialog
+				.locator("[data-difficulty]")
+				.nth(levels.indexOf("master"))
+				.click();
+		await press("決定");
+		if (mode === "prepare-empty") {
+			await press("OK");
+			await press("02");
+		}
+	}
 	if (mode === "show-friend") await press("LIVE開始");
 	if (mode === "learning") await press("Learning Live");
 	if (["quest", "map", "info", "deck", "friend"].includes(mode))

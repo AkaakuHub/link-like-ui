@@ -12,6 +12,12 @@ export const prepareStatus: CSSObject = {
 		fontWeight: 700,
 		fontSize: 22,
 		color: white,
+		"& [data-no-center]": {
+			...row,
+			height: "100%",
+			fontSize: 26,
+			fontWeight: "inherit",
+		},
 		"& article": {
 			...frame(123, 0, 680, 198),
 			background: "#342d2fe6",
