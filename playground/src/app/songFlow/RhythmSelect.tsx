@@ -1,4 +1,8 @@
-import { RhythmPrepare, type LiveSelection } from "./RhythmPrepare";
+import {
+	RhythmPrepare,
+	useRhythmDecks,
+	type LiveSelection,
+} from "./RhythmPrepare";
 import { Button } from "@mui/material";
 import { useMemo, useState } from "react";
 import { difficulties, songs, type Difficulty } from "./songs";
@@ -21,6 +25,7 @@ export function RhythmSelect({
 	onConfirm: (selection: LiveSelection) => void;
 	onNavigate: (name: string) => void;
 }) {
+	const formation = useRhythmDecks();
 	const [preparing, prepare] = useState(false);
 	const [level, setLevel] = useState<Difficulty>("normal");
 	const [picked, pick] = useState(songs[0]);
@@ -58,6 +63,7 @@ export function RhythmSelect({
 	if (preparing)
 		return (
 			<RhythmPrepare
+				formation={formation}
 				song={song}
 				level={level}
 				back={() => prepare(false)}
