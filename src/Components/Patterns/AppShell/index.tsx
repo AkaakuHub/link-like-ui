@@ -14,3 +14,4 @@ export {
 	type LayoutTileSubmenuItemDefinition,
 	type LayoutVariant,
 } from "./content";
+export { MenuSheet } from "./Sheet/MenuSheet";

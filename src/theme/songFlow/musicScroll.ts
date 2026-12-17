@@ -19,7 +19,7 @@ export function musicCellTransform(distance: number) {
 		transform: `scale(${sample(key[3])})`,
 	};
 }
-export function outBounce(t: number) {
+function outBounce(t: number) {
 	if (t < 1 / 2.75) return 7.5625 * t * t;
 	if (t < 2 / 2.75) return 7.5625 * (t - 1.5 / 2.75) ** 2 + 0.75;
 	if (t < 2.5 / 2.75) return 7.5625 * (t - 2.25 / 2.75) ** 2 + 0.9375;

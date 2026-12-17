@@ -9,7 +9,7 @@ export function WinterTicket({
 		<button
 			type="button"
 			data-area=""
-			aria-label={"エリア " + area}
+			aria-label={`エリア ${area}`}
 			onClick={() => choose(area)}
 		>
 			<span data-paper="">

@@ -228,3 +228,22 @@
 		opacity: 1;
 	}
 }
+[data-menu-sheet] {
+	position: absolute;
+	inset: 0;
+	z-index: 20;
+	--ll-home-menu-open-animation-duration: 300ms;
+	--ll-home-menu-close-animation-duration: 400ms;
+}
+[data-sheet-shade] {
+	position: absolute;
+	inset: 0;
+	background: rgb(0 0 0 / 14.90196%);
+}
+[data-sheet-surface] {
+	position: absolute;
+	left: 50%;
+	bottom: calc(var(--ll-home-dock-height) + var(--ll-home-sheet-gap));
+	outline: 0;
+	transform-origin: center bottom;
+}

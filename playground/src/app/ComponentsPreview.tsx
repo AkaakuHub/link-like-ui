@@ -1,4 +1,3 @@
-import { SongFlowPreview } from "./songFlow";
 import { useState } from "react";
 import { HomeScreen } from "../../../src/Components/Patterns/AppShell";
 import { Button } from "../../../src/Components/System/Button";
@@ -40,7 +39,6 @@ export function ComponentsPreview() {
 				}}
 			/>
 			<a href="?stage">Home stage</a>
-			<SongFlowPreview />
 			<PanelModalPreview />
 			<SoundModalPreview />
 			<InfoModalPreview />

@@ -1,4 +1,3 @@
-import { LivePage } from "./songFlow";
 import { useEffect, useState } from "react";
 import { HomeScreen } from "../../../src/Components/Patterns/AppShell";
 import { TapEffect } from "../../../src/Components/System/TapEffect";
@@ -8,7 +7,7 @@ import { countNoticeItems } from "./noticeData";
 import { presentPageDefinition } from "./presentData";
 import { SoundModal } from "./SoundModal";
 
-type AppRoute = "home" | "media" | "present" | "show" | "stage";
+type AppRoute = "home" | "media" | "present";
 type AppHistoryState = {
 	depth: number;
 	pageId: AppRoute;
@@ -16,8 +15,6 @@ type AppHistoryState = {
 };
 
 function resolveRouteFromPathname(pathname: string): AppRoute {
-	if (pathname === "/show") return "show";
-	if (pathname === "/stage") return "stage";
 	if (pathname === "/media") {
 		return "media";
 	}
@@ -46,11 +43,7 @@ export function HomePreview() {
 			pageId,
 			routeManaged: true,
 		};
-		globalThis.history.replaceState(
-			nextState,
-			"",
-			globalThis.location.pathname,
-		);
+		globalThis.history.replaceState(nextState, "", globalThis.location.pathname);
 		setHistoryDepth(0);
 	}, []);
 
@@ -58,7 +51,9 @@ export function HomePreview() {
 		const handlePopState = () => {
 			const nextState = globalThis.history.state as AppHistoryState | null;
 			setCurrentPageId(resolveRouteFromPathname(globalThis.location.pathname));
-			setHistoryDepth(nextState?.routeManaged === true ? nextState.depth : 0);
+			setHistoryDepth(
+				nextState?.routeManaged === true ? nextState.depth : 0,
+			);
 		};
 
 		globalThis.addEventListener("popstate", handlePopState);
@@ -69,7 +64,8 @@ export function HomePreview() {
 	}, []);
 
 	function navigateTo(pageId: AppRoute) {
-		const pathname = pageId === "home" ? "/" : `/${pageId}`;
+		const pathname =
+			pageId === "home" ? "/" : pageId === "media" ? "/media" : "/present";
 
 		if (globalThis.location.pathname === pathname) {
 			setCurrentPageId(pageId);
@@ -91,77 +87,57 @@ export function HomePreview() {
 	return (
 		<TapEffect>
 			<main className="h-dvh overflow-hidden bg-ll-white">
-				{currentPageId === "show" || currentPageId === "stage" ? (
-					<LivePage
-						mode={currentPageId}
-						close={() => {
-							if (historyDepth > 0) globalThis.history.back();
-							else navigateTo("home");
-						}}
-					/>
-				) : (
-					<HomeScreen
-						featuredLinks={
-							<>
-								<button type="button" onClick={() => navigateTo("show")}>
-									スクショウ
-								</button>
-								<button type="button" onClick={() => navigateTo("stage")}>
-									スクステ
-								</button>
-							</>
-						}
-						backAction={{
-							ariaLabel: "Back",
-							label: "Back",
-							onClick: () => {
-								if (historyDepth === 0) {
-									return;
-								}
-
-								globalThis.history.back();
-							},
-						}}
-						banners={homeTopBanners.map((banner, index) =>
-							index === 0
-								? {
-										...banner,
-										onClick: () => {
-											navigateTo("media");
-										},
-									}
-								: banner,
-						)}
-						canGoBackToPage={historyDepth > 0}
-						currentPageId={currentPageId}
-						homeAction={{
-							ariaLabel: "Home",
-							label: "Home",
-							onClick: () => {
-								navigateTo("home");
-							},
-						}}
-						menuItems={homeMenuItems({
-							onSoundOpen: () => {
-								setIsSoundModalOpen(true);
-							},
-						})}
-						menuNotificationCount={countNoticeItems()}
-						onNavigate={(pageId) => {
-							if (pageId === "present") {
-								navigateTo("present");
+				<HomeScreen
+					backAction={{
+						ariaLabel: "Back",
+						label: "Back",
+						onClick: () => {
+							if (historyDepth === 0) {
+								return;
 							}
-						}}
-						overlayContent={
-							<SoundModal
-								hasOverlay={false}
-								onOpenChange={setIsSoundModalOpen}
-								open={isSoundModalOpen}
-							/>
+
+							globalThis.history.back();
+						},
+					}}
+					banners={homeTopBanners.map((banner, index) =>
+						index === 0
+							? {
+									...banner,
+									onClick: () => {
+										navigateTo("media");
+									},
+								}
+							: banner,
+					)}
+					canGoBackToPage={historyDepth > 0}
+					currentPageId={currentPageId}
+					homeAction={{
+						ariaLabel: "Home",
+						label: "Home",
+						onClick: () => {
+							navigateTo("home");
+						},
+					}}
+					menuItems={homeMenuItems({
+						onSoundOpen: () => {
+							setIsSoundModalOpen(true);
+						},
+					})}
+					menuNotificationCount={countNoticeItems()}
+					onNavigate={(pageId) => {
+						if (pageId === "present") {
+							navigateTo("present");
 						}
-						pageDefinitions={[mediaPageDefinition, presentPageDefinition]}
-					/>
-				)}
+					}}
+					overlayContent={
+						<SoundModal
+							hasOverlay={false}
+							onOpenChange={setIsSoundModalOpen}
+							open={isSoundModalOpen}
+						/>
+					}
+					pageDefinitions={[mediaPageDefinition, presentPageDefinition]}
+				/>
 			</main>
 		</TapEffect>
 	);

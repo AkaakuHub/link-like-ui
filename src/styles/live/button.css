@@ -93,3 +93,37 @@
 		filter: brightness(0.7019607722759247);
 	}
 }
+
+[data-song-flow] [data-screen="stage"] {
+	& button[data-action] {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 272px;
+		height: 112px;
+		padding-bottom: 16px;
+		border-radius: 28px;
+		background-color: #efc949;
+		box-shadow: inset 0 -16px #a2704d;
+		color: #ffffff;
+		font-size: 36px;
+		position: relative;
+		-webkit-text-stroke: 4px #696365;
+		paint-order: stroke fill;
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 9px 9px 25px;
+			border: 3px solid #ffffff;
+			border-radius: 18px;
+		}
+		&[data-action="next"] {
+			background-color: #49b3ef;
+			box-shadow: inset 0 -16px #3c8faa;
+		}
+		&:disabled {
+			background-color: #d7dbdf;
+			box-shadow: inset 0 -16px #949494;
+		}
+	}
+}
