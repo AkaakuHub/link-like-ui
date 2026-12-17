@@ -7,9 +7,8 @@ import { compareInsets } from "./screenInsets.mjs";
 
 const [mode, source, setting] = process.argv.slice(2);
 const levels = ["normal", "hard", "expert", "master"];
+const landscape = [...levels, "prepare", "show-friend"].includes(mode);
 const modes = [
-	"prepare",
-	"show-friend",
 	"stage",
 	"disabled",
 	"learning",
@@ -19,7 +18,7 @@ const modes = [
 	"deck",
 	"friend",
 ];
-if (!source || ![...levels, ...modes].includes(mode))
+if (!source || (!landscape && !modes.includes(mode)))
 	throw new Error("比較する画面名と参照画像を指定してください");
 const reference = (await readFile(source)).toString("base64");
 const root = resolve("playground/dist");
@@ -47,12 +46,11 @@ try {
 	}, reference);
 	await page.setViewportSize(size);
 	await page.goto("http://localhost/index.html");
-	const launch =
-		levels.includes(mode) || mode === "prepare" || mode === "show-friend"
-			? "スクショウ楽曲選択"
-			: mode === "disabled"
-				? "スクステ工事中・ロック"
-				: "スクステLIVE選択";
+	const launch = landscape
+		? "スクショウ楽曲選択"
+		: mode === "disabled"
+			? "スクステ工事中・ロック"
+			: "スクステLIVE選択";
 	await page.getByRole("button", { name: launch, exact: true }).click();
 	const dialog = page.locator("dialog[open]");
 	const press = (name) =>
@@ -107,8 +105,7 @@ try {
 	});
 	console.log({ mode, ...size, ...metrics });
 	if (setting) {
-		if (!levels.includes(mode))
-			throw new Error("安全領域の推定はスクショウ専用です");
+		if (!landscape) throw new Error("安全領域の推定はスクショウ専用です");
 		const { image, ...diagnostic } = await compareInsets(
 			page,
 			actual,

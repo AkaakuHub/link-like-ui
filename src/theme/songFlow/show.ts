@@ -44,8 +44,9 @@ const showStyles: CSSObject = {
 		},
 	"& [data-safe]": {
 		position: "absolute",
-		inset:
-			"env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)",
+		inset: ["top", "right", "bottom", "left"]
+			.map((edge) => `calc(env(safe-area-inset-${edge}) / var(--show-scale))`)
+			.join(" "),
 	},
 	"& [data-list]": {
 		...frame(0, 0, 1070, 2020),

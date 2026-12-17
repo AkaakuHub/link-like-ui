@@ -46,7 +46,8 @@ export const flowStyles: CSSObject = {
 		'& [data-screen="show"]': {
 			width: "max(1920px, calc(1080px * tan(atan2(100vw,100dvh))))",
 			height: 1080,
-			zoom: "tan(atan2(min(100vw,177.7777778dvh),1920px))",
+			"--show-scale": "tan(atan2(min(100vw,177.7777778dvh),1920px))",
+			zoom: "var(--show-scale)",
 		},
 		'& [data-screen="stage"]': {
 			width: 1080,

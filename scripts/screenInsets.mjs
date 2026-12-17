@@ -14,10 +14,6 @@ function distance(a, b) {
 export async function compareInsets(page, initial, reference, setting) {
 	const target = PNG.sync.read(Buffer.from(reference, "base64"));
 	const client = await page.context().newCDPSession(page);
-	const safe = page.locator("dialog[open] [data-safe]");
-	const scale = await page
-		.locator("[data-screen]")
-		.evaluate((el) => el.getBoundingClientRect().height / el.offsetHeight);
 	const results = new Map();
 	let best = {
 		insets: [0, 0, 0, 0],
@@ -29,10 +25,9 @@ export async function compareInsets(page, initial, reference, setting) {
 		const [top, right, bottom, left] = insets;
 		const key = insets.join(",");
 		if (results.has(key)) return;
-		const css = insets.map((n) => n / scale);
-		await safe.evaluate((el, values) => {
-			el.style.inset = values.map((px) => `${px}px`).join(" ");
-		}, css);
+		await client.send("Emulation.setSafeAreaInsetsOverride", {
+			insets: { top, right, bottom, left },
+		});
 		const { data } = await client.send("Page.captureScreenshot", {
 			format: "png",
 			optimizeForSpeed: true,
