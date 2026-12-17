@@ -15,3 +15,4 @@ export {
 	type LayoutVariant,
 } from "./content";
 export { MenuSheet } from "./Sheet/MenuSheet";
+export * from "./SubmenuModal";
