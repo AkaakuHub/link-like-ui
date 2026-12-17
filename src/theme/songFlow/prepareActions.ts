@@ -38,7 +38,37 @@ function surface(
 		"& span": { position: "relative" },
 	};
 }
+const settings = new URL(
+	"../../assets/rhythmPrepare/ic_sc2_setting.png",
+	import.meta.url,
+).href;
 export const prepareActions: CSSObject = {
+	"& button[data-options]": {
+		position: "absolute",
+		width: 80,
+		height: 80,
+		right: 691,
+		bottom: 0,
+		borderRadius: "50%",
+		border: `4px solid ${ink}`,
+		boxShadow: `inset 0 0 0 4px ${white}`,
+		background: cream,
+		"& [data-gloss]": {
+			...patterns(
+				[-57.325, -20.5, 184.65, 54.89],
+				[-66.81, -75.21, 157.62, 157.62],
+				76,
+			),
+			inset: 4,
+			borderRadius: "50%",
+		},
+		"&::after": {
+			content: '""',
+			...frame(16, 16, 40, 40),
+			background: `url("${settings}") center/contain no-repeat`,
+		},
+	},
+
 	"& button[data-deck-action]": {
 		...surface(232.82, 76.2, 4, -18),
 		top: 41,

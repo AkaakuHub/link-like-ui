@@ -137,26 +137,41 @@ function RangeRow({ label, majorDown, majorUp, minorDown, minorUp, value }: Rang
 
 export function RhythmGameOptionPreview() {
 	const [open, setOpen] = useState(false);
-	const [tab, setTab] = useState(0);
 
 	return (
 		<>
 			<Button onClick={() => setOpen(true)}>リズムゲーム設定を開く</Button>
-			<Dialog maxWidth="xl" onClose={() => setOpen(false)} open={open}>
-				<DialogTitle>
-					<Tabs onChange={(_event, value: number) => setTab(value)} value={tab}>
-						<Tab label="リズムゲーム" />
-						<Tab label="音量" />
-					</Tabs>
-				</DialogTitle>
-				<DialogContent>{tab === 0 ? <RhythmGamePanel /> : <VolumePanel />}</DialogContent>
-				<DialogActions>
-					<Button color="inherit" onClick={() => setOpen(false)}>
-						キャンセル
-					</Button>
-					<Button onClick={() => setOpen(false)}>OK</Button>
-				</DialogActions>
-			</Dialog>
+			<RhythmGameOptionDialog open={open} close={() => setOpen(false)} />
 		</>
+	);
+}
+export function RhythmGameOptionDialog({
+	open,
+	close,
+	container,
+}: {
+	open: boolean;
+	close: () => void;
+	container?: HTMLElement;
+}) {
+	const [tab, setTab] = useState(0);
+	return (
+		<Dialog container={container} maxWidth="xl" onClose={close} open={open}>
+			<DialogTitle>
+				<Tabs onChange={(_event, value: number) => setTab(value)} value={tab}>
+					<Tab label="リズムゲーム" />
+					<Tab label="音量" />
+				</Tabs>
+			</DialogTitle>
+			<DialogContent>
+				{tab === 0 ? <RhythmGamePanel /> : <VolumePanel />}
+			</DialogContent>
+			<DialogActions>
+				<Button color="inherit" onClick={close}>
+					キャンセル
+				</Button>
+				<Button onClick={close}>OK</Button>
+			</DialogActions>
+		</Dialog>
 	);
 }

@@ -1,4 +1,4 @@
-import { DeckActions, PointControl } from "./DeckActions";
+import { DeckActions, PointControl, OptionControl } from "./DeckActions";
 import { CardChangeBoard } from "./CardChangeBoard";
 import { PrepareStatus } from "./PrepareStatus";
 import { useState } from "react";
@@ -79,16 +79,14 @@ export function RhythmPrepare({
 			setSwap(i);
 			return;
 		}
-		replace(
-			cards
-				.map((item, index) =>
-					index === swap ? cards[i] : index === i ? cards[swap] : item,
-				)
-				.map((item) => {
-					if (item === undefined) throw new Error("編成枠が存在しません");
-					return item;
-				}),
-		);
+		const first = cards[swap];
+		const second = cards[i];
+		if (first === undefined || second === undefined)
+			throw new Error("編成枠が存在しません");
+		const next = [...cards];
+		next[i] = first;
+		next[swap] = second;
+		replace(next);
 		setSwap(null);
 	};
 	const launch = () => {
@@ -261,6 +259,7 @@ export function RhythmPrepare({
 							</div>
 						</section>
 						<PrepareStatus cards={cards} />
+						<OptionControl />
 						<PointControl rate={rate} setRate={setRate} />
 						<button
 							type="button"

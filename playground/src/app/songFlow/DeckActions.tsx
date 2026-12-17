@@ -1,3 +1,4 @@
+import { RhythmGameOptionDialog } from "../RhythmGameOptionPreview";
 import { useState } from "react";
 import {
 	DeckDetailDialog,
@@ -130,6 +131,29 @@ export function PointControl({
 					rate={rate}
 					setRate={setRate}
 					close={() => show(null)}
+				/>
+			)}
+		</>
+	);
+}
+
+export function OptionControl() {
+	const [container, show] = useState<HTMLDialogElement | null>(null);
+	return (
+		<>
+			<button
+				type="button"
+				data-options=""
+				aria-label="オプション"
+				onClick={(event) => show(event.currentTarget.closest("dialog"))}
+			>
+				<i data-gloss="" />
+			</button>
+			{container && (
+				<RhythmGameOptionDialog
+					open
+					close={() => show(null)}
+					container={container}
 				/>
 			)}
 		</>
