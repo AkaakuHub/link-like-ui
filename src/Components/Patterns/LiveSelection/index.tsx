@@ -13,4 +13,5 @@ export {
 	type DetailCard,
 } from "./content";
 export { LiveLayout, RhythmAction, StageAction } from "./primitives";
+export { ScrollText } from "./ScrollText";
 export { LiveDialog } from "./structure";
