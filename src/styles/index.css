@@ -232,3 +232,7 @@
 	font-size: 36px;
 	flex: none;
 }
+
+.ll-loading-content {
+	zoom: tan(atan2(min(100vw, 56.25dvh), 1080px));
+}
