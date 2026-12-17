@@ -6,11 +6,14 @@
 @import "./live/button.css";
 @source "../**/*.{ts,tsx}";
 
+@theme static {
+	--color-ll-popup-panel: #f7f8f8;
+}
+
 @theme {
 	--color-ll-button-label: #5e6c75;
 	--color-ll-button-muted: #9cacb4;
 	--color-ll-button-muted-text: #d7dbde;
-	--color-ll-popup-panel: #f7f8f8;
 	--background-image-ll-positive: linear-gradient(
 		90deg,
 		#6bd4fc,
