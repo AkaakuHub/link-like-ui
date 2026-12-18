@@ -14,5 +14,6 @@ export {
 	type LayoutTileSubmenuItemDefinition,
 	type LayoutVariant,
 } from "./content";
+export { LayoutDockButton } from "./Dock";
 export { MenuSheet } from "./Sheet/MenuSheet";
 export * from "./SubmenuModal";
