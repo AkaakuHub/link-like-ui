@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { createPortal } from "react-dom";
 import {
 	LoadingContent,
 	LoadingRoot,
@@ -15,12 +16,13 @@ export function LoadingOverlay({
 	text = "Now Loading...",
 	...props
 }: LoadingOverlayProps) {
-	return (
+	return createPortal(
 		<LoadingRoot role="status" aria-live="polite" {...props}>
 			<LoadingContent>
 				<LoadingSpinner />
 				<LoadingText>{text}</LoadingText>
 			</LoadingContent>
-		</LoadingRoot>
+		</LoadingRoot>,
+		document.body,
 	);
 }
