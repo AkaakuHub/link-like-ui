@@ -1,12 +1,14 @@
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ComponentProps, type ReactNode, useEffect, useRef } from "react";
 export function LiveDialog({
 	children,
 	label,
 	close,
+	closedby,
 }: {
 	children: ReactNode;
 	label: string;
 	close: () => void;
+	closedby?: ComponentProps<"dialog">["closedby"];
 }) {
 	const ref = useRef<HTMLDialogElement>(null);
 	useEffect(() => {
@@ -16,7 +18,13 @@ export function LiveDialog({
 		return () => dialog.close();
 	}, []);
 	return (
-		<dialog ref={ref} data-live-dialog="" aria-label={label} onCancel={close}>
+		<dialog
+			ref={ref}
+			data-live-dialog=""
+			aria-label={label}
+			onCancel={close}
+			closedby={closedby}
+		>
 			{children}
 		</dialog>
 	);
