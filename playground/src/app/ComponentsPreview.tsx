@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { HomeScreen } from "../../../src/Components/Patterns/AppShell";
+import {PlayerHeader} from "../../../src/Components/Patterns/PlayerHeader";
+import {SystemPrompt} from "../../../src/Components/Patterns/SystemPrompt";
 import { Button } from "../../../src/Components/System/Button";
 import { LoadingOverlay } from "../../../src/Components/System/Loading";
 import { FilterModalPreview } from "./FilterModalPreview";
@@ -13,7 +15,10 @@ import { TableModalPreview } from "./TableModalPreview";
 import { TextModalPreview } from "./TextModalPreview";
 
 export function ComponentsPreview() {
-	const [isLoadingVisible, setIsLoadingVisible] = useState<boolean>(false);
+	const [prompt,showPrompt]=useState<1|2>();
+const close=()=>showPrompt(undefined);
+const sample="/assets/images/600x150.png";
+const [isLoadingVisible, setIsLoadingVisible] = useState<boolean>(false);
 
 	if (globalThis.location.search === "?stage") {
 		return (
@@ -38,7 +43,11 @@ export function ComponentsPreview() {
 					setIsLoadingVisible((previous) => !previous);
 				}}
 			/>
-			<a href="?stage">Home stage</a>
+			<PlayerHeader rank="B" rankLabel="Rank" name="Example" nameLabel="NAME" balance="100" time="12:00" artwork={{rank:sample,currency:sample,battery:sample}} onRank={()=>showPrompt(1)} onProfile={()=>showPrompt(2)}/>
+<Button onClick={()=>showPrompt(1)}>Open Message</Button>
+<Button onClick={()=>showPrompt(2)}>Open Confirmation</Button>
+{prompt&&<SystemPrompt title="Information" message="This is a sample message." accept={{label:"OK",onClick:close}} cancel={prompt===2?{label:"Cancel",onClick:close}:undefined}/>}
+<a href="?stage">Home stage</a>
 			<PanelModalPreview />
 			<SoundModalPreview />
 			<InfoModalPreview />

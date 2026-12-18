@@ -4,6 +4,8 @@
 @import "../Components/System/TapEffect/effect.css";
 
 @import "./live/button.css";
+@import "./playerHeader.css";
+@import "./systemPrompt.css";
 @source "../**/*.{ts,tsx}";
 
 @theme static {
@@ -236,4 +238,14 @@
 
 .ll-loading-content {
 	zoom: tan(atan2(min(100vw, 56.25dvh), 1080px));
+}
+.ll-compact-button {
+	width: 150px;
+	height: 48px;
+	padding: 0;
+	gap: 10px;
+	border-radius: 9px;
+	font:
+		500 26px / 1 Poppins,
+		sans-serif;
 }

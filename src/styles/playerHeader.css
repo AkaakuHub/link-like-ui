@@ -1,0 +1,155 @@
+.ll-player-header {
+	position: fixed;
+	inset: 0 0 auto;
+	zoom: tan(atan2(min(100vw, 56.25dvh), 1080px));
+	height: 160px;
+	z-index: 40;
+	font-weight: 500;
+	font-synthesis: none;
+	background: var(--color-ll-true-white);
+	color: var(--color-ll-button-label);
+	box-shadow: 0 4px 12px
+		color-mix(in srgb, var(--color-ll-black) 16%, transparent);
+	& time,
+	& [data-jewel] {
+		position: absolute;
+		display: flex;
+		align-items: center;
+		font:
+			300 43px / 1 Poppins,
+			sans-serif;
+	}
+	& time {
+		left: 38px;
+		top: 32px;
+		width: 111px;
+		height: 33px;
+	}
+	& [data-battery] {
+		position: absolute;
+		left: 168px;
+		top: 31px;
+		width: 64px;
+		height: 34px;
+	}
+	& [data-jewel] {
+		right: 37px;
+		top: 31px;
+		width: 206px;
+		height: 40px;
+		justify-content: space-between;
+	}
+	& [data-jewel] img {
+		width: 41px;
+		height: 35px;
+	}
+	& [data-profile] {
+		position: absolute;
+		left: calc(50% - 307px);
+		top: 22px;
+		width: 584px;
+		height: 130px;
+		display: grid;
+		grid-template-columns: 190px minmax(0, 1fr);
+		isolation: isolate;
+	}
+	& [data-profile]::before {
+		content: "";
+		position: absolute;
+		inset: 8px 0 9px 31px;
+		border-radius: 24px;
+		background: var(--color-ll-true-white);
+		box-shadow: 0 2px 12px
+			color-mix(in srgb, var(--color-ll-black) 15%, transparent);
+		z-index: -1;
+	}
+	& [data-profile] button {
+		position: relative;
+		min-width: 0;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		background: transparent;
+	}
+	& [data-rank-button] {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		color: var(--color-ll-true-white);
+		font-size: 18px;
+		line-height: 1;
+		letter-spacing: 0.6px;
+		isolation: isolate;
+	}
+	& [data-rank-button] img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+	}
+	& [data-rank-button] b {
+		font:
+			500 60px / 1 Poppins,
+			sans-serif;
+		transform: translateY(3px) scaleX(0.9);
+	}
+	& [data-user-name] small {
+		position: absolute;
+		top: 32px;
+		left: 31px;
+		font:
+			500 20px / 15px Poppins,
+			sans-serif;
+		letter-spacing: 0.5px;
+		background: var(--background-image-ll-positive);
+		background-clip: text;
+		color: transparent;
+	}
+	& [data-user-name] span {
+		position: absolute;
+		left: 31px;
+		right: 50px;
+		top: 57px;
+		line-height: 49px;
+		font-size: 40px;
+		text-align: left;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	& [data-user-name] i {
+		position: absolute;
+		right: 0;
+		top: 15px;
+		width: 30px;
+		height: 100px;
+		border-radius: 0 20px 20px 0;
+	}
+	& [data-user-name] i::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--color-ll-true-white);
+		clip-path: polygon(36.67% 43%, 66.67% 50%, 36.67% 57%);
+	}
+	& [data-manual-open] {
+		position: absolute;
+		left: 35px;
+		top: 76px;
+		width: 56px;
+		height: 56px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		border: 0;
+		box-shadow: 0 0 12px
+			color-mix(in srgb, var(--color-ll-black) 12%, transparent);
+		color: var(--color-ll-label);
+		font:
+			700 40px / 1 "Noto Sans JP",
+			sans-serif;
+		background: var(--color-ll-true-white);
+	}
+}

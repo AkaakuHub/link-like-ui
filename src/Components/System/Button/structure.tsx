@@ -4,7 +4,7 @@ import { cn } from "../../../utils";
 import { ButtonBase } from "./primitives";
 
 type ButtonVariant = "primary" | "secondary";
-type ButtonSize = "sm" | "md" | "lg" | "modal" | "popup";
+type ButtonSize = "sm" | "md" | "lg" | "modal" | "popup" | "compact";
 type ButtonRadius = "default" | "dialog";
 type ButtonWidth = "auto" | "dialog";
 
@@ -21,6 +21,7 @@ export const buttonVariants = tv({
 			lg: "h-12 px-5 text-[1rem]",
 			modal: "h-11 px-4 text-[0.825rem]",
 			popup: "ll-popup-button",
+			compact: "ll-compact-button",
 		},
 		radius: {
 			default: "rounded-xl",

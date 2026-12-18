@@ -1,0 +1,48 @@
+.ll-prompt-overlay {
+	z-index: 60;
+}
+.ll-system-prompt[role="dialog"] {
+	z-index: 61;
+	zoom: tan(atan2(min(100vw, 56.25dvh), 1080px));
+	width: 966px;
+	max-width: none;
+	max-height: none;
+	border-radius: 40px;
+	text-align: center;
+	color: var(--color-ll-button-label);
+	& > div {
+		background: var(--color-ll-true-white);
+		overflow: hidden;
+	}
+	& h2 {
+		margin: 0;
+		line-height: 102px;
+		font-weight: 500;
+		font-size: 42px;
+		letter-spacing: normal;
+		color: var(--color-ll-true-white);
+	}
+	& p {
+		margin: 39px 15px 57px;
+		min-height: 270px;
+		max-height: 820px;
+		box-sizing: border-box;
+		display: grid;
+		place-items: center;
+		padding: 22px 18px;
+		white-space: pre-line;
+		overflow: auto;
+		border-radius: 20px;
+		background: var(--color-ll-popup-panel);
+		font:
+			500 36px / 1.65 "Noto Sans JP",
+			sans-serif;
+	}
+	& footer {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 60px;
+		padding-bottom: 78px;
+	}
+}
