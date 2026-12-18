@@ -175,11 +175,7 @@
 		opacity: 0;
 	}
 }
-.ll-loading-star {
-	background: url("../assets/loading/star.png") center / contain no-repeat;
-}
 .ll-loading-dot {
-	background: url("../assets/loading/circle.png") center / contain no-repeat;
 	animation: ll-loading-dot 1s
 		cubic-bezier(0.3333333333, 0.6666666667, 0.6666666667, 1) infinite alternate;
 }

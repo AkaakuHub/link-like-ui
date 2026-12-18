@@ -88,20 +88,48 @@ export function LoadingSpinner({
 			)}
 			{...props}
 		>
-			<span
+			<svg
 				aria-hidden="true"
-				className="ll-loading-star absolute top-1/2 left-1/2 size-[64px] -translate-x-1/2 -translate-y-1/2"
-			/>
-			{dotPositions.map((position) => (
-				<span
-					key={`loading-dot-${position.x}-${position.y}`}
-					className="absolute top-1/2 left-1/2 size-[58px] ll-loading-dot"
-					style={{
-						animationDelay: `${position.delay}s`,
-						transform: `translate(calc(-50% + ${position.x}px), calc(-50% + ${position.y}px))`,
-					}}
-				/>
-			))}
+				width="248"
+				height="248"
+				viewBox="-124 -124 248 248"
+				fill="var(--color-ll-true-white)"
+				stroke={`var(${loadingTextOutlineColorVar})`}
+				strokeWidth="4"
+				strokeLinejoin="round"
+			>
+				<svg
+					aria-hidden="true"
+					x="-32"
+					y="-32"
+					width="64"
+					height="64"
+					viewBox="0 0 64 64"
+				>
+					<path d="M28 10.5Q32 5.5 36 10.5L42 22L54 24Q58 26 54 30L45.5 39L48 51Q47 56.5 42 54L32 48.5L21 54Q15 56.5 15.5 50L18 39L9.5 30Q5.5 25 11 23.5L22 22Z" />
+				</svg>
+				{dotPositions.map(({ x, y, delay }) => (
+					<svg
+						aria-hidden="true"
+						key={delay}
+						x={x - 29}
+						y={y - 29}
+						width="58"
+						height="58"
+						viewBox="-29 -29 58 58"
+						className="ll-loading-dot"
+						style={{ animationDelay: `${delay}s` }}
+					>
+						<circle
+							r="29"
+							fill="var(--color-ll-button-label)"
+							stroke="none"
+							opacity=".02"
+						/>
+						<circle r="16" />
+					</svg>
+				))}
+			</svg>
 		</div>
 	);
 }
