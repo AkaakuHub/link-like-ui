@@ -6,7 +6,15 @@ export interface PlayerHeaderProps {
 	name: string;
 	nameLabel: string;
 	balance: string;
-	artwork: { rank: string; battery: string; currency: string };
+	artwork: {
+		panel: string;
+		arrow: string;
+		label: string;
+		deco: string;
+		rank: string;
+		battery: string;
+		currency: string;
+	};
 	onRank: () => void;
 	onProfile: () => void;
 	children?: ReactNode;
@@ -32,12 +40,19 @@ export function PlayerHeader({
 				<button type="button" data-rank-button="" onClick={onRank}>
 					<img src={artwork.rank} alt="" />
 					<span>{rankLabel}</span>
-					<b>{rank}</b>
+					<b>
+						<img src={artwork.deco} alt="" />
+						{rank}
+						<img src={artwork.deco} alt="" />
+					</b>
 				</button>
 				<button type="button" data-user-name="" onClick={onProfile}>
-					<small>{nameLabel}</small>
+					<img src={artwork.panel} alt="" data-name-panel="" />
+					<small>
+						<img src={artwork.label} alt={nameLabel} />
+					</small>
 					<span>{name}</span>
-					<i aria-hidden="true" className="ll-bg-system-gradient" />
+					<img src={artwork.arrow} alt="" data-name-arrow="" />
 				</button>
 			</div>
 			<span data-jewel="">

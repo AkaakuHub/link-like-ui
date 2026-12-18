@@ -53,16 +53,6 @@
 		grid-template-columns: 190px minmax(0, 1fr);
 		isolation: isolate;
 	}
-	& [data-profile]::before {
-		content: "";
-		position: absolute;
-		inset: 8px 0 9px 31px;
-		border-radius: 24px;
-		background: var(--color-ll-true-white);
-		box-shadow: 0 2px 12px
-			color-mix(in srgb, var(--color-ll-black) 15%, transparent);
-		z-index: -1;
-	}
 	& [data-profile] button {
 		position: relative;
 		min-width: 0;
@@ -72,84 +62,93 @@
 		background: transparent;
 	}
 	& [data-rank-button] {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
 		color: var(--color-ll-true-white);
 		font-size: 18px;
-		line-height: 1;
-		letter-spacing: 0.6px;
 		isolation: isolate;
 	}
-	& [data-rank-button] img {
+	& [data-rank-button] > img {
 		position: absolute;
 		inset: 0;
-		width: 100%;
-		height: 100%;
+		width: 190px;
+		height: 130px;
 		z-index: -1;
 	}
+	& [data-rank-button] > span {
+		position: absolute;
+		inset: 21.2px 28px auto;
+		line-height: 25px;
+		text-align: center;
+	}
 	& [data-rank-button] b {
+		position: absolute;
+		inset: 44.4px 30px auto;
+		height: 65px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
 		font:
 			500 60px / 1 Poppins,
 			sans-serif;
-		transform: translateY(3px) scaleX(0.9);
+	}
+	& [data-rank-button] b img {
+		width: 20.56px;
+		height: 20.56px;
+	}
+	& [data-name-panel] {
+		position: absolute;
+		right: 0;
+		top: 0;
+		width: 400px;
+		max-width: none;
+		height: 130px;
+		pointer-events: none;
 	}
 	& [data-user-name] small {
 		position: absolute;
-		top: 32px;
 		left: 31px;
-		font:
-			500 20px / 15px Poppins,
-			sans-serif;
-		letter-spacing: 0.5px;
-		background: var(--background-image-ll-positive);
-		background-clip: text;
-		color: transparent;
+		top: 31.5px;
+		width: 57px;
+		height: 15px;
+	}
+	& [data-user-name] small img {
+		display: block;
+		width: 100%;
+		height: 100%;
 	}
 	& [data-user-name] span {
 		position: absolute;
 		left: 31px;
-		right: 50px;
-		top: 57px;
-		line-height: 49px;
+		top: 58.5px;
+		width: 297.6px;
+		line-height: 40px;
 		font-size: 40px;
+		letter-spacing: -0.02em;
 		text-align: left;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
-	& [data-user-name] i {
+	& [data-name-arrow] {
 		position: absolute;
 		right: 0;
 		top: 15px;
 		width: 30px;
 		height: 100px;
-		border-radius: 0 20px 20px 0;
-	}
-	& [data-user-name] i::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		background: var(--color-ll-true-white);
-		clip-path: polygon(36.67% 43%, 66.67% 50%, 36.67% 57%);
 	}
 	& [data-manual-open] {
 		position: absolute;
-		left: 35px;
-		top: 76px;
-		width: 56px;
-		height: 56px;
-		display: grid;
-		place-items: center;
-		border-radius: 50%;
+		left: 26px;
+		top: 66.5px;
+		width: 74px;
+		height: 74px;
+		padding: 0;
 		border: 0;
-		box-shadow: 0 0 12px
-			color-mix(in srgb, var(--color-ll-black) 12%, transparent);
-		color: var(--color-ll-label);
-		font:
-			700 40px / 1 "Noto Sans JP",
-			sans-serif;
-		background: var(--color-ll-true-white);
+		cursor: pointer;
+		background: transparent;
+	}
+	& [data-manual-open] img {
+		display: block;
+		width: 100%;
+		height: 100%;
 	}
 }

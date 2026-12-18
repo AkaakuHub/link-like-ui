@@ -43,7 +43,7 @@ const [isLoadingVisible, setIsLoadingVisible] = useState<boolean>(false);
 					setIsLoadingVisible((previous) => !previous);
 				}}
 			/>
-			<PlayerHeader rank="B" rankLabel="Rank" name="Example" nameLabel="NAME" balance="100" time="12:00" artwork={{rank:sample,currency:sample,battery:sample}} onRank={()=>showPrompt(1)} onProfile={()=>showPrompt(2)}/>
+			<PlayerHeader rank="B" rankLabel="Rank" name="Example" nameLabel="NAME" balance="100" time="12:00" artwork={{rank:sample,currency:sample,battery:sample,panel:sample,arrow:sample,label:sample,deco:sample}} onRank={()=>showPrompt(1)} onProfile={()=>showPrompt(2)}/>
 <Button onClick={()=>showPrompt(1)}>Open Message</Button>
 <Button onClick={()=>showPrompt(2)}>Open Confirmation</Button>
 {prompt&&<SystemPrompt title="Information" message="This is a sample message." accept={{label:"OK",onClick:close}} cancel={prompt===2?{label:"Cancel",onClick:close}:undefined}/>}
