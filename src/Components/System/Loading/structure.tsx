@@ -67,21 +67,19 @@ export function LoadingText({
 	);
 }
 
+const dotPositions = Array.from({ length: 8 }, (_, index) => {
+	const angle = Math.fround(Math.fround(index * Math.fround(-2 * Math.PI)) / 8);
+	return {
+		x: Math.fround(Math.fround(Math.cos(angle)) * 80),
+		y: Math.fround(-Math.fround(Math.sin(angle)) * 80),
+		delay: index / 8,
+	};
+});
+
 export function LoadingSpinner({
 	className,
 	...props
 }: ComponentPropsWithoutRef<"div">) {
-	const dotPositions = [
-		{ x: 0, y: -80 },
-		{ x: 56, y: -56 },
-		{ x: 80, y: 0 },
-		{ x: 56, y: 56 },
-		{ x: 0, y: 80 },
-		{ x: -56, y: 56 },
-		{ x: -80, y: 0 },
-		{ x: -56, y: -56 },
-	] as const;
-
 	return (
 		<div
 			className={cn(
@@ -104,12 +102,12 @@ export function LoadingSpinner({
 					strokeWidth="2"
 				/>
 			</svg>
-			{dotPositions.map((position, index) => (
+			{dotPositions.map((position) => (
 				<span
 					key={`loading-dot-${position.x}-${position.y}`}
-					className="absolute top-1/2 left-1/2 size-[58px] rounded-full border-[5px] border-ll-loading-border bg-ll-white animate-[ll-loading-dot_1.2s_linear_infinite]"
+					className="absolute top-1/2 left-1/2 size-[58px] rounded-full border-[5px] border-ll-loading-border bg-ll-white ll-loading-dot"
 					style={{
-						animationDelay: `${index * 0.15}s`,
+						animationDelay: `${position.delay}s`,
 						transform: `translate(calc(-50% + ${position.x}px), calc(-50% + ${position.y}px))`,
 					}}
 				/>
