@@ -8,7 +8,12 @@ import {
 export const SystemModal = Dialog.Root;
 export const SystemModalTrigger = Dialog.Trigger;
 export const SystemModalClose = Dialog.Close;
-export const SystemModalPortalPrimitive = Dialog.Portal;
+export function SystemModalPortalPrimitive({
+	container = globalThis.document?.body,
+	...props
+}: ComponentPropsWithoutRef<typeof Dialog.Portal>) {
+	return <Dialog.Portal container={container} {...props} />;
+}
 
 export const SystemModalOverlayPrimitive = forwardRef<
 	ElementRef<typeof Dialog.Overlay>,
