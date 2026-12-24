@@ -1,5 +1,7 @@
 import { type HTMLAttributes, useLayoutEffect, useRef } from "react";
 
+import { observeElementSize } from "../../System/ElementSize";
+
 type Props = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
 	active: boolean;
 	children: string;
@@ -31,12 +33,10 @@ export function ScrollText({ active, children, ...props }: Props) {
 				},
 			);
 		}
-		const observer = new ResizeObserver(measure);
-		observer.observe(body);
-		observer.observe(mask);
+		const stop = observeElementSize(body, measure, mask);
 		measure();
 		return () => {
-			observer.disconnect();
+			stop();
 			animation?.cancel();
 		};
 	}, [active, children]);
