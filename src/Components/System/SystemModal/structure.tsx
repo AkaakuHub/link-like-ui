@@ -3,6 +3,7 @@ import {
 	type ElementRef,
 	forwardRef,
 	type HTMLAttributes,
+	useId,
 } from "react";
 import { tv } from "tailwind-variants";
 import { cn } from "../../../utils";
@@ -108,6 +109,12 @@ export function SystemModalHeader({
 	children,
 	...props
 }: HTMLAttributes<HTMLDivElement>) {
+	const id = useId();
+	const grad12 = `${id}-12`;
+	const grad23 = `${id}-23`;
+	const grad45 = `${id}-45`;
+	const grad56 = `${id}-56`;
+
 	return (
 		<div
 			className={cn(
@@ -116,17 +123,65 @@ export function SystemModalHeader({
 			)}
 			{...props}
 		>
-			<div
-				className="pointer-events-none absolute inset-0 overflow-hidden"
+			<svg
+				className="pointer-events-none absolute top-0 right-0 h-full w-25"
+				viewBox="0 0 100 100"
+				preserveAspectRatio="none"
 				aria-hidden="true"
 			>
-				<span className="absolute top-0 right-0 h-full w-25 [clip-path:polygon(0_0,50%_0,25%_50%)] bg-linear-to-r from-ll-prism-1 to-ll-prism-2" />
-				<span className="absolute top-0 right-0 h-full w-25 [clip-path:polygon(0_100%,50%_100%,25%_50%)] bg-linear-to-r from-ll-prism-1 to-ll-prism-2" />
-				<span className="absolute top-0 right-0 h-full w-25 [clip-path:polygon(50%_0,100%_0,75%_50%)] bg-linear-to-r from-ll-prism-2 to-ll-prism-3" />
-				<span className="absolute top-0 right-0 h-full w-25 [clip-path:polygon(50%_100%,100%_100%,75%_50%)] bg-linear-to-r from-ll-prism-2 to-ll-prism-3" />
-				<span className="absolute top-0 right-0 h-full w-25 [clip-path:polygon(50%_0,75%_50%,50%_100%,25%_50%)] bg-linear-to-r from-ll-prism-4 to-ll-prism-5" />
-				<span className="absolute top-0 right-0 h-full w-25 [clip-path:polygon(100%_0,100%_100%,75%_50%)] bg-linear-to-r from-ll-prism-5 to-ll-prism-6" />
-			</div>
+				<defs>
+					<linearGradient
+						id={grad12}
+						gradientUnits="userSpaceOnUse"
+						x1="0"
+						y1="0"
+						x2="100"
+						y2="0"
+					>
+						<stop offset="0%" stopColor="var(--color-ll-prism-1)" />
+						<stop offset="100%" stopColor="var(--color-ll-prism-2)" />
+					</linearGradient>
+					<linearGradient
+						id={grad23}
+						gradientUnits="userSpaceOnUse"
+						x1="0"
+						y1="0"
+						x2="100"
+						y2="0"
+					>
+						<stop offset="0%" stopColor="var(--color-ll-prism-2)" />
+						<stop offset="100%" stopColor="var(--color-ll-prism-3)" />
+					</linearGradient>
+					<linearGradient
+						id={grad45}
+						gradientUnits="userSpaceOnUse"
+						x1="0"
+						y1="0"
+						x2="100"
+						y2="0"
+					>
+						<stop offset="0%" stopColor="var(--color-ll-prism-4)" />
+						<stop offset="100%" stopColor="var(--color-ll-prism-5)" />
+					</linearGradient>
+					<linearGradient
+						id={grad56}
+						gradientUnits="userSpaceOnUse"
+						x1="0"
+						y1="0"
+						x2="100"
+						y2="0"
+					>
+						<stop offset="0%" stopColor="var(--color-ll-prism-5)" />
+						<stop offset="100%" stopColor="var(--color-ll-prism-6)" />
+					</linearGradient>
+				</defs>
+				<polygon points="0,0 50,0 25,50" fill={`url(#${grad12})`} />
+				<polygon points="0,100 50,100 25,50" fill={`url(#${grad12})`} />
+				<polygon points="50,0 100,0 75,50" fill={`url(#${grad23})`} />
+				<polygon points="50,100 100,100 75,50" fill={`url(#${grad23})`} />
+				<polygon points="50,0 75,50 50,100 25,50" fill={`url(#${grad45})`} />
+				<polygon points="100,0 100,100 75,50" fill={`url(#${grad56})`} />
+			</svg>
 			{children}
 		</div>
 	);
