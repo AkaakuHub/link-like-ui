@@ -4,8 +4,8 @@ import type {
 	HTMLAttributes,
 	ImgHTMLAttributes,
 } from "react";
-import SimpleBar from "simplebar-react";
 import { cn } from "../../../../utils";
+import { ScrollArea } from "../../../System/ScrollArea";
 import {
 	LayoutButtonBase,
 	LayoutGridBase,
@@ -49,12 +49,9 @@ export function LayoutSheet({
 			)}
 			{...props}
 		>
-			<SimpleBar
-				autoHide={false}
-				className="ll-system-modal-scrollbar max-h-[calc(100dvh-var(--ll-home-sheet-top-safe)-var(--ll-home-dock-height)-var(--ll-home-sheet-gap))]"
-			>
+			<ScrollArea className="max-h-[calc(100dvh-var(--ll-home-sheet-top-safe)-var(--ll-home-dock-height)-var(--ll-home-sheet-gap))]">
 				<div className="p-[4.4%]">{children}</div>
-			</SimpleBar>
+			</ScrollArea>
 		</LayoutPanelBase>
 	);
 }
