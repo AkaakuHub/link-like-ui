@@ -98,25 +98,13 @@ export function LoadingSpinner({
 				strokeWidth="4"
 				strokeLinejoin="round"
 			>
-				<svg
-					aria-hidden="true"
-					x="-32"
-					y="-32"
-					width="64"
-					height="64"
-					viewBox="0 0 64 64"
-				>
+				<g transform="translate(-32, -32)">
 					<path d="M28 10.5Q32 5.5 36 10.5L42 22L54 24Q58 26 54 30L45.5 39L48 51Q47 56.5 42 54L32 48.5L21 54Q15 56.5 15.5 50L18 39L9.5 30Q5.5 25 11 23.5L22 22Z" />
-				</svg>
+				</g>
 				{dotPositions.map(({ x, y, delay }) => (
-					<svg
-						aria-hidden="true"
+					<g
 						key={delay}
-						x={x - 29}
-						y={y - 29}
-						width="58"
-						height="58"
-						viewBox="-29 -29 58 58"
+						transform={`translate(${x}, ${y})`}
 						className="ll-loading-dot"
 						style={{ animationDelay: `${delay}s` }}
 					>
@@ -127,7 +115,7 @@ export function LoadingSpinner({
 							opacity=".02"
 						/>
 						<circle r="16" />
-					</svg>
+					</g>
 				))}
 			</svg>
 		</div>
