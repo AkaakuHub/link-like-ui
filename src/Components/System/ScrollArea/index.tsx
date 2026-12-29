@@ -32,8 +32,7 @@ export function ScrollArea({
 		maxScroll: number;
 		maxThumbOffset: number;
 		pointerId: number;
-		startScrollTop: number;
-		startY: number;
+		grabOffset: number;
 	} | null>(null);
 
 	const externalRef = scrollableNodeProps?.ref;
@@ -120,13 +119,12 @@ export function ScrollArea({
 			if (maxScroll <= 1 || maxThumbOffset <= 0) return;
 
 			event.preventDefault();
-			thumb.setPointerCapture(event.pointerId);
+			track.setPointerCapture(event.pointerId);
 			dragRef.current = {
 				maxScroll,
 				maxThumbOffset,
 				pointerId: event.pointerId,
-				startScrollTop: viewport.scrollTop,
-				startY: event.clientY,
+				grabOffset: event.nativeEvent.offsetY,
 			};
 		},
 		[],
@@ -138,9 +136,8 @@ export function ScrollArea({
 			const viewport = viewportRef.current;
 			if (!drag || drag.pointerId !== event.pointerId || !viewport) return;
 
-			const deltaY = event.clientY - drag.startY;
-			viewport.scrollTop =
-				drag.startScrollTop + (deltaY / drag.maxThumbOffset) * drag.maxScroll;
+			const offset = event.nativeEvent.offsetY - drag.grabOffset;
+			viewport.scrollTop = (offset / drag.maxThumbOffset) * drag.maxScroll;
 		},
 		[],
 	);
@@ -178,14 +175,15 @@ export function ScrollArea({
 				ref={trackRef}
 				className="simplebar-track simplebar-vertical"
 				style={{ visibility: "hidden" }}
+				onPointerMove={handleThumbPointerMove}
+				onPointerUp={handleThumbPointerUp}
+				onPointerCancel={handleThumbPointerUp}
+				onLostPointerCapture={handleThumbPointerUp}
 			>
 				<div
 					ref={thumbRef}
 					className="simplebar-scrollbar"
 					onPointerDown={handleThumbPointerDown}
-					onPointerMove={handleThumbPointerMove}
-					onPointerUp={handleThumbPointerUp}
-					onPointerCancel={handleThumbPointerUp}
 				/>
 			</div>
 		</div>

@@ -217,6 +217,7 @@
 }
 
 .ll-system-modal-scrollbar .simplebar-scrollbar {
+	touch-action: none;
 	position: absolute;
 	top: 0;
 	right: 0;
